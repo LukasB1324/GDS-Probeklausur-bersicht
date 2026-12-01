@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDS Kurzklausur – Lernseite (Grundlagen digitaler Systeme)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#161b22; --bg3:#1c2330; --line:#30363d; --line2:#3d4654;
+  --fg:#e6edf3; --fg2:#9da7b3; --fg3:#6e7681;
+  --acc:#58a6ff; --acc2:#79c0ff; --ok:#3fb950; --warn:#d29922; --err:#f85149; --pur:#bc8cff; --pink:#ff7b72;
+  --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.6 var(--sans)}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px;margin-right:8px;white-space:nowrap}
+.brand small{display:block;font-weight:400;color:var(--fg3);font-size:12px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:1px solid transparent;color:var(--fg2);padding:7px 13px;border-radius:8px;cursor:pointer;font:inherit;font-size:14.5px}
+nav.tabs button:hover{background:var(--bg2);color:var(--fg)}
+nav.tabs button.active{background:var(--bg3);border-color:var(--line2);color:var(--fg)}
+.toptools{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--fg2)}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;border:1px solid var(--line2);font-size:12px;color:var(--fg2);white-space:nowrap}
+.pill.alt{border-color:#1f6feb;color:var(--acc2)} .pill.neu{border-color:#238636;color:#56d364} .pill.ilias{border-color:#8957e5;color:var(--pur)}
+.pill.pts{border-color:#9e6a03;color:#e3b341}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.tab{display:none} .tab.active{display:block}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
+aside.toc{position:sticky;top:78px;max-height:calc(100vh - 95px);overflow:auto;border-right:1px solid var(--line);padding-right:12px;font-size:14px}
+aside.toc a{display:block;color:var(--fg2);text-decoration:none;padding:4px 8px;border-radius:6px}
+aside.toc a:hover{background:var(--bg2);color:var(--fg)}
+aside.toc .h{color:var(--fg3);font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin:12px 8px 4px}
+@media (max-width:900px){.layout{grid-template-columns:1fr} aside.toc{position:static;max-height:none;border:0}}
+h1{font-size:26px;margin:4px 0 6px} h2{font-size:21px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:20px 0 8px;color:var(--acc2)} h4{margin:14px 0 6px;font-size:15px;color:var(--fg)}
+.lead{color:var(--fg2);margin-top:0}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.grid2 .card{margin:0}
+.card h3{margin-top:0}
+.box{border-left:4px solid var(--acc);background:rgba(88,166,255,.07);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0}
+.box.warn{border-color:var(--warn);background:rgba(210,153,34,.09)}
+.box.err{border-color:var(--err);background:rgba(248,81,73,.09)}
+.box.ok{border-color:var(--ok);background:rgba(63,185,80,.08)}
+.box.pur{border-color:var(--pur);background:rgba(188,140,255,.08)}
+.box b:first-child{display:inline}
+code,.mono{font-family:var(--mono);font-size:.93em}
+code{background:var(--bg3);padding:1px 5px;border-radius:5px;color:#ffa657}
+pre.calc{font-family:var(--mono);background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow:auto;line-height:1.45;color:#d2dae3;font-size:14px}
+pre.calc .c{color:var(--fg3)} pre.calc .r{color:var(--ok);font-weight:700} pre.calc .y{color:#e3b341} pre.calc .b{color:var(--acc2)} pre.calc .p{color:var(--pink)}
+table.t{border-collapse:collapse;margin:8px 0;font-size:14.5px}
+table.t th,table.t td{border:1px solid var(--line2);padding:4px 10px;text-align:center}
+table.t th{background:var(--bg3);color:var(--fg2);font-weight:600}
+table.t td.l,table.t th.l{text-align:left}
+table.t.mono td{font-family:var(--mono)}
+table.t tr.hl td{background:rgba(63,185,80,.12)}
+table.t td.one{color:var(--ok);font-weight:700} table.t td.dc{color:var(--fg3)}
+.tablewrap{overflow-x:auto}
+ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:2px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:var(--bg2)}
+details>summary{cursor:pointer;padding:9px 14px;list-style:none;font-weight:600;color:var(--fg);user-select:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";display:inline-block;width:18px;color:var(--fg3);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.in{padding:2px 16px 14px}
+details.hint{border-color:#9e6a03} details.hint>summary{color:#e3b341}
+details.sol{border-color:#238636} details.sol>summary{color:#56d364}
+details.notes{border-style:dashed;border-color:var(--line2);background:transparent} details.notes>summary{color:var(--fg2);font-weight:500;font-size:14px}
+details.notes textarea{width:100%;min-height:110px;background:#0b0f14;color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:9px;font:14px/1.5 var(--sans);resize:vertical}
+details.notes .saved{font-size:12px;color:var(--fg3)}
+/* Aufgaben */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px;padding:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+.filters .grp{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-right:12px}
+.filters .lbl{font-size:12px;color:var(--fg3);text-transform:uppercase;letter-spacing:.7px;margin-right:4px}
+.chip{border:1px solid var(--line2);background:transparent;color:var(--fg2);border-radius:99px;padding:4px 11px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.filters input[type=search]{background:#0b0f14;border:1px solid var(--line2);border-radius:8px;color:var(--fg);padding:6px 10px;font:inherit;font-size:14px;min-width:200px}
+article.task{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px 8px;margin:14px 0}
+article.task.done{border-color:#238636}
+article.task>header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+article.task>header h3{margin:0;font-size:16.5px;color:var(--fg);flex:1 1 300px}
+.donebox{font-size:13px;color:var(--fg2);display:flex;align-items:center;gap:5px;cursor:pointer}
+.q{margin:4px 0 10px}
+.btn{background:var(--bg3);border:1px solid var(--line2);color:var(--fg);padding:7px 14px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+.btn:hover{border-color:var(--acc)} .btn.pri{background:#238636;border-color:#2ea043} .btn.red{background:#8e1519;border-color:#da3633}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.count{color:var(--fg2);font-size:14px}
+/* KV + SVG */
+.fig{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:8px 0}
+svg text{font-family:var(--sans)}
+.kv svg,.cmos svg,.svgfig svg{max-width:100%;height:auto}
+/* Simulation */
+.timerbar{position:sticky;top:62px;z-index:20;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0 16px}
+.clock{font-family:var(--mono);font-size:38px;font-weight:700;letter-spacing:2px;min-width:150px}
+.clock.warn{color:var(--warn)} .clock.over{color:var(--err);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.prog{flex:1 1 200px;height:8px;background:var(--bg3);border-radius:99px;overflow:hidden;min-width:150px}
+.prog>div{height:100%;background:linear-gradient(90deg,#238636,#d29922,#da3633);width:0%}
+select{background:#0b0f14;color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
+#simtasks .sol,#simtasks .hint{display:none}
+#simtasks.reveal .sol,#simtasks.reveal .hint{display:block}
+[id]{scroll-margin-top:84px}
+.flash{animation:flash 0.6s 6}
+@keyframes flash{50%{background:#5a1d1d}}
+/* Highlighter */
+mark.hl{color:inherit;border-radius:3px;padding:0 1px}
+mark.hl.y{background:rgba(227,179,65,.38)} mark.hl.g{background:rgba(63,185,80,.35)} mark.hl.p{background:rgba(255,123,114,.38)} mark.hl.b{background:rgba(88,166,255,.38)}
+#hlbar{position:absolute;z-index:100;display:none;background:#21262d;border:1px solid var(--line2);border-radius:10px;padding:5px;gap:4px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#hlbar button{width:28px;height:28px;border-radius:7px;border:1px solid var(--line2);cursor:pointer;font-size:14px;color:var(--fg);background:var(--bg3)}
+#hlbar .y{background:#e3b341} #hlbar .g{background:#3fb950} #hlbar .p{background:#ff7b72} #hlbar .b{background:#58a6ff}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#21262d;border:1px solid var(--line2);padding:8px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg3)}
+.small{font-size:13px;color:var(--fg2)}
+.twocol{columns:2 340px;column-gap:24px} .twocol>*{break-inside:avoid}
+footer{max-width:1280px;margin:30px auto;padding:0 18px 30px;color:var(--fg3);font-size:13px}
+@media print{header.top,aside.toc,.filters,details.notes,#hlbar{display:none!important} body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">GDS · Kurzklausur-Trainer<small>Grundlagen digitaler Systeme · Kap. 2–5 · Prof. Blume (IMS)</small></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="crash" class="active">⚡ Crashkurs</button>
+    <button data-tab="kap">📚 Kapitel</button>
+    <button data-tab="pool">🧮 Aufgaben-Pool</button>
+    <button data-tab="sim">⏱️ 30-Min-Simulation</button>
+  </nav>
+  <div class="toptools"><span id="progress" class="pill">0 gelöst</span><span class="small">Text markieren → Farbe wählen</span></div>
+</div></header>
+<main>
+<!-- ===================== CRASHKURS ===================== -->
+<section class="tab active" id="tab-crash">
+<div class="layout">
+<aside class="toc">
+  <div class="h">Crashkurs</div>
+  <a href="#c-klausur">Klausur-Steckbrief</a>
+  <a href="#c-codes">Codes &amp; Bitanzahl</a>
+  <a href="#c-konv">Zahlenkonversion</a>
+  <a href="#c-neg">Negative Zahlen</a>
+  <a href="#c-arith">Arithmetik im 2K</a>
+  <a href="#c-fehler">Hamming &amp; Parität</a>
+  <a href="#c-huff">Huffman / Codebaum</a>
+  <a href="#c-alg">Schaltalgebra</a>
+  <a href="#c-nf">DNF, KNF, NAND/NOR</a>
+  <a href="#c-kv">KV-Minimierung</a>
+  <a href="#c-kost">Kostenfunktion</a>
+  <a href="#c-cmos">CMOS</a>
+  <a href="#c-fallen">Typische Fallen</a>
+  <a href="#c-check">30-Min-Checkliste</a>
+</aside>
+<div data-hl="crash">
+<h1>Crashkurs – alles Klausurrelevante auf einen Blick</h1>
+<p class="lead">Hochverdichtet aus den Folien (Kap. 2–5) und den Kurzklausuren WiSe 21–24. Ideal auch als Vorlage für dein handbeschriebenes DIN-A4-Blatt (einziges erlaubtes Hilfsmittel).</p>
+
+<div class="card" id="c-klausur">
+<h3>🎯 Klausur-Steckbrief (aus den Altklausuren abgeleitet)</h3>
+<ul class="tight">
+<li><b>30 Minuten</b>, ca. <b>29–36 Punkte</b> → rund <b>1 Punkt pro Minute</b>. Teilweise 5 Min. Einlesezeit (nicht schreiben!).</li>
+<li>Immer <b>2 Aufgaben</b>: <b>A1 Kurzfragen</b> (13–20 P., 5–6 Teile) und <b>A2 Logikminimierung/-optimierung</b> (15–20 P.).</li>
+<li>A1-Dauerbrenner: Zahlenkonversion (Dez/Bin/Hex/Okt, auch Nachkommastellen) · Zweierkomplement-<b>Multiplikation</b> bzw. Multioperanden-Addition · Darstellungs-Tabelle (vorzeichenlos/VB/2K, erweitern/verkürzen) · Bitanzahl $m=\lceil\log_2 n\rceil$ · <b>Huffman</b>-Codierung · <b>NAND/NAND</b>-Umformung · <b>CMOS-Komplexgatter</b> (y bestimmen + N-Netz ergänzen).</li>
+<li>A2-Ablauf: Textaufgabe → <b>Funktionstabelle</b> (mit don't cares) → <b>KV-Diagramm</b> → Minimierung über <b>Einsstellen (PI)</b> oder <b>Nullstellen (PK)</b> mit Belegungsblöcken, herausgehobenen Stellen und wesentlichen PI/PK → <b>Kosten</b> (Summe der Gattereingänge) für Minimalform vs. DNF/KNF.</li>
+<li>Hilfsmittel: nur 1 DIN-A4-Blatt (beidseitig). <b>Kein Taschenrechner</b> → Zweierpotenzen auswendig!</li>
+</ul>
+</div>
+
+<div class="grid2">
+<div class="card" id="c-codes">
+<h3>Codes &amp; Bitanzahl</h3>
+<ul class="tight">
+<li>Mindest-Bitzahl für $n$ Symbole: $\;m=\lceil \log_2 n\rceil\;$ (aufrunden!), da $2^{m-1}&lt;n\le 2^m$.</li>
+<li>Kombinationen multiplizieren: 10 Bleche × 3 Varianten = 30 → $m=5$. (Nicht Bits addieren: $4+2=6$ wäre <i>nicht minimal</i>.)</li>
+<li>Anzahl möglicher Codes (Zuordnungen von $n$ Symbolen zu $M=2^m$ Codewörtern):
+$$K=\frac{M!}{(M-n)!}=\frac{(2^m)!}{(2^m-n)!}$$ Bsp. Folie: $n=6,m=3$: $K=\tfrac{8!}{2!}=20160$.</li>
+<li>Präfix-Eigenschaft: kein Codewort ist Anfang eines anderen → Code ist ohne Trennzeichen decodierbar (Blätter im Codebaum).</li>
+<li>Komma-Code: Codewörter variabler Länge + End-of-Code-Symbol.</li>
+</ul>
+<table class="t mono"><tr><th>$2^n$</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td></tr>
+<tr><th>$n$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th>$2^{-n}$</th><td>1</td><td>.5</td><td>.25</td><td>.125</td><td>.0625</td><td colspan="6" class="l">.03125, .015625 …</td></tr></table>
+</div>
+
+<div class="card" id="c-konv">
+<h3>Zahlenkonversion</h3>
+<ul class="tight">
+<li><b>Dez → Basis r, ganzzahlig:</b> Divisionsschema – fortgesetzt durch $r$ teilen, Reste von <b>unten nach oben</b> lesen (erster Rest = LSB).</li>
+<li><b>Nachkomma:</b> Multiplikationsschema – fortgesetzt mit $r$ multiplizieren, ganzzahlige Teile von <b>oben nach unten</b> lesen (erster = MSB nach dem Komma).</li>
+<li><b>Bin ↔ Hex:</b> 4er-Gruppen; <b>Bin ↔ Okt:</b> 3er-Gruppen – <b>vom Komma aus</b> gruppieren (links nach links, rechts nach rechts mit Nullen auffüllen!).</li>
+<li><b>→ Dez:</b> $V(A)=\sum a_i r^i$, auch negative $i$ für Nachkommastellen.</li>
+<li>Alternativ: Subtraktion von Zweierpotenzen (z. B. $1235-1024-128-64-16-2-1=0$).</li>
+</ul>
+<pre class="calc">23,1875₁₀:  23:2=11 R1 ↑   0,1875·2=0,375 →0 ↓
+            11:2= 5 R1     0,375 ·2=0,75  →0
+             5:2= 2 R1     0,75  ·2=1,5   →1
+             2:2= 1 R0     0,5   ·2=1,0   →1
+             1:2= 0 R1
+<span class="r">= 10111,0011₂ = 0001 0111,0011₂ = 17,3₁₆</span></pre>
+<div class="box warn"><b>Falle:</b> $0{,}0011_2$ → Hex: <b>rechts</b> auffüllen: $0011 = 3$ ✓. Aber $10,001_2$ → $0010,0010 = 2{,}2_{16}$ (nicht $2{,}1$!).</div>
+</div>
+
+<div class="card" id="c-neg">
+<h3>Negative Zahlen ($n$ Bit)</h3>
+<div class="tablewrap"><table class="t">
+<tr><th class="l">Format</th><th>Bereich</th><th>Neg. bilden</th><th>red. Null</th><th>4 Bit</th></tr>
+<tr><td class="l">vorzeichenlos</td><td>$0 \dots 2^n-1$</td><td>–</td><td>nein</td><td>0…15</td></tr>
+<tr><td class="l">Vorzeichen-Betrag</td><td>$-(2^{n-1}-1)\dots 2^{n-1}-1$</td><td>MSB kippen</td><td>ja ($\pm0$)</td><td>−7…7</td></tr>
+<tr><td class="l">Einerkomplement</td><td>$-(2^{n-1}-1)\dots 2^{n-1}-1$</td><td>alle Bits invertieren</td><td>ja</td><td>−7…7</td></tr>
+<tr><td class="l">Zweierkomplement</td><td>$-2^{n-1}\dots 2^{n-1}-1$</td><td>invertieren <b>+1</b></td><td>nein</td><td>−8…7</td></tr>
+<tr><td class="l">Offset (Exzess $2^{n-1}$)</td><td>$-2^{n-1}\dots 2^{n-1}-1$</td><td>$A+2^{n-1}$</td><td>nein</td><td>−8…7</td></tr>
+</table></div>
+<ul class="tight">
+<li>2K-Wert: MSB hat Gewicht $-2^{n-1}$: $\;V=-a_{n-1}2^{n-1}+\sum_{i=0}^{n-2}a_i2^i$. Bsp. $1101 = -8+4+1=-3$.</li>
+<li>2K-Trick: von rechts bis inkl. erster 1 abschreiben, Rest invertieren ($0110\to1010$).</li>
+<li><b>Erweitern:</b> 2K → MSB (Vorzeichen) nach links kopieren (<code>1001→111001</code>); VB → Vorzeichen bleibt vorne, Betrag mit Nullen auffüllen (<code>1001→100001</code>); vorzeichenlos → Nullen.</li>
+<li><b>Verkürzen</b> (2K) nur möglich, wenn alle wegfallenden Bits <b>gleich dem neuen MSB</b> sind: <code>111011→1011</code> ✓, <code>1110101→X</code> (−11 passt nicht in 4 Bit).</li>
+</ul>
+</div>
+
+<div class="card" id="c-arith">
+<h3>Arithmetik im Zweierkomplement</h3>
+<ul class="tight">
+<li>$A-B=A+(-B)$; Übertrag in Stelle $2^n$ wird <b>ignoriert</b>.</li>
+<li><b>Überlauf</b> nur, wenn beide Operanden gleiches Vorzeichen haben und das Ergebnis anderes Vorzeichen hat (z. B. $011010+001100=100110$ ✗).</li>
+<li><b>Multioperanden:</b> erst alle Operanden auf <b>gemeinsame Breite</b> vorzeichenrichtig erweitern, dann spaltenweise addieren. Spaltensumme $s$ (inkl. Überträge): Ergebnisbit $=s \bmod 2$, Übertrag $=\lfloor s/2\rfloor$ in die nächste Spalte (bei $s\ge4$ ist der Übertrag 2 → zwei Einsen eintragen).</li>
+<li><b>Multiplikation</b> $A\cdot B$ ($n$ Bit): für jedes Bit $b_i=1$ das Teilprodukt $A\cdot 2^i$ <b>vorzeichenerweitert</b> auf $2n$ Bit notieren. <b>Ausnahme MSB</b> $b_{n-1}=1$ (Gewicht $-2^{n-1}$): dort <b>$-A$</b> (2K von A: invertieren + 1) addieren. Ergebnis $2n$ Bit, Übertrag über $2n$ hinaus streichen.</li>
+</ul>
+<pre class="calc"> 1101 × 1011   (−3)·(−5)
+ <span class="c">b0=1:</span> 11111101        <span class="c">A sign-ext.</span>
+ <span class="c">b1=1:</span> 1111101·        <span class="c">A·2</span>
+ <span class="c">b2=0:</span> 000000··
+ <span class="c">b3=1:</span> 00011···        <span class="c">−A = 0010+1 (MSB!)</span>
+ ─────────────────
+       <span class="r">00001111 = +15</span>  <span class="c">(Übertrag gestrichen)</span></pre>
+<div class="small">Ergebnisbreite: $n\times n$ Bit 2K → $2n$ Bit (Bsp. $(-2^7)^2=2^{14}$ braucht 16 Bit).</div>
+</div>
+
+<div class="card" id="c-fehler">
+<h3>Hamming-Distanz &amp; Parität</h3>
+<ul class="tight">
+<li>$D(Y_i,Y_j)=$ Anzahl unterschiedlicher Stellen $=\sum (y_{k,i}\oplus y_{k,j})$; Code-Distanz = Minimum über alle Paare.</li>
+<li>Erkennen von $e$ Fehlern: $D\ge e+1$; Korrigieren von $e$ Fehlern: $D\ge 2e+1$ (Einzelfehler: erkennen $D\ge2$, korrigieren $D\ge3$).</li>
+<li><b>Gerade</b> Parität: $P=b_{m-1}\oplus\dots\oplus b_0$ (Gesamtzahl Einsen inkl. P gerade).<br><b>Ungerade</b> Parität: $P=\ol{b_{m-1}\oplus\dots\oplus b_0}$ (XOR-Baum + Inverter, bzw. XNOR am Ende).</li>
+<li>XOR mit nur AND/OR/NOT: $a\oplus b=a\ol b\lor \ol a b$.</li>
+</ul>
+</div>
+
+<div class="card" id="c-huff">
+<h3>Huffman / optimierte Codierung</h3>
+<ol class="tight">
+<li>Häufigkeiten sortieren, die <b>zwei kleinsten</b> zu einem Knoten zusammenfassen (Summe), wiederholen bis ein Knoten übrig ist.</li>
+<li>Kanten mit 0/1 beschriften (Vorgaben beachten, z. B. „Lachtaube nur 0en“).</li>
+<li>Codewortlänge = Tiefe im Baum. Bits gesamt $K=\sum h_i\cdot \ell_i$ – mit den <b>in der Frage genannten</b> Anzahlen rechnen, nicht mit der Tabelle!</li>
+</ol>
+<div class="box warn"><b>Falle:</b> Bei Gleichstand gibt es mehrere gültige Bäume – die Gesamtbitzahl bleibt gleich.</div>
+</div>
+
+<div class="card" id="c-alg">
+<h3>Schaltalgebra (Huntington + Theoreme)</h3>
+<div class="tablewrap"><table class="t">
+<tr><th class="l">Regel</th><th>UND-Form</th><th>ODER-Form (dual)</th></tr>
+<tr><td class="l">Neutral</td><td>$x\land1=x$</td><td>$x\lor0=x$</td></tr>
+<tr><td class="l">Komplement</td><td>$x\land\ol x=0$</td><td>$x\lor\ol x=1$</td></tr>
+<tr><td class="l">Idempotenz</td><td>$x\land x=x$</td><td>$x\lor x=x$</td></tr>
+<tr><td class="l">Null/Eins</td><td>$x\land0=0$</td><td>$x\lor1=1$</td></tr>
+<tr><td class="l">Absorption</td><td>$(x_1\lor x_2)\land x_2=x_2$</td><td>$(x_1\land x_2)\lor x_2=x_2$</td></tr>
+<tr><td class="l">Distributiv</td><td>$x_1(x_2\lor x_3)=x_1x_2\lor x_1x_3$</td><td>$x_1\lor x_2x_3=(x_1\lor x_2)(x_1\lor x_3)$</td></tr>
+<tr><td class="l">De Morgan</td><td>$\ol{x_1\land x_2}=\ol{x_1}\lor\ol{x_2}$</td><td>$\ol{x_1\lor x_2}=\ol{x_1}\land\ol{x_2}$</td></tr>
+<tr><td class="l">Involution</td><td colspan="2">$\ol{\ol x}=x$</td></tr>
+<tr><td class="l">Zusammenfassen</td><td>$y\,x\lor y\,\ol x=y$</td><td>$(y\lor x)(y\lor\ol x)=y$</td></tr>
+</table></div>
+<div class="small">Priorität: NICHT vor UND vor ODER. Dualität: ∧↔∨ und 0↔1 tauschen.</div>
+</div>
+
+<div class="card" id="c-nf">
+<h3>Normalformen &amp; NAND/NOR</h3>
+<ul class="tight">
+<li><b>Minterm</b> (UND aller Variablen, genau eine Einsstelle): Variable $=0$ → negiert. $\min_6$ bei $x_1x_2x_3x_4=0110$: $\ol{x_1}x_2x_3\ol{x_4}$.</li>
+<li><b>Maxterm</b> (ODER aller Variablen, genau eine Nullstelle): Variable $=1$ → negiert. $\mathrm{Max}_{A}$ bei 1010: $\ol{x_1}\lor x_2\lor\ol{x_3}\lor x_4$.</li>
+<li><b>DNF</b> = ODER aller Minterme der <b>Einsstellen</b>. <b>KNF</b> = UND aller Maxterme der <b>Nullstellen</b>. Don't cares kommen in keine Normalform.</li>
+<li><b>UND/ODER → NAND/NAND:</b> doppelt negieren + De Morgan:
+$$y=t_1\lor t_2\lor t_3=\ol{\ol{t_1}\land\ol{t_2}\land\ol{t_3}}$$ jede UND-Klammer wird ein NAND, das äußere ODER ein NAND.</li>
+<li><b>ODER/UND → NOR/NOR:</b> $y=s_1s_2=\ol{\ol{s_1}\lor\ol{s_2}}$.</li>
+<li>Vorher ggf. negierte Klammern auflösen: $\ol{\ol c\lor d}=c\,\ol d$.</li>
+<li>Gatter: NOT $\ol a$ · NAND $\ol{a\land b}$ · NOR $\ol{a\lor b}$ · XOR (=1) $a\ol b\lor\ol ab$ · XNOR (=) $ab\lor\ol a\,\ol b$.</li>
+</ul>
+</div>
+
+<div class="card" id="c-kv">
+<h3>KV-Diagramm &amp; Minimierung</h3>
+<ul class="tight">
+<li>Achsen im <b>Gray-Code</b>: 00 01 11 10 (5 Var.: 000 001 011 010 | 110 111 101 100 – Spiegelachse in der Mitte!).</li>
+<li>Index-Zuordnung genau prüfen: bei <code>x3x2</code> oben / <code>x1x0</code> links ist Index $=x_3x_2x_1x_0$. Standardlage (Folie) 4 Var.:<br>
+<span class="mono">Zeile 00: 0 4 C 8 · 01: 1 5 D 9 · 11: 3 7 F B · 10: 2 6 E A</span></li>
+<li>Blöcke: Rechtecke mit $2^k$ Feldern, auch über Ränder (Torus). Möglichst groß, möglichst wenige.</li>
+<li><b>PI (Einsstellen):</b> Block-Variable $1\to x$, $0\to\ol x$, $-$ fällt weg → UND-Term. Ergebnis: ODER der PI.</li>
+<li><b>PK (Nullstellen):</b> Block-Variable $0\to x$, $1\to\ol x$ (!) → ODER-Term. Ergebnis: UND der PK.</li>
+<li><b>Herausgehoben</b> = Eins-/Nullstelle, die nur von <b>einem</b> PI/PK überdeckt wird. Der PI/PK, der sie überdeckt, ist <b>wesentlich</b> (*).</li>
+<li>Ablauf (Folie 4.4.10): alle PI → herausgehobene Stellen → wesentliche PI nehmen → überdeckte streichen → Rest mit möglichst wenigen/kleinen PI (bei Gleichstand: weniger Variablen gewinnt; sonst Verzweigung).</li>
+<li>Don't cares <b>dürfen</b> in Blöcke, müssen aber nicht überdeckt werden. Ein Block nur aus d's ist kein (nützlicher) PI.</li>
+</ul>
+</div>
+
+<div class="card" id="c-kost">
+<h3>Kostenfunktion „Summe der Gattereingänge“</h3>
+<ul class="tight">
+<li>Jedes AND/OR-Gatter mit $k$ Eingängen kostet $k$. Inverter kostet 1 – <b>pro Variable nur einmal</b> (Signal wird verzweigt).</li>
+<li>Terme aus nur <b>einem Literal</b> brauchen kein Gatter in Stufe 1 (direkt an Stufe 2). Besteht die Funktion nur aus einem Term, entfällt Stufe 2.</li>
+<li>DNF mit $e$ Einsstellen, $n$ Var.: $K = e\cdot n\;(\text{AND}_n) + e\;(\text{OR}_e) + \#\text{INV}$.</li>
+<li>KNF mit $z$ Nullstellen: $K=z\cdot n\;(\text{OR}_n)+z\;(\text{AND}_z)+\#\text{INV}$.</li>
+<li>#INV = Anzahl Variablen, die irgendwo negiert vorkommen (max. $n$).</li>
+</ul>
+<pre class="calc">Bsp. G = (x̄₂∨x₀)(x̄₃∨x₁∨x̄₀)(x₃∨x̄₂∨x̄₁)
+    1·OR2 + 2·OR3 + 1·AND3 + 4·INV = 2+6+3+4 = <span class="r">15</span></pre>
+</div>
+
+<div class="card" id="c-cmos">
+<h3>CMOS-Gatter</h3>
+<ul class="tight">
+<li>Statisches CMOS ist <b>invertierend</b>: $y=\ol{F_N}$. P-Netz (PMOS, oben an $U_{DD}$) schaltet die 1 durch, N-Netz (NMOS, unten an GND) die 0.</li>
+<li><b>NMOS</b> leitet bei Gate $=1$, <b>PMOS</b> (Kreis am Gate) leitet bei Gate $=0$.</li>
+<li>N-Netz: Reihe = UND, parallel = ODER → leitet bei $F_N$, dann $y=0$.</li>
+<li>P-Netz ist das <b>duale</b> Netz: Reihe ↔ parallel vertauscht, <b>gleiche Gate-Signale</b>.</li>
+<li><b>y aus P-Netz ablesen:</b> P-Netz leitet ⇔ $y=1$. Jeder PMOS mit Gate $g$ trägt $\ol g$ bei; Reihe = ∧, parallel = ∨.<br>Bsp. 2023: $(x_1\parallel x_2)$ – $\ol{x_3}$ – $x_4$ in Reihe ⇒ $y=(\ol{x_1}\lor\ol{x_2})\land x_3\land\ol{x_4}$.</li>
+<li>Nicht-invertierende Funktion (z. B. $y=((x_1x_2)\lor x_3)x_4$) mit Komplexgatter: <b>invertierte Eingänge</b> $\ol{x_i}$ an die Gates legen.</li>
+<li>NAND2: P parallel, N in Reihe. NOR2: P in Reihe, N parallel. Inverter: 1 PMOS + 1 NMOS.</li>
+</ul>
+</div>
+</div><!-- grid -->
+
+<div class="card" id="c-fallen">
+<h3>⚠️ Typische Fallen (aus den Altklausuren)</h3>
+<div class="twocol">
+<div class="box err"><b>−3 vorzeichenlos</b> → <b>X</b>. Unmögliche Konversionen konsequent mit X markieren (auch „16 in 5-Bit-2K“ → X, da max. 15).</div>
+<div class="box err"><b>Verkürzen</b>: 6-Bit <code>111011</code> → 4 Bit: vorzeichenlos 59 → X; VB = −27 → X; nur 2K: <code>1011</code>.</div>
+<div class="box err"><b>MSB des Multiplikators</b> im 2K hat negatives Gewicht → letztes Teilprodukt ist $-A$ (invertieren + 1), nicht $A$!</div>
+<div class="box err"><b>Vorzeichenerweiterung</b> jedes Teilprodukts bis zur vollen Breite $2n$ vergessen → falsches Ergebnis.</div>
+<div class="box err"><b>PK-Notation:</b> Bei Nullstellen-Minimierung wird Belegung 1 zu $\ol x$ – genau umgekehrt wie bei Einsstellen.</div>
+<div class="box err"><b>Don't cares</b> nicht in DNF/KNF-Kosten zählen; aber bei Minimierung nutzen (Blöcke größer machen).</div>
+<div class="box err"><b>Herausgehobene Stellen</b> sind Ein-/Nullstellen (nicht d) mit genau einem überdeckenden PI/PK.</div>
+<div class="box err"><b>Inverter</b> pro Variable nur einmal zählen; Literal-Terme brauchen kein Gatter.</div>
+<div class="box err"><b>KV-Achsen</b>: 11 kommt vor 10! Und die Variablenreihenfolge der Achsen (r x₂ links vs. x₃x₂ oben) für jeden Index prüfen.</div>
+<div class="box err"><b>Präfix-Code</b>: Ein Codewort „0“ und „00“ gleichzeitig ist verboten.</div>
+<div class="box err"><b>Rundung</b> bei Textaufgaben (2022 Ticketpreise: auf 0,50 € <i>aufrunden</i>: 0,75 → 1,00).</div>
+<div class="box err"><b>Ungerade</b> Parität = invertiertes XOR aller Bits.</div>
+</div>
+</div>
+
+<div class="card" id="c-check">
+<h3>✅ 30-Minuten-Checkliste</h3>
+<ol class="tight">
+<li><b>Einlesezeit:</b> Punkte überfliegen, A2-Text verstehen (Codierung der Ein-/Ausgänge, ungültige Kombinationen = d).</li>
+<li><b>A1 zuerst</b> (Punkte pro Minute hoch): Konversionen &amp; Tabellen in 1–2 Min. je Teil, Multiplikation ≈ 4 Min.</li>
+<li><b>Rechenweg immer hinschreiben</b> (Divisions-/Multiplikationsschema, Teilprodukte, Überträge, Kosten als „2·OR3 + …“).</li>
+<li>Funktionstabelle: Zeile für Zeile, d-Einträge nicht vergessen; danach <b>KV</b> mit Index-Kontrolle (Eckfelder 0, 2, 8, A prüfen).</li>
+<li>PI/PK-Tabelle: Belegungsblock + Variablennotation + * für wesentliche; herausgehobene Stellen markieren.</li>
+<li>Gegenprobe: 1–2 Belegungen in die Minimalform einsetzen.</li>
+<li>Kosten: erst Gatterliste, dann summieren; INV zählen.</li>
+<li>Letzte 2 Min.: Name/Matrikelnummer auf jedem Blatt, X-Felder ausgefüllt?</li>
+</ol>
+</div>
+</div><!-- data-hl -->
+</div></div>
+</section>
+<!-- ===================== KAPITEL ===================== -->
+<section class="tab" id="tab-kap">
+<div class="layout">
+<aside class="toc">
+  <div class="h">Kapitel</div>
+  <a href="#k2">2 Systeme &amp; Signale</a>
+  <a href="#k3">3 Codes &amp; Zahlensysteme</a>
+  <a href="#k3-1">&nbsp;&nbsp;3.1 Codes, Codebaum</a>
+  <a href="#k3-2">&nbsp;&nbsp;3.2 Zahlen &amp; Arithmetik</a>
+  <a href="#k3-3">&nbsp;&nbsp;3.3–3.6 Zeichen, Fehler, Zustände</a>
+  <a href="#k4">4 Kombinatorische Logik</a>
+  <a href="#k4-1">&nbsp;&nbsp;4.1 Schaltalgebra</a>
+  <a href="#k4-2">&nbsp;&nbsp;4.2 Darstellungen</a>
+  <a href="#k4-3">&nbsp;&nbsp;4.3 Normalformen</a>
+  <a href="#k4-4">&nbsp;&nbsp;4.4 Minimierung</a>
+  <a href="#k5">5 Bauelemente / CMOS</a>
+</aside>
+<div data-hl="kap">
+<h1>Kapitelübersicht</h1>
+<p class="lead">Strukturierter Lernstoff entlang der Vorlesungsfolien. Jedes Kapitel: Kurzfassung → Kernkonzepte → aufklappbare Details &amp; Beispiele.</p>
+
+<!-- ======== KAP 2 ======== -->
+<div class="card" id="k2">
+<h2 style="margin-top:0">Kapitel 2 – Systeme und Signale</h2>
+<div class="box"><b>Kurzfassung:</b> Ein System besteht aus Komponenten $C$ und Verbindungen $L$: $G=(C,L)$. Digitale Signale sind wert- <i>und</i> zeitdiskret; Binärsignale haben den Wertevorrat $\{0,1\}$ (bit = binary digit). Komplexität wird durch Hierarchie reduziert (16-Bit-Addierer = 16 Volladdierer à 28 Transistoren).</div>
+<h4>Kernkonzepte</h4>
+<ul class="tight">
+<li><b>Struktur</b> (wie ist es aufgebaut?) vs. <b>Verhalten</b> (was tut es? $Z=F(X)$).</li>
+<li><b>Analyse</b>: Struktur → Verhalten (eindeutig). <b>Synthese</b>: Verhalten → Struktur (viele Lösungen möglich).</li>
+<li>Digitales System (ILIAS): besitzt an den Übergängen nach außen digitale Signale <i>oder</i> ist aus Bauelementen mit digitaler Funktionsweise aufgebaut.</li>
+</ul>
+<details><summary>Details: Hierarchie am Beispiel 16-Bit-Addierer</summary><div class="in">
+<p>$S=A+B$ mit $A=a_{15}\dots a_0$, $B=b_{15}\dots b_0$. Aufspaltung in 16 identische 3-Bit-Elementaraddierer (Volladdierer, FA) mit Eingängen $a_i,b_i,c_i$ und Ausgängen $s_i,c_{i+1}$. Jede Ebene hat nur wenige Elemente; ideal ist eine Aufteilung in gleiche Elemente.</p>
+</div></details>
+</div>
+
+<!-- ======== KAP 3 ======== -->
+<div class="card" id="k3">
+<h2 style="margin-top:0">Kapitel 3 – Codes und Zahlensysteme</h2>
+<div class="box"><b>Kurzfassung:</b> Ein Code ist eine eindeutige Zuordnungsvorschrift Wort → Codewort. Für $n$ Symbole braucht man $m=\lceil\log_2 n\rceil$ Bit. Zahlen werden polyadisch dargestellt ($V=\sum a_i r^i$); negative Zahlen meist im Zweierkomplement. Codes können Fehler erkennen/korrigieren (Hamming-Distanz, Parität).</div>
+
+<h3 id="k3-1">3.1 Code und Codewörter</h3>
+<ul class="tight">
+<li>Wort $X=x_1\dots x_k$ aus Symbolvorrat $A$; Codewort $Y=y_1\dots y_m$ aus Code-Symbolvorrat $B$ (binär: $\{0,1\}$).</li>
+<li><b>Code-Baum:</b> jede Verzweigung = 1 binäre Entscheidung; Blätter = Codewörter. $n\le2^m$.</li>
+<li><b>Anzahl möglicher Codes:</b> $K=\frac{M!}{(M-n)!}$ mit $M=2^m$.</li>
+<li><b>Codewörter unterschiedlicher Länge</b>: häufige Symbole kurz, seltene lang → mittlere Codewortlänge sinkt (Huffman).</li>
+<li>Code verketteter Symbole: 3 Symbole $a_1..a_3$ in Dreiergruppen = 27 Kombinationen → 5 Bit statt 3·2=6 Bit.</li>
+<li>Komma-Codes: variable Länge + End-of-Code-Symbol ($2$).</li>
+</ul>
+<details><summary>Beispiel: Huffman-Code Schritt für Schritt (Fahrkarten, WiSe 23)</summary><div class="in">
+<p>Häufigkeiten: Kurzstrecke 10, Einzel 5, Kinder 3, Monat 2, Gruppe 1.</p>
+<pre class="calc">Schritt 1: 1 (Gruppe) + 2 (Monat)  = 3
+Schritt 2: 3 (Kinder) + 3 (Knoten) = 6
+Schritt 3: 5 (Einzel) + 6          = 11
+Schritt 4: 10 (Kurz)  + 11         = 21  (Wurzel)
+Längen: Kurz 1 · Einzel 2 · Kinder 3 · Monat 4 · Gruppe 4
+Codes : 0 · 10 · 110 · 1110 · 1111
+K = 10·1 + 5·2 + 3·3 + 2·4 + 1·4 = <span class="r">41 Bit</span>  (fest 3 Bit: 21·3 = 63 Bit)</pre>
+</div></details>
+
+<h3 id="k3-2">3.2 Codierung von Zahlen</h3>
+<ul class="tight">
+<li>Polyadisch: $V(A)=\sum_{i=-m}^{n-1}a_ir^i$. Kennzeichnung $A_r$ bzw. B/O/D/H.</li>
+<li>Horner-Schema begründet das <b>Divisionsschema</b>; fortgesetzte Multiplikation das <b>Multiplikationsschema</b> für Nachkommastellen (bricht ggf. nicht ab: $0{,}6016_{10}\approx0{,}10011010_2$).</li>
+<li>Hex/Okt: Gruppen zu 4 bzw. 3 Bit, weil Basis eine Zweierpotenz ist.</li>
+<li>Negative Zahlen: Vorzeichen-Betrag, Offset ($A+2^{n-1}$), Einerkomplement ($2^n-1-A$), Zweierkomplement ($2^n-A$).</li>
+<li>BCD: 8421 (0000–1001), Excess-3 (+3), 2421.</li>
+</ul>
+<details><summary>Codierungstabelle 4 Bit (Folie 3.2.24)</summary><div class="in tablewrap">
+<table class="t mono">
+<tr><th>Dez</th><th>VZ-Betrag</th><th>Offset</th><th>1-Kompl.</th><th>2-Kompl.</th></tr>
+<tr><td>7</td><td>0111</td><td>1111</td><td>0111</td><td>0111</td></tr>
+<tr><td>3</td><td>0011</td><td>1011</td><td>0011</td><td>0011</td></tr>
+<tr><td>1</td><td>0001</td><td>1001</td><td>0001</td><td>0001</td></tr>
+<tr><td>0</td><td>0000</td><td>1000</td><td>0000</td><td>0000</td></tr>
+<tr><td>−0</td><td>1000</td><td>–</td><td>1111</td><td>–</td></tr>
+<tr><td>−1</td><td>1001</td><td>0111</td><td>1110</td><td>1111</td></tr>
+<tr><td>−3</td><td>1011</td><td>0101</td><td>1100</td><td>1101</td></tr>
+<tr><td>−7</td><td>1111</td><td>0001</td><td>1000</td><td>1001</td></tr>
+<tr><td>−8</td><td>–</td><td>0000</td><td>–</td><td>1000</td></tr>
+</table>
+<p class="small">Offset = 2K mit invertiertem MSB. Positive Zahlen sind in VB, 1K und 2K identisch codiert.</p>
+</div></details>
+<details><summary>Addition/Subtraktion im 2K und 1K (Folien 3.2.28–3.2.31)</summary><div class="in">
+<pre class="calc">2K, 6 Bit:   001010 (10)     010110 (22)     010100 (20)     111000 (−8)
+           + 010011 (19)   + 110010 (−14)  + 100110 (−26)  + 110100 (−12)
+           = 011101 (29)   =(1)001000 (8)  = 111010 (−6)   =(1)101100 (−20)
+                              ↑ Übertrag 2^n wird unterdrückt
+Überlauf:    011010 (26) + 001100 (12) = 100110  → −26 ✗ (38 > 31)
+
+1K: Übertrag aus 2^n wird als +1 wieder addiert (Einerrücklauf, „end-around carry“):
+             010110 + 110001 = (1)000111 → 000111 + 1 = 001000 (8)</pre>
+</div></details>
+<details><summary>Multiplikation zweier 2K-Zahlen (Folie 3.2.33)</summary><div class="in">
+<p>$A\cdot B=\sum_i A\,b_i\,2^i$; beim MSB von B gilt das Gewicht $-2^{n-1}$, daher wird dort das <b>Zweierkomplement von A</b> addiert. Jedes Teilprodukt wird vorzeichenerweitert.</p>
+<pre class="calc">10110 × 11001     A = −10, B = −7
+ b0=1:  1111110110
+ b3=1:  1110110···         (A·2³, vorzeichenerweitert)
+ b4=1:  001010····         (−A = 01010, Gewicht −2⁴)
+ ────────────────
+       <span class="r">0001000110 = 70</span> ✓</pre>
+</div></details>
+<details><summary>Division (Restoring, Folie 3.2.34)</summary><div class="in">
+<p>Divisor im 2K addieren (= subtrahieren). Ergebnis negativ → Quotientenbit 0, „Restore“ (alten Wert behalten) und schieben; positiv → Quotientenbit 1 und schieben. Beispiel: $10111010_2:1110_2=1101_2$ Rest $100_2$ ($186:14=13$ Rest 4).</p>
+</div></details>
+
+<h3 id="k3-3">3.3–3.6 Zeichen, Fehlererkennung, Zustände, Aussagen</h3>
+<ul class="tight">
+<li><b>ASCII</b>: 7 Bit = 128 Zeichen ($b_6b_5b_4$ Spalte, $b_3..b_0$ Zeile; 'A' = 100 0001, '0' = 011 0000).</li>
+<li><b>Hamming-Distanz</b>: Anzahl verschiedener Stellen. Erkennung von Einzelfehlern: $D\ge2$; Korrektur: $D\ge3$ (Bsp. 0→010, 1→101: Decodierung nach kleinster Distanz).</li>
+<li><b>Paritätsbit</b> erzwingt gerade/ungerade Zahl von Einsen. Gerade Parität: $y_{m+1}=y_1\oplus\dots\oplus y_m$. Bsp. E = 100 0101 → 1 100 0101.</li>
+<li><b>Zustandscodes</b> (Steuerungen): Ein-, Ausgänge und Zustände binär codieren (Mischbehälter-Beispiel mit $Y=y_1y_2y_3$).</li>
+<li><b>Aussagen</b>: wahr/falsch → 1/0; Priorität ¬ vor ∧ vor ∨. Zahlenschloss: $Y=X_1\land X_2\land X_3\land X_4$.</li>
+</ul>
+</div>
+
+<!-- ======== KAP 4 ======== -->
+<div class="card" id="k4">
+<h2 style="margin-top:0">Kapitel 4 – Kombinatorische Logik</h2>
+<div class="box"><b>Kurzfassung:</b> Die zweiwertige Boolesche Algebra (Huntington-Axiome) liefert Rechenregeln. Jede Funktion ist als DNF (ODER der Minterme der Einsstellen) oder KNF (UND der Maxterme der Nullstellen) darstellbar und mit NAND/NAND bzw. NOR/NOR realisierbar. Ziel der Minimierung: weniger Gatter und Eingänge – systematisch mit KV-Diagramm, Primimplikanten/-implikaten und Belegungsblöcken.</div>
+
+<h3 id="k4-1">4.1 Schaltalgebra</h3>
+<ul class="tight">
+<li>Menge $B=\{0,1\}$, Operationen UND (∧), ODER (∨), NICHT.</li>
+<li>Axiome: Abgeschlossenheit, neutrale Elemente, Kommutativität, Distributivität (beide Richtungen!), Komplement, Mächtigkeit ≥ 2.</li>
+<li>Theoreme: Idempotenz, Operationen mit neutralen Elementen, Absorption, Involution, Assoziativität, De Morgan.</li>
+<li>Satz: $\ol{F(x_1,\dots,x_n)}=F_D(\ol{x_1},\dots,\ol{x_n})$ – verallgemeinertes De Morgan.</li>
+</ul>
+<details><summary>ILIAS-Zuordnung Theoreme (Beispiel)</summary><div class="in">
+<ul class="tight"><li>$\ol{x_1\lor x_2}=\ol{x_1}\,\ol{x_2}$ → De Morgan</li><li>$(x_1\lor x_2)\land x_2=x_2$ → Absorption</li><li>$x\lor1=1$ → Operation mit neutralen Elementen</li><li>$(x_1\lor x_2)\lor x_3=x_1\lor(x_2\lor x_3)$ → Assoziativität</li><li>$x\lor x=x$ → Idempotenz</li><li>$\ol{\ol x}=x$ → Involution</li></ul>
+</div></details>
+
+<h3 id="k4-2">4.2 Darstellung kombinatorischer Logikfunktionen</h3>
+<ul class="tight">
+<li>Funktionstabelle mit Belegungsindex (BIH, hex). Einsstellen $F^{(1)}$, Nullstellen $F^{(0)}$, Freistellen $F^{(d)}$ (don't care).</li>
+<li>Karnaugh-Tafeln: Nachbarfelder haben Hamming-Distanz 1 (Gray-Code-Achsen).</li>
+<li>Binäre Entscheidungsdiagramme (BDD): Pfade zu Endknoten 1 → $B^{(1)}$, zu 0 → $B^{(0)}$; reduziert durch Zusammenfassen gleicher Teilgraphen.</li>
+</ul>
+<details><summary>Beispiel: BCD-Ziffer durch 3 teilbar (Folie 4.2.4)</summary><div class="in">
+<p>$F^{(1)}=\{0,3,6,9\}$, $F^{(0)}=\{1,2,4,5,7,8\}$, $F^{(d)}=\{A..F\}$ (keine gültigen BCD-Ziffern).</p>
+<div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","vals":"1001001001dddddd","idx":1}'></div>
+</div></details>
+
+<h3 id="k4-3">4.3 Normalformen</h3>
+<ul class="tight">
+<li>Minterm: UND-Term mit genau einer Einsstelle; Maxterm: ODER-Term mit genau einer Nullstelle.</li>
+<li><b>Darstellungssatz:</b> jede Funktion = ODER der Minterme ihrer Einsstellen (DNF). <b>Dual:</b> UND der Maxterme der Nullstellen (KNF).</li>
+<li>NAND/NAND aus DNF, NOR/NOR aus KNF (De Morgan). NAND mit invertierten Eingängen = ODER, NOR mit invertierten Eingängen = UND.</li>
+</ul>
+<details><summary>Beispiel: Ungerade-Parität $F(x_1,x_2,x_3)$ (Folien 4.3.5–4.3.13)</summary><div class="in">
+<table class="t mono"><tr><th>BIH</th><th>x1 x2 x3</th><th>F</th></tr>
+<tr><td>0</td><td>000</td><td>0</td></tr><tr class="hl"><td>1</td><td>001</td><td>1</td></tr><tr class="hl"><td>2</td><td>010</td><td>1</td></tr><tr><td>3</td><td>011</td><td>0</td></tr><tr class="hl"><td>4</td><td>100</td><td>1</td></tr><tr><td>5</td><td>101</td><td>0</td></tr><tr><td>6</td><td>110</td><td>0</td></tr><tr class="hl"><td>7</td><td>111</td><td>1</td></tr></table>
+<p>DNF: $F=\ol{x_1}\,\ol{x_2}x_3\lor\ol{x_1}x_2\ol{x_3}\lor x_1\ol{x_2}\,\ol{x_3}\lor x_1x_2x_3$<br>
+KNF: $F=(x_1\lor x_2\lor x_3)(x_1\lor\ol{x_2}\lor\ol{x_3})(\ol{x_1}\lor x_2\lor\ol{x_3})(\ol{x_1}\lor\ol{x_2}\lor x_3)$<br>
+NAND/NAND: $F=\ol{\ol{\min_1}\land\ol{\min_2}\land\ol{\min_4}\land\ol{\min_7}}$ · NOR/NOR: $F=\ol{\ol{\mathrm{Max}_0}\lor\ol{\mathrm{Max}_3}\lor\ol{\mathrm{Max}_5}\lor\ol{\mathrm{Max}_6}}$</p>
+</div></details>
+
+<h3 id="k4-4">4.4 Minimierung von Logikfunktionen</h3>
+<ul class="tight">
+<li>Grundlage: $y_ux_i\lor y_u\ol{x_i}=y_u$ (Minterme) bzw. $(y_o\lor x_i)(y_o\lor\ol{x_i})=y_o$ (Maxterme).</li>
+<li><b>Belegungsblock (Cube)</b>: z. B. $[0\,1\,-\,-]$ fasst 4 Belegungen zusammen.</li>
+<li><b>Primimplikant</b>: UND-Term, der F impliziert, aber nach Entfernen einer Variablen nicht mehr. <b>Primimplikat</b>: dual für Nullstellen.</li>
+<li>Herausgehobene Einsstelle (nur von einem PI überdeckt) → wesentlicher PI.</li>
+<li>Kostenfunktion: Anzahl Gatter, bei Gleichheit Anzahl Eingänge (in der Klausur: Summe der Gattereingänge).</li>
+</ul>
+<details open><summary>Minimierung Beispiel 1 (Folie 4.4.12): $F^{(1)}=\{0,1,2,3,4,5,7,E,F\}$</summary><div class="in">
+<p class="small">Achsen wie auf der Folie: $x_1x_2$ oben, $x_3x_4$ links, Index $=x_1x_2x_3x_4$. Kleine graue Zahlen = Belegungsindex.</p>
+<div class="fig"><div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","vals":"1111110100000011","g":[{"b":"00--","l":"PI1"},{"b":"0-0-","l":"PI2"},{"b":"0--1","l":"PI3"},{"b":"-111","l":"PI4"},{"b":"111-","l":"PI5"}],"star":[2,4,14],"idx":1}'></div>
+<div><table class="t mono"><tr><th>PI</th><th>Block</th><th>Term</th></tr>
+<tr><td>PI1*</td><td>[00−−]</td><td>$\ol{x_1}\,\ol{x_2}$</td></tr><tr><td>PI2*</td><td>[0−0−]</td><td>$\ol{x_1}\,\ol{x_3}$</td></tr><tr><td>PI3</td><td>[0−−1]</td><td>$\ol{x_1}x_4$</td></tr><tr><td>PI4</td><td>[−111]</td><td>$x_2x_3x_4$</td></tr><tr><td>PI5*</td><td>[111−]</td><td>$x_1x_2x_3$</td></tr></table></div></div>
+<ol class="tight"><li>Herausgehobene Einsstellen: 2 (nur PI1), 4 (nur PI2), E (nur PI5) → PI1, PI2, PI5 wesentlich.</li>
+<li>Streichen der davon überdeckten Einsstellen → übrig bleibt nur 7 (0111).</li>
+<li>7 wird von PI3 und PI4 überdeckt, beide gleich viele Einsstellen übrig → PI4 hat mehr Variablen → gestrichen.</li></ol>
+<p>$F=\ol{x_1}\,\ol{x_2}\lor\ol{x_1}\,\ol{x_3}\lor\ol{x_1}x_4\lor x_1x_2x_3$ <span class="small">(mit dem Skript per Quine-McCluskey nachgeprüft ✓)</span></p>
+</div></details>
+<details><summary>Minimierung Beispiel 2 (Folie 4.4.15): keine herausgehobene Einsstelle → Verzweigung</summary><div class="in">
+<p>$F^{(1)}=\{1,5,7,9,B,F\}$. Sechs PI mit je 3 Variablen, jede Einsstelle doppelt überdeckt. Man wählt eine Einsstelle (0001) und verzweigt:</p>
+<div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","vals":"0100010101010001","g":[{"b":"0-01","l":"PI1"},{"b":"-111","l":"PI3"},{"b":"10-1","l":"PI5"}],"idx":1}'></div>
+<p>Lösung A: $F=\ol{x_1}\,\ol{x_3}x_4\lor x_2x_3x_4\lor x_1\ol{x_2}x_4$ · Lösung B: $F=\ol{x_1}x_2x_4\lor x_1x_3x_4\lor\ol{x_2}\,\ol{x_3}x_4$ (gleiche Kosten).</p>
+</div></details>
+<details><summary>Minimierung Beispiel 3 mit Freistellen (Folie 4.4.21)</summary><div class="in">
+<p>$F^{(1)}=\{4,5,D,F\}$, $F^{(d)}=\{2,3,7,9,E\}$.</p>
+<div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","vals":"00dd11d00d0001d1","g":[{"b":"010-","l":"PI1"},{"b":"-1-1","l":"PI2"}],"star":[4],"idx":1}'></div>
+<p>PI: $[010-]$, $[-1-1]$, $[1-01]$, $[111-]$. Herausgehoben: 0100 → PI1 wesentlich. Rest (D, F) deckt PI2 alleine ab → $F=\ol{x_1}x_2\ol{x_3}\lor x_2x_4$.</p>
+</div></details>
+<details><summary>Minimierung über Nullstellen (Primimplikate, Folie 4.4.26)</summary><div class="in">
+<p>Gleiches Verfahren auf Nullstellen; Ergebnis ist eine UND-Verknüpfung von ODER-Termen. Belegungsblock $[0\,1\,-\,1]$ ↦ $(x_1\lor\ol{x_2}\lor\ol{x_4})$ – Belegung 0 bleibt <b>unnegiert</b>, Belegung 1 wird <b>negiert</b>.</p>
+<table class="t"><tr><th>Minterm-Seite</th><th>Maxterm-Seite</th></tr><tr><td>Primimplikant PI</td><td>Primimplikat PK</td></tr><tr><td>herausgehobene Einsstelle</td><td>herausgehobene Nullstelle</td></tr><tr><td>wesentlicher PI</td><td>wesentliches PK</td></tr><tr><td>ODER von UND-Termen</td><td>UND von ODER-Termen</td></tr></table>
+</div></details>
+</div>
+
+<!-- ======== KAP 5 ======== -->
+<div class="card" id="k5">
+<h2 style="margin-top:0">Kapitel 5 – Bauelemente der Digitaltechnik</h2>
+<div class="box"><b>Kurzfassung:</b> Transistoren als gesteuerte Schalter. NMOS schaltet gut die 0 durch, PMOS gut die 1. Ein CMOS-Gatter besteht aus einem P-Netz (gegen $U_{DD}$) und einem dazu dualen N-Netz (gegen GND); es realisiert immer eine invertierende Funktion $y=\ol{F_N}$. Komplexgatter (AND-OR-INV) setzen beliebige Reihen-/Parallelschaltungen um.</div>
+<h4>Kernkonzepte</h4>
+<ul class="tight">
+<li>Entwicklung: Relais → Röhre → Transistor (Bipolar, MOS). Dotierung: 5-wertig (P, As, Sb) → n-Halbleiter; 3-wertig (B, Ga, In) → p-Halbleiter. pn-Übergang: Durchlass ≈ 0,7 V.</li>
+<li>MOS-Modell: steuerbarer Widerstand, $U_T\approx0{,}2\,U_{DD}$; leitet für $U_{GS}>U_T$ (NMOS).</li>
+<li>Schalterlogik: Reihe = UND, parallel = ODER. Pfad gegen 1 für Einsstellen, Pfad gegen 0 für Nullstellen.</li>
+<li><b>Transmission-Gate</b>: NMOS ‖ PMOS mit komplementären Gates → beide Pegel verlustfrei.</li>
+<li>XOR in CMOS benötigt invertierte Eingänge: $F_P=F_{XOR}$ mit $\ol{x}$ an den Gates.</li>
+<li>Dynamik: Lastkapazität → Verzögerung $t_{pHL}$, $t_{pLH}$; Modell = ideale Logik + Verzögerung $t_p$.</li>
+<li>Schaltungsfamilien: TTL (74xx, LS, ALS, F …; 5 V), CMOS (4000, HC/HCT, AC/ACT; 2–6 V). Kennwerte $U_{IL,max}$, $U_{IH,min}$, $U_{OL,max}$, $U_{OH,min}$.</li>
+</ul>
+<details open><summary>Grundgatter in CMOS</summary><div class="in"><div class="fig">
+<div><div class="small">Inverter $y=\ol x$</div><div class="cmos" data-cmos='{"p":"x","n":"x"}'></div></div>
+<div><div class="small">NAND2 $y=\ol{x_1x_2}$</div><div class="cmos" data-cmos='{"p":["p","x1","x2"],"n":["s","x1","x2"]}'></div></div>
+<div><div class="small">NOR2 $y=\ol{x_1\lor x_2}$</div><div class="cmos" data-cmos='{"p":["s","x1","x2"],"n":["p","x1","x2"]}'></div></div>
+</div></div></details>
+<details><summary>Komplexgatter AND-OR-INV (Folie 5.3.8): $y=\ol{x_1x_2x_3\lor x_4x_5x_6}$</summary><div class="in">
+<p>$F_N=x_1x_2x_3\lor x_4x_5x_6$ (zwei Reihenketten parallel), $F_P$ dual: $(x_1\parallel x_2\parallel x_3)$ in Reihe mit $(x_4\parallel x_5\parallel x_6)$.</p>
+<div class="cmos" data-cmos='{"p":["s",["p","x1","x2","x3"],["p","x4","x5","x6"]],"n":["p",["s","x1","x2","x3"],["s","x4","x5","x6"]]}'></div>
+</div></details>
+<details><summary>Kochrezept: Komplexgatter analysieren / ergänzen</summary><div class="in">
+<ol class="tight">
+<li>P-Netz gegeben: jeden PMOS mit Gate $g$ als Literal $\ol g$ lesen; Reihe = ∧, parallel = ∨ → das ist direkt $y$.</li>
+<li>Alternativ: N-Netz-Funktion $F_N$ bilden (Gate $g$ als $g$, Reihe ∧, parallel ∨) → $y=\ol{F_N}$.</li>
+<li>N-Netz ergänzen: Topologie des P-Netzes <b>dualisieren</b> (Reihe ↔ parallel), Gate-Signale <b>unverändert</b> übernehmen.</li>
+<li>Kontrolle: für eine Belegung leitet genau eines der Netze.</li>
+</ol>
+</div></details>
+</div>
+</div></div></section>
+<!-- ===================== AUFGABEN-POOL ===================== -->
+<section class="tab" id="tab-pool">
+<h1>Aufgaben-Pool</h1>
+<p class="lead">Alle Teilaufgaben der Kurzklausuren WiSe 21–24, die ILIAS-Übung und neue Aufgaben im gleichen Stil. Jede Musterlösung wurde nachgerechnet (KV-Minimierungen zusätzlich per Quine-McCluskey-Skript). Abweichungen sind mit <span class="pill" style="border-color:var(--err);color:var(--err)">Korrektur</span> gekennzeichnet.</p>
+<div class="filters" id="filters">
+  <div class="grp"><span class="lbl">Kapitel</span>
+    <button class="chip on" data-f="chap" data-v="all">Alle</button>
+    <button class="chip" data-f="chap" data-v="z">Zahlen &amp; Arithmetik</button>
+    <button class="chip" data-f="chap" data-v="c">Codes</button>
+    <button class="chip" data-f="chap" data-v="a">Schaltalgebra &amp; NAND</button>
+    <button class="chip" data-f="chap" data-v="k">KV &amp; Kosten</button>
+    <button class="chip" data-f="chap" data-v="m">CMOS</button>
+  </div>
+  <div class="grp"><span class="lbl">Typ</span>
+    <button class="chip on" data-f="src" data-v="all">Alle</button>
+    <button class="chip" data-f="src" data-v="alt">Altklausur</button>
+    <button class="chip" data-f="src" data-v="neu">Neu</button>
+    <button class="chip" data-f="src" data-v="ilias">ILIAS</button>
+  </div>
+  <div class="grp"><span class="lbl">Status</span>
+    <button class="chip on" data-f="st" data-v="all">Alle</button>
+    <button class="chip" data-f="st" data-v="open">Offen</button>
+    <button class="chip" data-f="st" data-v="done">Gelöst</button>
+  </div>
+  <input type="search" id="q" placeholder="Suchen (z. B. Huffman, 2K, CMOS)…">
+  <span class="count" id="count"></span>
+</div>
+<div id="pool" data-hl="pool">
+
+<!-- ================= WiSe 2021 ================= -->
+<article class="task" data-id="w21-1a" data-chap="z" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 21 · A1(a)" data-title="Darstellungen: vorzeichenlos / VB / 2K">
+<div class="q"><p>Füllen Sie die Tabelle aus, nicht mögliche Umwandlungen mit <b>X</b>:</p>
+<table class="t"><tr><th class="l"></th><th>vorzeichenlos</th><th>Vorzeichen-Betrag</th><th>Zweierkomplement</th></tr>
+<tr><td class="l">Wert $3_{10}$ mit 4 Bit</td><td></td><td></td><td></td></tr>
+<tr><td class="l">Wert $-3_{10}$ mit 4 Bit</td><td></td><td></td><td></td></tr>
+<tr><td class="l">$1001_2$ auf 6 Bit erweitern</td><td></td><td></td><td></td></tr>
+<tr><td class="l">$111011_2$ auf 4 Bit verkürzen</td><td></td><td></td><td></td></tr></table></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Jede Spalte interpretiert das Bitmuster anders! Erst den <b>Wert</b> im jeweiligen Format bestimmen, dann prüfen, ob er im Zielformat darstellbar ist. Erweitern: vorzeichenlos → Nullen, VB → Nullen <i>hinter</i> dem Vorzeichenbit, 2K → MSB kopieren.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th class="l"></th><th>vorzeichenlos</th><th>VB</th><th>2K</th></tr>
+<tr><td class="l">3</td><td>0011</td><td>0011</td><td>0011</td></tr>
+<tr><td class="l">−3</td><td>X</td><td>1011</td><td>1101</td></tr>
+<tr><td class="l">1001 → 6 Bit</td><td>001001</td><td>100001</td><td>111001</td></tr>
+<tr><td class="l">111011 → 4 Bit</td><td>X</td><td>X</td><td>1011</td></tr></table>
+<ul class="tight">
+<li>−3 im 2K: $0011\to$ invertieren $1100$ → $+1$ → $1101$. VB: Vorzeichen 1 + Betrag 011.</li>
+<li>$1001$ erweitern: vorzeichenlos (=9) → 001001; VB (=−1): Vorzeichen bleibt vorn, Betrag 001 → <b>1</b>00001; 2K (=−7): Vorzeichen kopieren → <b>11</b>1001.</li>
+<li>$111011$ verkürzen: vorzeichenlos = 59 &gt; 15 → X. VB = $-(11011_2)=-27$, |−27| &gt; 7 → X. 2K = $-32+16+8+2+1=-5$ ∈ [−8, 7] und die zwei wegfallenden Bits (11) gleichen dem neuen MSB (1) → <b>1011</b>.</li></ul>
+<div class="box ok">Musterlösung nachgerechnet: ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-1b" data-chap="z" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 21 · A1(b)" data-title="Multiplikation im Zweierkomplement 1101 × 1011">
+<div class="q"><p>Gegeben $A=1101_2$, $B=1011_2$ (2K). Bilden Sie $A\cdot B$ durch binäre Multiplikation im Zweierkomplement – <b>ohne</b> Umwandlung in eine andere Darstellung. Rechenweg angeben.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Ergebnis hat 8 Bit. Für $b_0,b_1,b_2$ jeweils $A\cdot2^i$ (vorzeichenerweitert auf 8 Bit) notieren. Das MSB $b_3$ hat Gewicht $-8$ → hier das <b>Zweierkomplement von A</b> (invertieren +1), um 3 Stellen verschoben, addieren.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">        1101 × 1011        <span class="c">A = −3, B = −5 (nur zur Kontrolle)</span>
+<span class="c">b0=1</span>    1 1 1 1 1 1 0 1     <span class="c">A, vorzeichenerweitert</span>
+<span class="c">b1=1</span>    1 1 1 1 1 0 1 ·     <span class="c">A·2</span>
+<span class="c">b2=0</span>    0 0 0 0 0 0 · ·
+<span class="c">b3=1</span>    0 0 0 1 0 · · ·     <span class="c">invertiertes A (0010)</span>
+<span class="c">  +1</span>    0 0 0 0 1 · · ·     <span class="c">+1 → −A = 00011</span>
+        ───────────────
+     (1)<span class="r">0 0 0 0 1 1 1 1</span>     <span class="c">Übertrag gestrichen → +15 ✓</span></pre>
+<p>Kontrolle in Dezimal: $253+250+24=527$; $527 \bmod 256 = 15$ ✓. Alternativ (Operanden vertauscht) ergibt sich ebenfalls 00001111.</p>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-1c" data-chap="z" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 21 · A1(c)" data-title="23,1875 → binär und hexadezimal">
+<div class="q"><p>Wandeln Sie $A_{10}=23{,}1875$ mit Divisions-/Multiplikationsschema in $B_2$ um, anschließend in $B_{16}$.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Ganzzahlteil: durch 2 teilen, Reste rückwärts lesen. Nachkommateil: mal 2, ganzzahlige Teile vorwärts lesen. Hex: 4er-Gruppen vom Komma aus.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">23 : 2 = 11  R 1   (LSB)      0,1875·2 = 0,375  → 0 (MSB)
+11 : 2 =  5  R 1              0,375 ·2 = 0,75   → 0
+ 5 : 2 =  2  R 1              0,75  ·2 = 1,5    → 1
+ 2 : 2 =  1  R 0              0,5   ·2 = 1,0    → 1 (LSB, Rest 0 → fertig)
+ 1 : 2 =  0  R 1   (MSB)
+B₂  = <span class="r">10111,0011</span>
+B₁₆ = 0001 0111 , 0011 = <span class="r">17,3</span></pre>
+<p>Probe: $16+7+3/16=23{,}1875$ ✓</p><div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-1d" data-chap="a" data-src="alt" data-pts="4" data-min="3" data-exam="WiSe 21 · A1(d)" data-title="Gattertabelle: NOT, NAND, XOR, NOR">
+<div class="q"><p>Ergänzen Sie Logikfunktion (nur Negation, UND, ODER) und Gattername zu den Symbolen: <code>1</code> mit Kreis am Ausgang (1 Eingang), <code>&amp;</code> mit Kreis, <code>=1</code>, <code>≥1</code> mit Kreis.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Kreis = Negation des Ausgangs. „=1“: Ausgang 1, wenn genau ein Eingang 1 ist. XOR nur mit ¬, ∧, ∨ ausdrücken!</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t"><tr><th>Symbol</th><th>Logikfunktion</th><th>Name</th></tr>
+<tr><td>1 ○</td><td>$y=\ol a$</td><td>Inverter / NICHT (NOT)</td></tr>
+<tr><td>&amp; ○</td><td>$y=\ol{a\land b}$</td><td>NICHT-UND (NAND)</td></tr>
+<tr><td>=1</td><td>$y=(a\land\ol b)\lor(\ol a\land b)$ oder $(a\lor b)\land\ol{a\land b}$</td><td>Exklusiv-ODER (XOR)</td></tr>
+<tr><td>≥1 ○</td><td>$y=\ol{a\lor b}$</td><td>NICHT-ODER (NOR)</td></tr></table>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-1e" data-chap="c" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 21 · A1(e)" data-title="Optimierte Codierung (Vögel in Neuseeland)">
+<div class="q"><p>Sichtungen: Lachtaube 4 (alt 11), Maori-Glockenhonigfresser 5 (alt 10), Dodo 1 (alt 01). Erstellen Sie eine optimierte Präfix-Codierung; <b>die Lachtaube soll nur 0en enthalten</b>.<br>2. Wie viele Bit werden bei 2 Lachtauben, 6 Honigfressern und 2 Dodos übertragen (alt und optimiert)?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Huffman: die zwei seltensten zuerst zusammenfassen (1+4). Der häufigste Vogel bekommt ein 1-Bit-Codewort. Für Teil 2 die <b>neuen</b> Anzahlen (2, 6, 2) verwenden.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">Dodo(1) + Lachtaube(4) = 5 ; dann 5 + Honigfresser(5) = 10
+            (10)
+          0/    \1
+         (5)    Honigfresser → <span class="r">1</span>
+       0/   \1
+ Lachtaube  Dodo
+   <span class="r">00</span>        <span class="r">01</span></pre>
+<p>Präfixfrei ✓, Lachtaube = 00 (nur Nullen) ✓.</p>
+<p>Alt: alle Codewörter 2 Bit, 10 Sichtungen → $2\cdot2+6\cdot2+2\cdot2=\mathbf{20}$ Bit.<br>Optimiert: $2\cdot2+6\cdot1+2\cdot2=\mathbf{14}$ Bit.</p>
+<div class="box err"><b>Korrektur-Hinweis:</b> Die Musterlösung schreibt für „alt“ den Rechenweg $4\cdot2+5\cdot2+1\cdot2=20$ – das sind die Zahlen aus der <i>Tabelle</i>, nicht die gefragten Sichtungen (2, 6, 2). Das Ergebnis 20 stimmt nur zufällig (beides 10 Symbole à 2 Bit). Richtig: $2\cdot2+6\cdot2+2\cdot2=20$.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-2ab" data-chap="k" data-src="alt" data-pts="4" data-min="5" data-exam="WiSe 21 · A2(a,b)" data-title="Periodische Funktion f(x) codieren + Funktionstabelle">
+<div class="q"><p>Periodische Funktion mit $T=8$ (Graph: Stützstellen $x=0..8$):</p>
+<div class="svgfig"><svg viewBox="0 0 400 170" width="400"><g stroke="#30363d">
+<line x1="40" y1="20" x2="40" y2="140"/><line x1="40" y1="140" x2="390" y2="140"/>
+<g stroke-dasharray="3 3"><line x1="40" y1="30" x2="380" y2="30"/><line x1="40" y1="60" x2="380" y2="60"/><line x1="40" y1="90" x2="380" y2="90"/><line x1="40" y1="120" x2="380" y2="120"/></g></g>
+<g fill="#9da7b3" font-size="12"><text x="22" y="34">9</text><text x="22" y="64">8</text><text x="22" y="94">7</text><text x="22" y="124">6</text>
+<text x="36" y="156">0</text><text x="76" y="156">1</text><text x="116" y="156">2</text><text x="156" y="156">3</text><text x="196" y="156">4</text><text x="236" y="156">5</text><text x="276" y="156">6</text><text x="316" y="156">7</text><text x="356" y="156">8</text><text x="380" y="156">x</text></g>
+<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="40,60 80,30 120,60 160,90 200,120 240,90 280,120 320,30 360,60"/>
+<g fill="#58a6ff"><circle cx="40" cy="60" r="3"/><circle cx="80" cy="30" r="3"/><circle cx="120" cy="60" r="3"/><circle cx="160" cy="90" r="3"/><circle cx="200" cy="120" r="3"/><circle cx="240" cy="90" r="3"/><circle cx="280" cy="120" r="3"/><circle cx="320" cy="30" r="3"/><circle cx="360" cy="60" r="3"/></g></svg></div>
+<p>(a) Codieren Sie die Funktionswerte durch $Y=y_1y_0$ (aufsteigend: kleinster Wert ↦ kleinstes Codewort). (b) Funktionstabelle für $x=0..15$ ($x=x_3x_2x_1x_0$) mit $f(x)$, $y_1$, $y_0$.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Werte ablesen: nur 6, 7, 8, 9 kommen vor → 2 Bit reichen. Periode 8: $f(x+8)=f(x)$, also Zeilen 8–15 = Zeilen 0–7.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>(a) 6 ↦ 00, 7 ↦ 01, 8 ↦ 10, 9 ↦ 11.</p>
+<table class="t mono"><tr><th>#</th><th>x3x2x1x0</th><th>f</th><th>y1</th><th>y0</th><th>#</th><th>x3x2x1x0</th><th>f</th><th>y1</th><th>y0</th></tr>
+<tr><td>0</td><td>0000</td><td>8</td><td>1</td><td>0</td><td>8</td><td>1000</td><td>8</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0001</td><td>9</td><td>1</td><td>1</td><td>9</td><td>1001</td><td>9</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0010</td><td>8</td><td>1</td><td>0</td><td>10</td><td>1010</td><td>8</td><td>1</td><td>0</td></tr>
+<tr><td>3</td><td>0011</td><td>7</td><td>0</td><td>1</td><td>11</td><td>1011</td><td>7</td><td>0</td><td>1</td></tr>
+<tr><td>4</td><td>0100</td><td>6</td><td>0</td><td>0</td><td>12</td><td>1100</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><td>5</td><td>0101</td><td>7</td><td>0</td><td>1</td><td>13</td><td>1101</td><td>7</td><td>0</td><td>1</td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>0</td><td>0</td><td>14</td><td>1110</td><td>6</td><td>0</td><td>0</td></tr>
+<tr><td>7</td><td>0111</td><td>9</td><td>1</td><td>1</td><td>15</td><td>1111</td><td>9</td><td>1</td><td>1</td></tr></table>
+<p class="small">Beobachtung: $y_0=x_0$ (ungerade x ↦ ungerader Funktionswert 7 oder 9).</p>
+<div class="box ok">Musterlösung ✓ korrekt. (Kleinigkeit: Aufgabentext sagt „0 &lt; x &lt; 15“, gemeint ist $0\le x\le15$.)</div></div></details>
+</article>
+
+<article class="task" data-id="w21-2c" data-chap="k" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 21 · A2(c)" data-title="Funktionstabelle → KV-Diagramme y1, y0">
+<div class="q"><p>Übertragen Sie $y_1$ und $y_0$ aus Teil (b) in KV-Diagramme (oben $x_3x_2$, links $x_1x_0$).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Feld (Zeile $x_1x_0$, Spalte $x_3x_2$) hat Index $x_3x_2x_1x_0$. Beachte: Spalte/Zeile „11“ steht vor „10“.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in"><div class="fig">
+<div><b>y1</b><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,1,2,7,8,9,10,15],"idx":1}'></div></div>
+<div><b>y0</b><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[1,3,5,7,9,11,13,15],"idx":1}'></div></div></div>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-2d" data-chap="k" data-src="alt" data-pts="6" data-min="6" data-exam="WiSe 21 · A2(d)" data-title="Minimierung über Nullstellen (Primimplikate)">
+<div class="q"><p>Minimieren Sie G über die <b>Nullstellen</b>: Primimplikate einzeichnen, Belegungsblöcke und Variablennotation angeben, herausgehobene Nullstellen und wesentliche PK markieren.</p>
+<div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,1,2,3,5,8,10,11,15]}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Nullstellen: 4, 6, 7, 9, 12, 13, 14. Suche zuerst den größten Block (4er: Spalten 01 &amp; 11, Zeilen 00 &amp; 10). Variablennotation: Belegung 0 → $x$, Belegung 1 → $\ol x$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="fig"><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,1,2,3,5,8,10,11,15],"g":[{"b":"-1-0","l":"PK1"},{"b":"1-01","l":"PK2"},{"b":"011-","l":"PK3"},{"b":"110-","l":"PK4"}],"star":[4,7,9,14],"idx":1}'></div>
+<table class="t mono"><tr><th>PK</th><th>[x3 x2 x1 x0]</th><th>Variablennotation</th></tr>
+<tr><td>PK1*</td><td>[− 1 − 0]</td><td>$\ol{x_2}\lor x_0$</td></tr>
+<tr><td>PK2*</td><td>[1 − 0 1]</td><td>$\ol{x_3}\lor x_1\lor\ol{x_0}$</td></tr>
+<tr><td>PK3*</td><td>[0 1 1 −]</td><td>$x_3\lor\ol{x_2}\lor\ol{x_1}$</td></tr>
+<tr><td>PK4</td><td>[1 1 0 −]</td><td>$\ol{x_3}\lor\ol{x_2}\lor x_1$</td></tr></table></div>
+<ul class="tight"><li>Herausgehobene Nullstellen: 4 und 14 (nur PK1), 9 (nur PK2), 7 (nur PK3).</li>
+<li>PK4 überdeckt 12 (schon in PK1) und 13 (schon in PK2) → überflüssig.</li></ul>
+<p>Minimalprodukt: $G=(\ol{x_2}\lor x_0)(\ol{x_3}\lor x_1\lor\ol{x_0})(x_3\lor\ol{x_2}\lor\ol{x_1})$</p>
+<div class="box ok">Musterlösung ✓ korrekt (per Quine-McCluskey bestätigt). Herausgehoben sind 4, 7, 9 <i>und</i> 14.</div></div></details>
+</article>
+
+<article class="task" data-id="w21-2e" data-chap="k" data-src="alt" data-pts="4" data-min="3" data-exam="WiSe 21 · A2(e)" data-title="Kosten KNF vs. Minimalprodukt">
+<div class="q"><p>Berechnen Sie für G aus (d) die Kosten als KNF und als Minimalprodukt (Summe der Gattereingänge).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">KNF: ein Maxterm (OR4) pro Nullstelle + ein AND über alle Maxterme + Inverter (jede Variable kommt irgendwo negiert vor?).</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">KNF:  7 Nullstellen → 7·OR4 = 28,  1·AND7 = 7,  INV: x3,x2,x1,x0 = 4
+      K_KNF = 28 + 7 + 4 = <span class="r">39</span>
+Min:  1·OR2 + 2·OR3 + 1·AND3 + 4·INV (x̄2, x̄3, x̄0, x̄1)
+      K_min = 2 + 6 + 3 + 4 = <span class="r">15</span></pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<!-- ================= WiSe 2022 ================= -->
+<article class="task" data-id="w22-1a" data-chap="c" data-src="alt" data-pts="1" data-min="1" data-exam="WiSe 22 · A1(a)" data-title="Bitanzahl: 10 Bleche, 3 Varianten">
+<div class="q"><p>10 verschiedene Bleche sollen binär codiert werden. 1) Bits $m_1$? 2) Pro Blech gibt es 3 Varianten – Bits $m_2$?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$m=\lceil\log_2 n\rceil$, bei Varianten die Anzahl der Kombinationen multiplizieren.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>1) $m_1=\lceil\log_2 10\rceil=4$ (da $8&lt;10\le16$).<br>2) $10\cdot3=30$ Kombinationen → $m_2=\lceil\log_2 30\rceil=5$ (da $16&lt;30\le32$).</p>
+<div class="box err"><b>Korrektur-Hinweis:</b> In der Musterlösung fehlt diese Teilaufgabe komplett (nur „(a) Lösung“ ohne Inhalt). Falle: $4+\lceil\log_2 3\rceil=6$ Bit wäre möglich, aber <b>nicht minimal</b>.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-1b" data-chap="m" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 22 · A1(b)" data-title="CMOS-Schaltung für y = ((x1∧x2)∨x3)∧x4">
+<div class="q"><p>Implementieren Sie $y=((x_1\land x_2)\lor x_3)\land x_4$ als CMOS-Schaltung. Es stehen $x_i$ und $\ol{x_i}$ zur Verfügung.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">CMOS invertiert immer. Trick: Gates mit $\ol{x_i}$ ansteuern. Ein PMOS mit Gate $\ol{x_i}$ leitet bei $x_i=1$ → P-Netz direkt nach der Formel aufbauen (∧ = Reihe, ∨ = parallel), N-Netz dual.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<ul class="tight"><li>P-Netz (leitet ⇔ y = 1): $(\ol{x_1}$ – $\ol{x_2}$ in Reihe$)\parallel\ol{x_3}$, das Ganze in Reihe mit $\ol{x_4}$.</li>
+<li>N-Netz dual: $(\ol{x_1}\parallel\ol{x_2})$ in Reihe mit $\ol{x_3}$, das Ganze parallel zu $\ol{x_4}$. Es leitet bei $((\ol{x_1}\lor\ol{x_2})\ol{x_3})\lor\ol{x_4}=\ol y$ ✓.</li></ul>
+<div class="cmos" data-cmos='{"p":["s",["p",["s","!x1","!x2"],"!x3"],"!x4"],"n":["p",["s",["p","!x1","!x2"],"!x3"],"!x4"]}'></div>
+<p>8 Transistoren. Probe: $x=1111$: P leitet (alle Gates 0) → $y=1$ ✓; $x_4=0$: $\ol{x_4}=1$ → NMOS leitet → $y=0$ ✓.</p>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-1c" data-chap="c" data-src="alt" data-pts="3" data-min="3" data-exam="WiSe 22 · A1(c)" data-title="Schaltung für ungerades Paritätsbit">
+<div class="q"><p>$B=b_3b_2b_1b_0$ soll mit <b>ungerader</b> Parität gesichert werden. Zeichnen Sie eine Schaltung für das Paritätsbit P (nur AND-2, OR-2, XOR-2, NOT).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">XOR aller Bits = 1 bei ungerader Anzahl Einsen. Bei ungerader Parität muss P die Gesamtzahl ungerade machen → P = 1, wenn die Anzahl in B gerade ist.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>$P=\ol{(b_3\oplus b_2)\oplus(b_1\oplus b_0)}$ → 3 XOR-2 als Baum + 1 Inverter.</p>
+<div class="svgfig"><svg viewBox="0 0 360 130" width="360"><g fill="none" stroke="#9da7b3" stroke-width="1.5">
+<rect x="70" y="10" width="40" height="40" rx="3"/><rect x="70" y="80" width="40" height="40" rx="3"/><rect x="170" y="45" width="40" height="40" rx="3"/><rect x="250" y="50" width="30" height="30" rx="3"/><circle cx="284" cy="65" r="4"/>
+<path d="M30 20H70M30 40H70M30 90H70M30 110H70M110 30H140V55H170M110 100H140V75H170M210 65H250M288 65H330"/></g>
+<g fill="#e6edf3" font-size="13"><text x="8" y="24">b₃</text><text x="8" y="44">b₂</text><text x="8" y="94">b₁</text><text x="8" y="114">b₀</text><text x="80" y="35">=1</text><text x="80" y="105">=1</text><text x="180" y="70">=1</text><text x="261" y="70">1</text><text x="335" y="70">P</text></g></svg></div>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-1d" data-chap="z" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 22 · A1(d)" data-title="Wertebereiche 4 Bit &amp; redundante Null">
+<div class="q"><p>Geben Sie für 4 Bit die niedrigste/höchste darstellbare Dezimalzahl und „redundante Null (ja/nein)“ an: vorzeichenlos, Vorzeichen-Betrag, Zweierkomplement, Einerkomplement.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">VB und 1K haben +0 und −0. Das 2K ist asymmetrisch (eine negative Zahl mehr).</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t"><tr><th class="l">Format</th><th>min</th><th>max</th><th>red. Null</th></tr>
+<tr><td class="l">vorzeichenlos</td><td>0</td><td>15</td><td>nein</td></tr><tr><td class="l">Vorzeichen-Betrag</td><td>−7</td><td>7</td><td>ja (0000, 1000)</td></tr>
+<tr><td class="l">Zweierkomplement</td><td>−8</td><td>7</td><td>nein</td></tr><tr><td class="l">Einerkomplement</td><td>−7</td><td>7</td><td>ja (0000, 1111)</td></tr></table>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-1e" data-chap="a" data-src="alt" data-pts="1" data-min="1" data-exam="WiSe 22 · A1(e)" data-title="Belegungstabellen NAND-2 und NOR-2">
+<div class="q"><p>Füllen Sie die Belegungstabellen für NAND-2 und NOR-2 aus.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">NAND ist nur bei 11 gleich 0, NOR nur bei 00 gleich 1.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th>x0 x1</th><th>NAND</th><th>NOR</th></tr><tr><td>00</td><td>1</td><td>1</td></tr><tr><td>01</td><td>1</td><td>0</td></tr><tr><td>10</td><td>1</td><td>0</td></tr><tr><td>11</td><td>0</td><td>0</td></tr></table>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-1f" data-chap="z" data-src="alt" data-pts="4" data-min="3" data-exam="WiSe 22 · A1(f)" data-title="16, 2,125 und −2 in verschiedenen Formaten">
+<div class="q"><ol class="tight"><li>$16_{10}$ mit 5 Bit: vorzeichenlos und im 2K.</li><li>$2{,}125_{10}$ als vorzeichenlose Dualzahl und als Hexadezimalzahl.</li><li>$-2_{10}$ mit 6 Bit: 2K und Vorzeichen-Betrag.</li></ol><p>Unmögliches mit X, ohne Rechenweg.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">5-Bit-2K reicht von −16 bis +15. $0{,}125=2^{-3}$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">16 vorzeichenlos (5 Bit) : <span class="r">10000</span>
+16 im 2K (5 Bit)         : <span class="r">X</span>        (max. +15; 10000 wäre −16!)
+2,125 dual               : <span class="r">10,001</span>   (2 + 1/8)
+2,125 hex                : 0010,0010 → <span class="r">2,2</span>   (rechts mit Nullen auffüllen!)
+−2 im 2K (6 Bit)         : 000010 → 111101 + 1 = <span class="r">111110</span>
+−2 VB (6 Bit)            : <span class="r">100010</span></pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-2a" data-chap="k" data-src="alt" data-pts="6" data-min="6" data-exam="WiSe 22 · A2(a)" data-title="Ticketpreise Basketball – Funktionstabelle">
+<div class="q"><p>Basispreise: Kinder (00) 1 €, Jugendliche (01) 4 €, Erwachsene (10) 6 €, Senioren (11) 4 €. Stehplatz ($s=1$): −25 % des Basispreises; Fanclub ($f=1$): zusätzlich −25 % des Basispreises. Preise auf volle 0,50 € <b>aufrunden</b>. Kinder und Senioren erhalten immer Sitzplätze (Stehplatz = d). Codierung $P=p_2p_1p_0.p_{-1}$ (Wertigkeiten $2^2,2^1,2^0,2^{-1}$).</p>
+<p>Tabelle mit Index $=f\,s\,a_1a_0$, Spalten $P_{10}$ und $p_2p_1p_0.p_{-1}$.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Rabatte addieren sich: $f{=}0,s{=}0$: 100 %; genau einer: 75 %; beide: 50 %. Dann aufrunden (0,75 → 1,00). Kinder/Senioren mit $s=1$ → d.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th>#</th><th>f s a1 a0</th><th>Rechnung</th><th>P10</th><th>p2p1p0.p−1</th></tr>
+<tr><td>0</td><td>0000</td><td>1</td><td>1</td><td>001.0</td></tr><tr><td>1</td><td>0001</td><td>4</td><td>4</td><td>100.0</td></tr><tr><td>2</td><td>0010</td><td>6</td><td>6</td><td>110.0</td></tr><tr><td>3</td><td>0011</td><td>4</td><td>4</td><td>100.0</td></tr>
+<tr><td>4</td><td>0100</td><td>Kind steht</td><td>d</td><td>ddd.d</td></tr><tr><td>5</td><td>0101</td><td>0,75·4=3</td><td>3</td><td>011.0</td></tr><tr><td>6</td><td>0110</td><td>0,75·6=4,5</td><td>4,5</td><td>100.1</td></tr><tr><td>7</td><td>0111</td><td>Senior steht</td><td>d</td><td>ddd.d</td></tr>
+<tr><td>8</td><td>1000</td><td>0,75·1=0,75↑</td><td>1</td><td>001.0</td></tr><tr><td>9</td><td>1001</td><td>0,75·4</td><td>3</td><td>011.0</td></tr><tr><td>10</td><td>1010</td><td>0,75·6</td><td>4,5</td><td>100.1</td></tr><tr><td>11</td><td>1011</td><td>0,75·4</td><td>3</td><td>011.0</td></tr>
+<tr><td>12</td><td>1100</td><td>–</td><td>d</td><td>ddd.d</td></tr><tr><td>13</td><td>1101</td><td>0,5·4</td><td>2</td><td>010.0</td></tr><tr><td>14</td><td>1110</td><td>0,5·6</td><td>3</td><td>011.0</td></tr><tr><td>15</td><td>1111</td><td>–</td><td>d</td><td>ddd.d</td></tr></table>
+<div class="box ok">Musterlösung ✓ korrekt. Hauptfalle: Zeile 8 (0,75 → 1).</div></div></details>
+</article>
+
+<article class="task" data-id="w22-2b" data-chap="k" data-src="alt" data-pts="7" data-min="7" data-exam="WiSe 22 · A2(b)" data-title="5-Variablen-KV: Minimierung über Einsstellen">
+<div class="q"><p>$B_F^{(1)}:\{[10000],[11010],[01\!-\!10],[00111],[11000],[00101]\}$ (Reihenfolge $[x_4x_3x_2x_1x_0]$). Einsstellen ins KV eintragen (oben $x_4x_3x_2$: 000 001 011 010 110 111 101 100, links $x_1x_0$), Primimplikanten einzeichnen, herausgehobene Einsstellen markieren, alle PI mit * für wesentliche angeben, minimiertes F.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Der Block $[01-10]$ enthält zwei Einsstellen (01010 und 01110). 5-Var.-KV: Nachbarschaft auch <b>spiegelbildlich</b> zur Mittelachse (zwischen 010 und 110), z. B. 000↔100, 001↔101.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>Einsstellen (dez.): 5, 7, 10, 14, 16, 24, 26.</p>
+<div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_4x_3x_2","ord":"cr","ones":[5,7,10,14,16,24,26],"blank0":1,"g":[{"b":"001-1","l":"PI1"},{"b":"01-10","l":"PI2"},{"b":"-1010","l":"PI3"},{"b":"110-0","l":"PI4"},{"b":"1-000","l":"PI5"}],"star":[5,7,14,16]}'></div>
+<table class="t mono"><tr><th>PI</th><th>x4 x3 x2 x1 x0</th><th>Term</th><th>*</th></tr>
+<tr><td>PI1</td><td>0 0 1 − 1</td><td>$\ol{x_4}\,\ol{x_3}x_2x_0$</td><td>*</td></tr>
+<tr><td>PI2</td><td>0 1 − 1 0</td><td>$\ol{x_4}x_3x_1\ol{x_0}$</td><td>*</td></tr>
+<tr><td>PI3</td><td>− 1 0 1 0</td><td>$x_3\ol{x_2}x_1\ol{x_0}$</td><td></td></tr>
+<tr><td>PI4</td><td>1 1 0 − 0</td><td>$x_4x_3\ol{x_2}\,\ol{x_0}$</td><td></td></tr>
+<tr><td>PI5</td><td>1 − 0 0 0</td><td>$x_4\ol{x_2}\,\ol{x_1}\,\ol{x_0}$</td><td>*</td></tr></table>
+<ul class="tight"><li>Herausgehoben: 5, 7 (PI1), 14 (PI2), 16 (PI5).</li><li>Übrig: 26 (11010) → PI3 oder PI4 (beide 4 Literale) → zwei gleichwertige Lösungen.</li></ul>
+<p>$F=\ol{x_4}\,\ol{x_3}x_2x_0\lor\ol{x_4}x_3x_1\ol{x_0}\lor x_4\ol{x_2}\,\ol{x_1}\,\ol{x_0}\lor x_3\ol{x_2}x_1\ol{x_0}$<br>oder mit $x_4x_3\ol{x_2}\,\ol{x_0}$ statt des letzten Terms.</p>
+<div class="box ok">Musterlösung ✓ korrekt (Quine-McCluskey bestätigt beide Minimallösungen). Nur Tippfehler: doppelte öffnende Klammer „((“.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-2c" data-chap="a" data-src="alt" data-pts="3" data-min="3" data-exam="WiSe 22 · A2(c)" data-title="Strukturbild der KNF">
+<div class="q"><p>$G_{KNF}=(x_2\lor x_1\lor\ol{x_0})\land(\ol{x_2}\lor x_1\lor x_0)\land(\ol{x_2}\lor x_1\lor\ol{x_0})$. Zeichnen Sie das Strukturbild mit minimaler Anzahl NOT-, OR- und AND-Gatter.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Pro negierter Variable genau ein Inverter (Signal verzweigen). Drei OR3, ein AND3.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="twolevel" data-tl='{"vars":["x2","x1","x0"],"g1":"OR","terms":[["x2","x1","!x0"],["!x2","x1","x0"],["!x2","x1","!x0"]],"g2":"AND","out":"G"}'></div>
+<p>2 Inverter ($\ol{x_2}$, $\ol{x_0}$), 3 OR3, 1 AND3.</p><div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w22-2de" data-chap="k" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 22 · A2(d,e)" data-title="Kosten der KNF, Minimalprodukt und dessen Kosten">
+<div class="q"><p>(d) Kosten $K_{KNF}$ von $G_{KNF}$ aus (c). (e) Minimieren Sie G beliebig zum <b>Minimalprodukt</b> und berechnen Sie $K_{min}$ (Summe der Gattereingänge).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Nullstellen der Maxterme ablesen: $(x_2\lor x_1\lor\ol{x_0})=0$ bei $x_2x_1x_0=001$ usw. Dann 3-Variablen-KV der Nullstellen.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>(d) $K_{KNF}=3\cdot\text{OR3}+1\cdot\text{AND3}+2\cdot\text{INV}=9+3+2=\mathbf{14}$.</p>
+<p>(e) Nullstellen: 001 (=1), 100 (=4), 101 (=5).</p>
+<div class="kv" data-kv='{"rv":"x_0","cv":"x_2x_1","ord":"cr","n":3,"ones":[0,2,3,6,7],"g":[{"b":"-01","l":"PK1"},{"b":"10-","l":"PK2"}],"star":[1,4],"idx":1}'></div>
+<p>PK1 $[-01]$ → $(x_1\lor\ol{x_0})$, PK2 $[10-]$ → $(\ol{x_2}\lor x_1)$, beide wesentlich.<br>
+$G_{min}=(x_1\lor\ol{x_0})\land(\ol{x_2}\lor x_1)$ $\;(=x_1\lor\ol{x_2}\,\ol{x_0})$<br>
+$K_{min}=2\cdot\text{OR2}+1\cdot\text{AND2}+2\cdot\text{INV}=4+2+2=\mathbf{8}$.</p>
+<div class="box pur"><b>Bonus-Einsicht:</b> Als Minimal<i>summe</i> $x_1\lor\ol{x_2}\,\ol{x_0}$ kostet es nur AND2 + OR2 + 2 INV = 6 – gefragt war aber das Minimal<b>produkt</b>.</div>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<!-- ================= WiSe 2023 ================= -->
+<article class="task" data-id="w23-1a" data-chap="a" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 23 · A1(a)" data-title="NAND/NAND-Umformung mit negierten Klammern">
+<div class="q"><p>Wandeln Sie $y=(\ol a\,b\,d)\lor\ol{(\ol c\lor d)}\lor\ol{(\ol a\lor c\lor\ol d)}$ in eine NAND/NAND-Struktur $y_{NAND}$ um.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Zuerst die negierten ODER-Klammern per De Morgan in UND-Terme verwandeln, dann das Ganze doppelt negieren.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>De Morgan: $\ol{\ol c\lor d}=c\,\ol d$ und $\ol{\ol a\lor c\lor\ol d}=a\,\ol c\,d$. Also $y=\ol a bd\lor c\ol d\lor a\ol cd$ (UND/ODER-Form).</p>
+<p>Doppelt negieren und inneres De Morgan:
+$$y=\ol{\ol{\ol abd\lor c\ol d\lor a\ol cd}}=\ol{\ol{(\ol abd)}\land\ol{(c\ol d)}\land\ol{(a\ol cd)}}$$
+→ drei NAND in Stufe 1 (NAND3, NAND2, NAND3), ein NAND3 in Stufe 2.</p>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-1b" data-chap="z" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 23 · A1(b)" data-title="113 → binär, hexadezimal, oktal">
+<div class="q"><p>Wandeln Sie $113_{10}$ in die vorzeichenlose Binär-, Hexadezimal- und Oktaldarstellung um (mit Rechenweg).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Divisionsschema, dann 4er-/3er-Gruppen von rechts.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">113:2=56 R1   56:2=28 R0   28:2=14 R0   14:2=7 R0
+  7:2= 3 R1    3:2= 1 R1    1:2= 0 R1         → <span class="r">1110001₂</span>
+Hex: 0111 0001 → <span class="r">71₁₆</span>       Okt: 001 110 001 → <span class="r">161₈</span>
+Probe: 7·16+1 = 113 ✓   1·64+6·8+1 = 113 ✓</pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-1c" data-chap="z" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 23 · A1(c)" data-title="Multiplikation im Zweierkomplement 1100 × 1010">
+<div class="q"><p>$A=1100_2$, $B=1010_2$ (2K). Bilden Sie $A\cdot B$ binär im Zweierkomplement, ohne Umwandlung. Rechenweg.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$b_0=0$ und $b_2=0$ liefern Nullzeilen. $b_1$: A·2 (8 Bit, vorzeichenerweitert). $b_3$ (MSB): $-A\cdot 8$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">        1100 × 1010        <span class="c">(−4)·(−6)</span>
+<span class="c">b0=0</span>    0 0 0 0 0 0 0 0
+<span class="c">b1=1</span>    1 1 1 1 1 0 0 ·     <span class="c">A·2 vorzeichenerweitert</span>
+<span class="c">b2=0</span>    0 0 0 0 0 0 · ·
+<span class="c">b3=1</span>    0 0 0 1 1 · · ·     <span class="c">invertiert (0011)</span>
+<span class="c">  +1</span>    0 0 0 0 1 · · ·     <span class="c">→ −A = 00100</span>
+        ───────────────
+     (1)<span class="r">0 0 0 1 1 0 0 0</span>  = +24 ✓</pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-1d" data-chap="c" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 23 · A1(d)" data-title="Fahrkartenautomat: feste und optimierte Codierung">
+<div class="q"><p>5 Fahrkarten: Kurzstrecke 10, Kinderticket 3, Einzelticket 5, Gruppenticket 1, Monatsticket 2 Verkäufe.<br>1) Mindest-Bitzahl $m$ bei gleicher Wortlänge? 2) Optimierte Codierung im Codebaum (Codewörter unterschiedlicher Länge). 3) Gesamtbits $K$ mit optimierter Codierung?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Huffman: 1+2 → 3; dann 3 (Kinder) + 3 → 6; 5 + 6 → 11; 10 + 11 → 21.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>1) $m=\lceil\log_2 5\rceil=3$.</p>
+<pre class="calc">  ●─0─ Kurzstrecke (0)          <span class="r">0</span>
+  └1─●─0─ Einzelticket (2)      <span class="r">10</span>
+     └1─●─0─ Kinderticket (1)   <span class="r">110</span>
+        └1─●─0─ Gruppe/Monat    <span class="r">1110</span>
+           └1─  Monat/Gruppe    <span class="r">1111</span></pre>
+<p>3) $K=10\cdot1+5\cdot2+3\cdot3+2\cdot4+1\cdot4=10+10+9+8+4=\mathbf{41}$ Bit (statt $21\cdot3=63$).</p>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-1e" data-chap="m" data-src="alt" data-pts="3" data-min="3" data-exam="WiSe 23 · A1(e)" data-title="Komplexgatter analysieren &amp; N-Netz ergänzen (1)">
+<div class="q"><p>Bestimmen Sie $y=f(x_1,x_2,x_3,x_4)$ und ergänzen Sie das komplementäre N-Netzwerk.</p>
+<div class="cmos" data-cmos='{"p":["s",["p","x1","x2"],"!x3","x4"],"show":"p"}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">PMOS leitet bei Gate = 0 → jeder PMOS mit Gate $g$ liefert Literal $\ol g$. Parallel = ODER, Reihe = UND.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>P-Netz leitet ⇔ $(\ol{x_1}\lor\ol{x_2})\land x_3\land\ol{x_4}$ → $y=(\ol{x_1}\lor\ol{x_2})\land x_3\land\ol{x_4}=\ol{(x_1\land x_2)\lor\ol{x_3}\lor x_4}$.</p>
+<p>N-Netz (dual, gleiche Gates): $x_1$–$x_2$ in Reihe, parallel zu $\ol{x_3}$ und parallel zu $x_4$.</p>
+<div class="cmos" data-cmos='{"p":["s",["p","x1","x2"],"!x3","x4"],"n":["p",["s","x1","x2"],"!x3","x4"]}'></div>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-2a" data-chap="k" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 23 · A2(a)" data-title="Rhythmus-Generator R5:2 – Funktionstabelle">
+<div class="q"><p>Grundschläge 0…11 ($x=x_3x_2x_1x_0$), danach wieder 0. Jeder $n$-te und $m$-te Schlag wird betont (Beginn bei Schlag 0). Eine Betonung → Ausgabe $y_1y_0=01$ (1), zwei überlagerte Betonungen → $10$ (2), sonst $00$. Ungültige Belegungen: d. Tabelle für $R_{5:2}$.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Vielfache von 5 in 0..11: 0, 5, 10. Vielfache von 2: 0, 2, 4, 6, 8, 10. Überlagerung bei 0 und 10. 12–15 → d.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th>#</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12–15</td></tr>
+<tr><th>y1y0</th><td>10</td><td>00</td><td>01</td><td>00</td><td>01</td><td>01</td><td>01</td><td>00</td><td>01</td><td>00</td><td>10</td><td>00</td><td>dd</td></tr></table>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-2b" data-chap="k" data-src="alt" data-pts="4" data-min="3" data-exam="WiSe 23 · A2(b)" data-title="Rückwärts: aus KV-Diagrammen m und n bestimmen">
+<div class="q"><p>Übertragen Sie die KV-Diagramme in die Tabelle und bestimmen Sie $m$ und $n$.</p><div class="fig">
+<div><b>y1</b><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,4,8],"dc":[12,13,14,15]}'></div></div>
+<div><b>y0</b><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[2,6,10],"dc":[12,13,14,15]}'></div></div></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Wert 2 bei 0, 4, 8; Wert 1 bei 2, 6, 10. Welche zwei Teiler erzeugen genau dieses Muster?</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th>#</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12–15</td></tr>
+<tr><th>y1y0</th><td>10</td><td>00</td><td>01</td><td>00</td><td>10</td><td>00</td><td>01</td><td>00</td><td>10</td><td>00</td><td>01</td><td>00</td><td>dd</td></tr></table>
+<p>Betont: alle geraden Schläge → ein Rhythmus ist $2$. Doppelt bei 0, 4, 8 → der andere ist $4$. ⇒ $\{m,n\}=\{2,4\}$.</p>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-2c" data-chap="k" data-src="alt" data-pts="6" data-min="6" data-exam="WiSe 23 · A2(c)" data-title="Minimierung über Einsstellen mit don't cares (R7:3)">
+<div class="q"><p>Gegeben ist das KV-Diagramm von $y_0$. Minimieren Sie über die Einsstellen (Schleifen, herausgehobene Einsstellen, Belegungsblöcke $B^{(1)}$ mit * für wesentliche PI, $y_{0,min}$).</p>
+<div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,3,6,7,9],"dc":[12,13,14,15]}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Die d-Spalte (11) kann Blöcke vergrößern: 6, 7 zusammen mit 14, 15 → 4er-Block. Einsstelle 0 hat keine Einser-/d-Nachbarn.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="fig"><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,3,6,7,9],"dc":[12,13,14,15],"g":[{"b":"0000","l":"PI1"},{"b":"0-11","l":"PI2"},{"b":"-11-","l":"PI3"},{"b":"1-01","l":"PI4"}],"star":[0,3,6,9],"idx":1}'></div>
+<table class="t mono"><tr><th>PI</th><th>x3 x2 x1 x0</th><th>Term</th></tr>
+<tr><td>PI1*</td><td>0 0 0 0</td><td>$\ol{x_3}\,\ol{x_2}\,\ol{x_1}\,\ol{x_0}$</td></tr>
+<tr><td>PI2*</td><td>0 − 1 1</td><td>$\ol{x_3}x_1x_0$</td></tr>
+<tr><td>PI3*</td><td>− 1 1 −</td><td>$x_2x_1$</td></tr>
+<tr><td>PI4*</td><td>1 − 0 1</td><td>$x_3\ol{x_1}x_0$</td></tr></table></div>
+<p>Herausgehoben: 0, 3, 6, 9 (7 ist doppelt überdeckt). Alle vier PI wesentlich:<br>$y_{0,min}=\ol{x_3}\,\ol{x_2}\,\ol{x_1}\,\ol{x_0}\lor\ol{x_3}x_1x_0\lor x_2x_1\lor x_3\ol{x_1}x_0$</p>
+<div class="box err"><b>Hinweis zur Aufgabenstellung:</b> Das gegebene KV passt nicht exakt zur Definition von $R_{7:3}$: Schlag 0 ist bei 7 <i>und</i> 3 betont → Ausgabe 2 = <code>10</code>, also müsste $y_0(0)=0$ sein. Die Aufgabe sagt aber „unabhängig lösbar“ – also mit dem <b>gegebenen</b> KV rechnen (wie oben). Die Lösung selbst ist ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w23-2d" data-chap="k" data-src="alt" data-pts="1" data-min="2" data-exam="WiSe 23 · A2(d)" data-title="Kosten Kmin und KDNF">
+<div class="q"><p>Bestimmen Sie $K_{min}$ (für $y_{0,min}$ aus (c)) und $K_{DNF}$ (Summe der Gattereingänge).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">DNF: nur echte Einsstellen (5), keine d's!</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">K_min = 1·AND4 + 2·AND3 + 1·AND2 + 1·OR4 + 4·INV = 4+6+2+4+4 = <span class="r">20</span>
+K_DNF = 5·AND4 + 1·OR5 + 4·INV                 = 20+5+4   = <span class="r">29</span></pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<!-- ================= WiSe 2024 ================= -->
+<article class="task" data-id="w24-1a" data-chap="c" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 24 · A1(a)" data-title="Binärcodes für 10 Objekte: m und Anzahl Codes K">
+<div class="q"><p>Eindeutige Binärcodes für $10_{10}$ Objekte: Wie viele Bits $m$ mindestens? Wie viele Möglichkeiten $K$ gibt es, die 10 Objekte mit $m$ Bits zu codieren (Rechenweg, Endergebnis nicht ausrechnen)?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$K=\frac{M!}{(M-n)!}$ mit $M=2^m$ – geordnete Auswahl von 10 aus 16 Codewörtern.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>$m=\lceil\log_2 10\rceil=4$ Bit.<br>$K=\dfrac{(2^4)!}{(2^4-10)!}=\dfrac{16!}{6!}=16\cdot15\cdot14\cdot13\cdot12\cdot11\cdot10\cdot9\cdot8\cdot7$ $(\approx 2{,}9\cdot10^{10})$.</p>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w24-1b" data-chap="z" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 24 · A1(b)" data-title="63₁₆ → binär, dezimal, oktal">
+<div class="q"><p>Gegeben $63$ in Hexadezimaldarstellung. In vorzeichenlose Binär-, dann Dezimal- und Oktaldarstellung umwandeln (Rechenweg).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Falle: Das ist $63_{16}$, nicht $63_{10}$! Jede Hex-Ziffer → 4 Bit.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">6 → 0110, 3 → 0011           → <span class="r">110 0011₂</span>
+Dez: 2⁶+2⁵+2¹+2⁰ = 64+32+2+1  = <span class="r">99</span>   (oder 6·16+3)
+Okt: 1 100 011                → <span class="r">143₈</span>   (1·64+4·8+3 = 99 ✓)</pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w24-1c" data-chap="a" data-src="alt" data-pts="2" data-min="2" data-exam="WiSe 24 · A1(c)" data-title="AND-OR → NAND/NAND">
+<div class="q"><p>$y=(a\,\ol b\,\ol c)\lor(a\,\ol b\,c)\lor(\ol a\,b\,c)\lor(\ol a\,\ol b\,\ol c)$ in NAND/NAND umwandeln (NAND beliebiger Eingangszahl, negierte Variablen erlaubt).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Nicht minimieren – nur doppelt negieren und De Morgan anwenden.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+$$y_{NAND}=\ol{\ol{(a\ol b\,\ol c)}\land\ol{(a\ol bc)}\land\ol{(\ol abc)}\land\ol{(\ol a\,\ol b\,\ol c)}}$$
+<p>4 NAND3 in Stufe 1, 1 NAND4 in Stufe 2.</p><div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w24-1d" data-chap="z" data-src="alt" data-pts="4" data-min="4" data-exam="WiSe 24 · A1(d)" data-title="Multioperandenaddition Y = A − B + C + D">
+<div class="q"><p>2K-Zahlen unterschiedlicher Breite: $A=011_2$, $B=0101_2$, $C=01000_2$, $D=10_2$. Berechnen Sie $Y=A-B+C+D$ durch Multioperandenaddition im 2K inkl. aller Überträge (ohne Umwandlung).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">1) $-B$ bilden (invertieren +1). 2) Alles auf 5 Bit vorzeichenerweitert (C hat 5 Bit). 3) Spaltenweise: Spaltensumme $s$ → Bit $s\bmod2$, Übertrag $\lfloor s/2\rfloor$ (kann 2 sein!).</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>$-B$: $0101\to1010+1=1011$. Alle Operanden auf 5 Bit vorzeichenerweitert:</p><table class="t mono"><tr><th class="l">Spalte</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="l">A</td><td></td><td></td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td class="l">+(−B)</td><td></td><td></td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td class="l">+C</td><td></td><td></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td class="l">+D</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td class="l" style="color:#e3b341">Übertrag 1</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td></tr><tr><td class="l" style="color:#e3b341">Übertrag 2</td><td style="color:#e3b341"></td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td><td style="color:#e3b341"></td></tr><tr class="hl"><td class="l"><b>Ergebnis</b></td><td>(1)</td><td>(0)</td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td></tr></table><pre class="calc">Sp.0: 1+1+0+0       = 2 → Bit 0, Übertrag 1 (in Sp.1)
+Sp.1: 1+1+0+1 +1    = 4 → Bit 0, Übertrag 2 (in Sp.2 – je eine 1 in beiden Übertragszeilen)
+Sp.2: 0+0+0+1 +2    = 3 → Bit 1, Übertrag 1
+Sp.3: 0+1+1+1 +1    = 4 → Bit 0, Übertrag 2
+Sp.4: 0+1+0+1 +2    = 4 → Bit 0, Übertrag 2 → Sp.5 (=2 → 0, Ü 1 in Sp.6) – alles ab Sp.5 gestrichen</pre>
+<p>Kontrolle: $3-5+8-2=4$ ✓.</p>
+<div class="box ok">Musterlösung ✓ korrekt – die Übertragszeilen enthalten genau die Überträge 1, 2, 1, 2, 2, 1 (Spalten 1…6).</div></div></details>
+</article>
+
+<article class="task" data-id="w24-1e" data-chap="m" data-src="alt" data-pts="3" data-min="3" data-exam="WiSe 24 · A1(e)" data-title="Komplexgatter analysieren &amp; N-Netz ergänzen (2)">
+<div class="q"><p>Bestimmen Sie $y$ und ergänzen Sie das N-Netzwerk (alle Eingänge auch negiert verfügbar).</p>
+<div class="cmos" data-cmos='{"p":["s",["p","!x1","x2","x3"],"!x4"],"show":"p"}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">PMOS mit Gate $\ol{x_1}$ leitet bei $x_1=1$ → Literal $x_1$. PMOS mit Gate $x_2$ → Literal $\ol{x_2}$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>$y=(x_1\lor\ol{x_2}\lor\ol{x_3})\land x_4=\ol{(\ol{x_1}\land x_2\land x_3)\lor\ol{x_4}}$</p>
+<p>N-Netz: $\ol{x_1}$–$x_2$–$x_3$ in Reihe, parallel zu $\ol{x_4}$.</p>
+<div class="cmos" data-cmos='{"p":["s",["p","!x1","x2","x3"],"!x4"],"n":["p",["s","!x1","x2","x3"],"!x4"]}'></div>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<article class="task" data-id="w24-2a" data-chap="k" data-src="alt" data-pts="3" data-min="4" data-exam="WiSe 24 · A2(a)" data-title="7-Segment-Anzeige (drehbar): Signal c">
+<div class="q"><p>Eine auf dem Tisch liegende 7-Segment-Anzeige zeigt $x=x_2x_1x_0\in\{0..7\}$. Schalter $r$: 0 = normal, 1 = um 180° gedreht (für das Gegenüber). Die Anzeige selbst wird nicht gedreht. Segmente: a oben, b rechts oben, c rechts unten, d unten, e links unten, f links oben, g Mitte.</p>
+<div class="seg7" data-seg="both"></div>
+<p>Tragen Sie das Signal c (1 = leuchtet) in die Tabelle (Index $r\,x_2x_1x_0$) ein. Zum Vergleich ist d gegeben: 1,0,1,1,0,1,1,0 | 1,0,1,1,0,1,1,1.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Bei 180°-Drehung landet Segment f (links oben) an der Position von c (rechts unten). Also gilt für $r=1$: $c=f_{\text{normal}}$(Ziffer). Ebenso $d\leftrightarrow a$, $e\leftrightarrow b$, $g\leftrightarrow g$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th>Ziffer</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><th>c (r=0)</th><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><th>c (r=1) = f normal</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+<p>Also c für Index 0…15: <span class="mono">1101 1111 1000 1110</span>.</p>
+<div class="box ok">Musterlösung ✓ korrekt (Darstellung der 7 ohne f-Segment, wie im Aufgabenbild).</div></div></details>
+</article>
+
+<article class="task" data-id="w24-2b" data-chap="k" data-src="alt" data-pts="6" data-min="5" data-exam="WiSe 24 · A2(b)" data-title="KV von d, Kosten DNF und KNF">
+<div class="q"><p>Übertragen Sie d (Index $r\,x_2x_1x_0$: 1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,1) ins KV (links $r\,x_2$, oben $x_1x_0$) und bestimmen Sie die Kosten von DNF und KNF (nicht minimieren).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Zähle Einsstellen (DNF) und Nullstellen (KNF). Index-Lage: Zeile $r x_2$, Spalte $x_1x_0$ → Index $= r\,x_2\,x_1\,x_0$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="kv" data-kv='{"rv":"r x_2","cv":"x_1x_0","ord":"rc","ones":[0,2,3,5,6,8,10,11,13,14,15],"idx":1}'></div>
+<pre class="calc">11 Einsstellen, 5 Nullstellen (1, 4, 7, 9, 12)
+K_DNF = 11·AND4 + 1·OR11 + 4·INV = 44 + 11 + 4 = <span class="r">59</span>
+K_KNF =  5·OR4  + 1·AND5 + 4·INV = 20 +  5 + 4 = <span class="r">29</span></pre>
+<div class="box ok">Musterlösung ✓ korrekt. Merke: Bei vielen Einsstellen ist die KNF billiger!</div></div></details>
+</article>
+
+<article class="task" data-id="w24-2c" data-chap="k" data-src="alt" data-pts="6" data-min="6" data-exam="WiSe 24 · A2(c)" data-title="Minimierung über Nullstellen (Segment b)">
+<div class="q"><p>KV für Segment b gegeben (links $r\,x_2$, oben $x_1x_0$). Minimieren Sie über die Nullstellen: Primimplikate, herausgehobene Nullstellen, $B^{(0)}$ mit *, $b_{0,min}$.</p>
+<div class="kv" data-kv='{"rv":"r x_2","cv":"x_1x_0","ord":"rc","ones":[0,1,2,3,4,7,8,10,14]}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Nullstellen: 5, 6, 9, 11, 12, 13, 15. Der größte Block ist ein 4er: $r=1$, $x_0=1$ (Felder 9, 11, 13, 15). Nullstelle 6 hat keine Null-Nachbarn.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="fig"><div class="kv" data-kv='{"rv":"r x_2","cv":"x_1x_0","ord":"rc","ones":[0,1,2,3,4,7,8,10,14],"g":[{"b":"0110","l":"PK1"},{"b":"-101","l":"PK2"},{"b":"110-","l":"PK3"},{"b":"1--1","l":"PK4"}],"star":[5,6,9,11,12,15],"idx":1}'></div>
+<table class="t mono"><tr><th>PK</th><th>r x2 x1 x0</th><th>ODER-Term</th></tr>
+<tr><td>PK1*</td><td>0 1 1 0</td><td>$r\lor\ol{x_2}\lor\ol{x_1}\lor x_0$</td></tr>
+<tr><td>PK2*</td><td>− 1 0 1</td><td>$\ol{x_2}\lor x_1\lor\ol{x_0}$</td></tr>
+<tr><td>PK3*</td><td>1 1 0 −</td><td>$\ol r\lor\ol{x_2}\lor x_1$</td></tr>
+<tr><td>PK4*</td><td>1 − − 1</td><td>$\ol r\lor\ol{x_0}$</td></tr></table></div>
+<p>Herausgehobene Nullstellen: 5, 6, 9, 11, 12, 15 (13 dreifach überdeckt). Alle 4 PK wesentlich:<br>
+$b_{0,min}=(r\lor\ol{x_2}\lor\ol{x_1}\lor x_0)(\ol{x_2}\lor x_1\lor\ol{x_0})(\ol r\lor\ol{x_2}\lor x_1)(\ol r\lor\ol{x_0})$</p>
+<div class="box ok">Musterlösung ✓ korrekt (Quine-McCluskey bestätigt).</div></div></details>
+</article>
+
+<article class="task" data-id="w24-2d" data-chap="k" data-src="alt" data-pts="1" data-min="2" data-exam="WiSe 24 · A2(d)" data-title="Kosten von b0,min">
+<div class="q"><p>Bestimmen Sie $K_{b,0,min}$ (Summe der Gattereingänge) für das Ergebnis aus (c).</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">OR4 + OR3 + OR3 + OR2, ein AND4, Inverter für jede negiert vorkommende Variable.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">1·OR2 + 2·OR3 + 1·OR4 + 1·AND4 + 4·INV (r̄, x̄2, x̄1, x̄0) = 2+6+4+4+4 = <span class="r">20</span></pre>
+<div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
+</article>
+
+<!-- ================= ILIAS ================= -->
+<article class="task" data-id="il-1" data-chap="c" data-src="ilias" data-pts="2" data-min="2" data-exam="ILIAS 3.1" data-title="Heißgetränke-Automat: Bits für Sorten und Extras">
+<div class="q"><p>1) Kaffee, Espresso, Cappuccino, Latte Macchiato, Milchkaffee – wie viele Bits mindestens? (2/3/4/5)<br>2) 6-Bit-Code; zusätzlich Größe (klein/groß), Preis (100/150/200 %), Temperatur (warm/heiß). Reicht das? (a) ja, aber keine weiteren Extras (b) ja, und noch Platz für mehr Sorten (c) nein, 1 Bit mehr (d) nein, 2 Bit mehr</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Kombinationen multiplizieren und mit $2^6=64$ vergleichen.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>1) $\lceil\log_2 5\rceil=3$ Bit ($4&lt;5\le8$).<br>2) $5\cdot2\cdot3\cdot2=60\le64$ → passt in 6 Bit. Aber: eine weitere Sorte ($6\cdot12=72$) oder ein vierter Preis ($5\cdot2\cdot4\cdot2=80$) passt <b>nicht</b> mehr → richtig ist <b>(a)</b> „Ja, aber weitere Extrainformationen (z. B. Preis 125 %) können nicht gespeichert werden“. (b) ist die Falle: 4 freie Codewörter reichen nicht für eine weitere Sorte (bräuchte 12).</p>
+<div class="box err"><b>Korrektur-Hinweis:</b> Die ILIAS-Lösungsfolie schreibt „floor(ld(5)) = 3“. $\lfloor\log_2 5\rfloor=2$! Richtig ist <b>aufrunden</b>: $\lceil\log_2 5\rceil=3$.</div></div></details>
+</article>
+
+<article class="task" data-id="il-2" data-chap="z" data-src="ilias" data-pts="3" data-min="3" data-exam="ILIAS 3.2" data-title="Komplemente, Worterweiterung/-verkürzung, Produktbreite">
+<div class="q"><ol class="tight">
+<li>Welche Sätze sind richtig? (a) Positive Zahlen sind im 1K und 2K gleich codiert. (b) Negative Zahlen sind gleich codiert. (c) Keine Zahl hat dieselbe Codierung. (d) Im 2K kann man mit gleicher Bitzahl mehr Zahlen codieren als im 1K.</li>
+<li>Komplementbildung im 2K?</li>
+<li>6-Bit-2K-Zahl <code>10 0110</code> auf 16 Bit erweitern.</li>
+<li><code>1111 0010</code> auf 4 Bit verkürzen.</li>
+<li>Wie viele Bits braucht das Produkt zweier 8-Bit-2K-Zahlen?</li></ol></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">1K hat ±0 → eine Zahl weniger. Verkürzen geht, wenn die gestrichenen Bits alle gleich dem neuen MSB sind.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<ol class="tight"><li>(a) und (d) richtig (2K: −8…7 = 16 Werte, 1K: −7…7 = 15 Werte).</li>
+<li>Alle Bits invertieren und 1 im LSB addieren.</li>
+<li><code>1111 1111 1110 0110</code> (MSB = 1 kopieren).</li>
+<li><code>0010</code>? Nein: gestrichen werden <code>1111</code>, neues MSB wäre 0 → passt nicht. Wert: −14, 4-Bit-Bereich −8…7 → <b>nicht möglich</b>.</li>
+<li>16 Bit: $(-2^7)\cdot(-2^7)=2^{14}$ braucht <code>0100 0000 0000 0000</code>.</li></ol>
+</div></details>
+</article>
+
+<article class="task" data-id="il-3" data-chap="z" data-src="ilias" data-pts="2" data-min="2" data-exam="ILIAS 3.2.5" data-title="Aussagen zur Addition im Zweierkomplement">
+<div class="q"><p>Richtig? (a) Überläufe in die Wertigkeit $2^n$ werden unterdrückt. (b) Die Summe zweier positiver Zahlen kann negativ herauskommen. (c) Direkte Addition im 2K ist nicht möglich. (d) $A-B=A+(-B)$.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Denke an den Zahlenbereichsüberlauf $011010+001100$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in"><p>(a), (b), (d) richtig; (c) falsch. (b) ist genau der Überlauffall – das Ergebnis ist dann <i>falsch</i>.</p></div></details>
+</article>
+
+<article class="task" data-id="il-4" data-chap="a" data-src="ilias" data-pts="2" data-min="2" data-exam="ILIAS 4.1/4.3" data-title="Strukturen und Normalformen zuordnen">
+<div class="q"><p>1) Welche zweistufigen Strukturen gibt es? Ordne zu: UND-ODER, ODER-UND, NAND-NAND, NOR-NOR. 2) $F=\bigvee_j F_j\land\min_j$ bzw. $F=\bigwedge_j F_j\lor\mathrm{Max}_j$ – welche ist DNF, welche KNF?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">DNF verodert Minterme, KNF verundet Maxterme.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in"><p>UND-ODER ≙ DNF-Struktur und ist äquivalent zu NAND-NAND; ODER-UND ≙ KNF-Struktur und äquivalent zu NOR-NOR.<br>$\bigvee F_j\min_j$ = DNF, $\bigwedge (F_j\lor\mathrm{Max}_j)$ = KNF.</p></div></details>
+</article>
+
+<article class="task" data-id="il-5" data-chap="k" data-src="ilias" data-pts="3" data-min="3" data-exam="ILIAS 4.4" data-title="Herausgehobene Einsstellen, Belegungsblock, alle Primimplikanten">
+<div class="q"><p>Achsen: oben $x_1x_2$, links $x_3x_4$, Index $x_1x_2x_3x_4$ (hex).</p>
+<p>1) Welche Einsstellen sind herausgehoben? (0, 6, 7, 1)</p>
+<div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","ones":[0,1,2,3,6,7],"dc":[14,15],"idx":1}'></div>
+<p>2) $B^{(1)}=\{[0100],[0101],[0110],[0111]\}$ zusammenfassen: [-01-], [01--], [0--1] oder [--01]?</p>
+<p>3) Alle Primimplikanten: [-01-], [0-1-], [1-1-], [-0-0]?</p>
+<div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","ones":[0,2,3,6,7,8],"dc":[10,11],"idx":1}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Erst alle maximalen Blöcke (inkl. d) suchen, dann pro Einsstelle zählen, wie viele PI sie überdecken.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>1) PI: [00−−], [0−1−], [−11−] (mit d E, F). 0 und 1 liegen nur in [00−−] → <b>0 und 1</b> herausgehoben; 6, 7 doppelt überdeckt.</p>
+<div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","ones":[0,1,2,3,6,7],"dc":[14,15],"g":[{"b":"00--","l":"PI1"},{"b":"0-1-","l":"PI2"},{"b":"-11-","l":"PI3"}],"star":[0,1],"idx":1}'></div>
+<p>2) Alle vier haben $x_1x_2=01$ → <b>[01−−]</b>.</p>
+<p>3) PI: <b>[−01−]</b> (2, 3, A, B), <b>[0−1−]</b> (2, 3, 6, 7), <b>[−0−0]</b> (0, 2, 8, A). [1−1−] enthält E, F (Nullstellen) → kein Implikant.</p>
+<div class="kv" data-kv='{"rv":"x_3x_4","cv":"x_1x_2","ord":"cr","ones":[0,2,3,6,7,8],"dc":[10,11],"g":[{"b":"-01-","l":"PI a"},{"b":"0-1-","l":"PI b"},{"b":"-0-0","l":"PI d"}],"idx":1}'></div>
+<div class="box ok">ILIAS-Lösungen ✓ bestätigt (Quine-McCluskey).</div></div></details>
+</article>
+
+<!-- ================= NEUE AUFGABEN ================= -->
+<article class="task" data-id="n-z1" data-chap="z" data-src="neu" data-pts="3" data-min="3" data-exam="Neu · Probeklausur A1(a)" data-title="45,6875 → binär, hexadezimal, oktal">
+<div class="q"><p>Wandeln Sie $45{,}6875_{10}$ mit Divisions- und Multiplikationsschema in eine Dualzahl um. Geben Sie anschließend die Hexadezimal- und die Oktaldarstellung an.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$0{,}6875=\tfrac{11}{16}$ → genau 4 Nachkommabits. Für Oktal rechts vom Komma auf 3er-Gruppen <b>mit Nullen rechts</b> auffüllen.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">45:2=22 R1 (LSB)   22:2=11 R0   11:2=5 R1   5:2=2 R1   2:2=1 R0   1:2=0 R1 (MSB)
+→ 101101
+0,6875·2=1,375 →1   0,375·2=0,75 →0   0,75·2=1,5 →1   0,5·2=1,0 →1
+→ ,1011
+B₂  = <span class="r">101101,1011</span>
+Hex: 0010 1101 , 1011       = <span class="r">2D,B₁₆</span>
+Okt: 101 101 , 101 100      = <span class="r">55,54₈</span>   <span class="c">(rechts „100“, nicht „001“!)</span></pre>
+<p>Probe: $2\cdot16+13+11/16=45{,}6875$ ✓; $5\cdot8+5+5/8+4/64=45{,}6875$ ✓</p></div></details>
+</article>
+
+<article class="task" data-id="n-z2" data-chap="z" data-src="neu" data-pts="4" data-min="4" data-exam="Neu · Probeklausur A1(b)" data-title="Multiplikation im 2K: 0110 × 1101">
+<div class="q"><p>$A=0110_2$, $B=1101_2$ (Zweierkomplement). Berechnen Sie $A\cdot B$ durch binäre Multiplikation im Zweierkomplement, ohne in eine andere Darstellung umzuwandeln. Rechenweg angeben.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Diesmal ist A positiv (Vorzeichenerweiterung mit 0), aber B negativ → beim MSB $b_3$ wird $-A$ addiert (A = 0110 → −A = 1010, erweitert 11010).</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">        0110 × 1101         <span class="c">(+6)·(−3)</span>
+<span class="c">b0=1</span>    0 0 0 0 0 1 1 0
+<span class="c">b1=0</span>    0 0 0 0 0 0 0 ·
+<span class="c">b2=1</span>    0 0 0 1 1 0 · ·      <span class="c">A·4</span>
+<span class="c">b3=1</span>    1 1 0 0 1 · · ·      <span class="c">invertiertes A (1001), erweitert 11001</span>
+<span class="c">  +1</span>    0 0 0 0 1 · · ·      <span class="c">→ −A = 11010</span>
+        ───────────────
+        <span class="r">1 1 1 0 1 1 1 0</span>   = −18 ✓</pre>
+<p>Kontrolle: $6+24=30=00011110$; $00011110+11010000=11101110$; Wert $-128+64+32+8+4+2=-18$ ✓.</p>
+<div class="box warn"><b>Falle:</b> Wer B als „positiv 13“ behandelt, bekommt $78$. Im 2K hat das MSB das Gewicht $-8$!</div></div></details>
+</article>
+
+<article class="task" data-id="n-z3" data-chap="z" data-src="neu" data-pts="4" data-min="4" data-exam="Neu · Probeklausur B1(a)" data-title="Darstellungstabelle mit 5 Bit (inkl. Fallen)">
+<div class="q"><p>Füllen Sie aus (unmöglich = X):</p>
+<table class="t"><tr><th class="l"></th><th>vorzeichenlos</th><th>Vorzeichen-Betrag</th><th>Zweierkomplement</th></tr>
+<tr><td class="l">$9_{10}$ mit 5 Bit</td><td></td><td></td><td></td></tr><tr><td class="l">$-9_{10}$ mit 5 Bit</td><td></td><td></td><td></td></tr>
+<tr><td class="l">$10110_2$ auf 8 Bit erweitern</td><td></td><td></td><td></td></tr><tr><td class="l">$1111101_2$ auf 4 Bit verkürzen</td><td></td><td></td><td></td></tr>
+<tr><td class="l">$1110101_2$ auf 4 Bit verkürzen</td><td></td><td></td><td></td></tr></table></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Für Verkürzen: Wert im jeweiligen Format ausrechnen und mit dem 4-Bit-Bereich vergleichen (0…15 / −7…7 / −8…7).</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th class="l"></th><th>vorzeichenlos</th><th>VB</th><th>2K</th></tr>
+<tr><td class="l">9</td><td>01001</td><td>01001</td><td>01001</td></tr>
+<tr><td class="l">−9</td><td>X</td><td>11001</td><td>10111</td></tr>
+<tr><td class="l">10110 → 8 Bit</td><td>00010110</td><td>10000110</td><td>11110110</td></tr>
+<tr><td class="l">1111101 → 4 Bit</td><td>X (125)</td><td>X (−61)</td><td>1101 (−3)</td></tr>
+<tr><td class="l">1110101 → 4 Bit</td><td>X (117)</td><td>X (−53)</td><td>X (−11)</td></tr></table>
+<p>−9 im 2K: $01001\to10110\to+1\to10111$. Letzte Zeile: Die gestrichenen Bits <code>111</code> stimmen nicht mit dem neuen MSB (0 in <code>0101</code>) überein → X.</p></div></details>
+</article>
+
+<article class="task" data-id="n-z4" data-chap="z" data-src="neu" data-pts="4" data-min="4" data-exam="Neu · Probeklausur B1(b)" data-title="Multioperandenaddition Y = A + B − C + D">
+<div class="q"><p>Zweierkomplement-Zahlen: $A=0110_2$, $B=101_2$, $C=0011_2$, $D=11100_2$. Berechnen Sie $Y=A+B-C+D$ als Multioperandenaddition im 2K mit allen Überträgen.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Breite = 5 Bit (D). B ist negativ → mit 1en erweitern! $-C$: 0011 → 1101 → 11101.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th class="l">Spalte</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="l">A</td><td></td><td></td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td class="l">+B</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td class="l">+(−C)</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td class="l">+D</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td class="l" style="color:#e3b341">Übertrag 1</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td></tr><tr><td class="l" style="color:#e3b341">Übertrag 2</td><td style="color:#e3b341"></td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td><td style="color:#e3b341"></td><td style="color:#e3b341"></td></tr><tr class="hl"><td class="l"><b>Ergebnis</b></td><td>(1)</td><td>(0)</td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td></tr></table><pre class="calc">Sp.0: 0+1+1+0     = 2 → 0, Ü 1
+Sp.1: 1+0+0+0 +1  = 2 → 0, Ü 1
+Sp.2: 1+1+1+1 +1  = 5 → 1, Ü 2
+Sp.3: 0+1+1+1 +2  = 5 → 1, Ü 2
+Sp.4: 0+1+1+1 +2  = 5 → 1, Ü 2  (ab Sp.5 gestrichen)
+Ergebnis 11100 = −4</pre>
+<p>Kontrolle: $6-3-3-4=-4$ ✓ (im Bereich −16…15, kein Überlauf).</p></div></details>
+</article>
+
+<article class="task" data-id="n-c1" data-chap="c" data-src="neu" data-pts="4" data-min="4" data-exam="Neu · Probeklausur A1(c)" data-title="Huffman-Codierung von Statusmeldungen">
+<div class="q"><p>Eine Maschine meldet: OK (15×), Warnung (8×), Fehler (4×), Wartung (2×), Not-Aus (1×).<br>1) Mindestbitzahl bei fester Wortlänge? 2) Optimierte Präfix-Codierung, wobei OK das Codewort <code>1</code> erhalten soll. 3) Wie viele Bit werden für <b>10 OK, 10 Warnungen, 5 Fehler, 3 Wartungen, 2 Not-Aus</b> mit fester bzw. optimierter Codierung übertragen?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Immer die zwei kleinsten zusammenfassen: 1+2, dann +4, dann +8, dann +15. Für 3) die neuen Anzahlen nehmen!</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>1) $\lceil\log_2 5\rceil=3$ Bit.</p>
+<pre class="calc">1+2 = 3 → 3+4 = 7 → 7+8 = 15 → 15+15 = 30 (Wurzel)
+ ●─1─ OK                <span class="r">1</span>
+ └0─●─1─ Warnung        <span class="r">01</span>
+    └0─●─1─ Fehler      <span class="r">001</span>
+       └0─●─1─ Wartung  <span class="r">0001</span>
+          └0─ Not-Aus   <span class="r">0000</span></pre>
+<p>3) Fest: $30\cdot3=\mathbf{90}$ Bit. Optimiert: $10\cdot1+10\cdot2+5\cdot3+3\cdot4+2\cdot4=10+20+15+12+8=\mathbf{65}$ Bit.</p>
+<div class="box warn"><b>Falle:</b> Mit den Tabellenhäufigkeiten (15, 8, 4, 2, 1) käme $56$ heraus – gefragt sind aber die neuen Anzahlen.</div></div></details>
+</article>
+
+<article class="task" data-id="n-c2" data-chap="c" data-src="neu" data-pts="2" data-min="2" data-exam="Neu · Probeklausur B1(c)" data-title="Bitanzahl mit Varianten und Anzahl möglicher Codes">
+<div class="q"><p>Ein Lager führt 12 Produkte. 1) Bits $m_1$ für die Produkte? 2) Jedes Produkt gibt es in 4 Farben und 2 Größen – Bits $m_2$? 3) Wie viele Möglichkeiten $K$ gibt es, die 12 Produkte mit $m_1$ Bits zu codieren (nicht ausrechnen)?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$12\cdot4\cdot2=96$. $K=\frac{(2^m)!}{(2^m-n)!}$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>1) $m_1=\lceil\log_2 12\rceil=4$. 2) $96$ Kombinationen, $64&lt;96\le128$ → $m_2=7$ (nicht $4+2+1=7$ – hier zufällig gleich, im Allgemeinen nicht!). 3) $K=\frac{16!}{(16-12)!}=\frac{16!}{4!}=16\cdot15\cdots5$.</p></div></details>
+</article>
+
+<article class="task" data-id="n-c3" data-chap="c" data-src="neu" data-pts="3" data-min="3" data-exam="Neu · Probeklausur B1(d)" data-title="Hamming-Distanz und Paritätsbit">
+<div class="q"><ol class="tight"><li>Hamming-Distanz von <code>1011001</code> und <code>1001101</code>?</li><li>Paritätsbit für <code>1011001</code> bei gerader bzw. ungerader Parität?</li><li>Code $\{000, 011, 101, 110\}$: Code-Distanz? Wie viele Einzelfehler sind erkennbar bzw. korrigierbar?</li></ol></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">XOR der Codewörter, Einsen zählen. Erkennen: $D\ge e+1$; korrigieren: $D\ge2e+1$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">1011001 ⊕ 1001101 = 0010100 → D = <span class="r">2</span>
+1011001 hat 4 Einsen → gerade Parität P = <span class="r">0</span>, ungerade Parität P = <span class="r">1</span>
+Code {000,011,101,110}: alle Paare unterscheiden sich in 2 Stellen → D = <span class="r">2</span>
+→ 1 Fehler erkennbar (D ≥ 2), 0 korrigierbar (bräuchte D ≥ 3)</pre>
+<p class="small">Das ist genau der 2-Bit-Code mit gerader Parität.</p></div></details>
+</article>
+
+<article class="task" data-id="n-a1" data-chap="a" data-src="neu" data-pts="2" data-min="2" data-exam="Neu · Probeklausur A1(d)" data-title="NAND/NAND-Umformung">
+<div class="q"><p>Wandeln Sie $y=(a\,\ol b)\lor\ol{(b\lor\ol c)}\lor(\ol a\,c\,d)$ in eine NAND/NAND-Struktur um.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$\ol{b\lor\ol c}=\ol b\,c$ (De Morgan), dann doppelt negieren.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>$y=a\ol b\lor\ol bc\lor\ol acd$</p>
+$$y_{NAND}=\ol{\ol{(a\,\ol b)}\land\ol{(\ol b\,c)}\land\ol{(\ol a\,c\,d)}}$$
+<p>Stufe 1: NAND2, NAND2, NAND3; Stufe 2: NAND3.</p></div></details>
+</article>
+
+<article class="task" data-id="n-a2" data-chap="a" data-src="neu" data-pts="2" data-min="2" data-exam="Neu" data-title="ODER/UND → NOR/NOR">
+<div class="q"><p>Wandeln Sie $y=(a\lor\ol b)\land(b\lor c)\land(\ol a\lor\ol c)$ in eine NOR/NOR-Struktur um.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Dual zur NAND-Regel: $s_1s_2s_3=\ol{\ol{s_1}\lor\ol{s_2}\lor\ol{s_3}}$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+$$y_{NOR}=\ol{\ol{(a\lor\ol b)}\lor\ol{(b\lor c)}\lor\ol{(\ol a\lor\ol c)}}$$
+<p>Jede ODER-Klammer wird ein NOR, das äußere UND ein NOR3.</p></div></details>
+</article>
+
+<article class="task" data-id="n-m1" data-chap="m" data-src="neu" data-pts="3" data-min="3" data-exam="Neu · Probeklausur A1(e)" data-title="Komplexgatter: y bestimmen &amp; N-Netz ergänzen">
+<div class="q"><p>Bestimmen Sie $y$ und ergänzen Sie das N-Netz (Eingänge auch negiert verfügbar).</p>
+<div class="cmos" data-cmos='{"p":["s",["p",["s","!x1","x2"],"x3"],"x4"],"show":"p"}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Von innen nach außen lesen: ($\ol{x_1}$-PMOS in Reihe mit $x_2$-PMOS) parallel zu $x_3$-PMOS, alles in Reihe mit $x_4$-PMOS.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>$y=\big((x_1\land\ol{x_2})\lor\ol{x_3}\big)\land\ol{x_4}$ &nbsp;bzw.&nbsp; $y=\ol{\big((\ol{x_1}\lor x_2)\land x_3\big)\lor x_4}$</p>
+<p>N-Netz dual: ($\ol{x_1}\parallel x_2$) in Reihe mit $x_3$, das Ganze parallel zu $x_4$.</p>
+<div class="cmos" data-cmos='{"p":["s",["p",["s","!x1","x2"],"x3"],"x4"],"n":["p",["s",["p","!x1","x2"],"x3"],"x4"]}'></div>
+<p>Probe $x=1000$: P: $\ol{x_1}=0$ leitet, $x_2=0$ leitet, $x_4=0$ leitet → $y=1$; Formel: $(1\cdot1\lor1)\cdot1=1$ ✓.</p></div></details>
+</article>
+
+<article class="task" data-id="n-m2" data-chap="m" data-src="neu" data-pts="2" data-min="2" data-exam="Neu · Probeklausur B1(e)" data-title="CMOS-Komplexgatter entwerfen">
+<div class="q"><p>Entwerfen Sie ein CMOS-Komplexgatter für $y=\ol{(x_1\lor x_2)\land x_3}$. Wie viele Transistoren werden benötigt?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$F_N=(x_1\lor x_2)\land x_3$ direkt als N-Netz; P-Netz dual.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<p>N: $(x_1\parallel x_2)$ in Reihe mit $x_3$. P: $(x_1$–$x_2$ in Reihe$)\parallel x_3$. <b>6 Transistoren.</b></p>
+<div class="cmos" data-cmos='{"p":["p",["s","x1","x2"],"x3"],"n":["s",["p","x1","x2"],"x3"]}'></div></div></details>
+</article>
+
+<!-- Neue Aufgabe 2A: Primzahl-Detektor -->
+<article class="task" data-id="n-pa" data-chap="k" data-src="neu" data-pts="3" data-min="3" data-exam="Neu · Probeklausur A2(a)" data-title="Primzahl-Detektor für BCD-Ziffern: Funktionstabelle">
+<div class="q"><p>Eine BCD-Ziffer $x=x_3x_2x_1x_0$ (gültig: 0…9) liegt an. Ausgang $y=1$, wenn die Ziffer eine <b>Primzahl</b> ist. Ungültige Belegungen sind don't cares. Stellen Sie die Funktionstabelle auf und geben Sie $F^{(1)}$, $F^{(0)}$, $F^{(d)}$ an.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Primzahlen ≤ 9: 2, 3, 5, 7. Ist 1 eine Primzahl? Und was ist mit 9?</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<table class="t mono"><tr><th>#</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>A–F</td></tr><tr><th>y</th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>d</td></tr></table>
+<p>$F^{(1)}=\{2,3,5,7\}$, $F^{(0)}=\{0,1,4,6,8,9\}$, $F^{(d)}=\{A,B,C,D,E,F\}$. Fallen: 1 ist keine Primzahl, 9 = 3·3.</p></div></details>
+</article>
+
+<article class="task" data-id="n-pb" data-chap="k" data-src="neu" data-pts="7" data-min="7" data-exam="Neu · Probeklausur A2(b)" data-title="Primzahl-Detektor: KV und Minimierung über Einsstellen">
+<div class="q"><p>Tragen Sie $y$ ins KV ein (oben $x_3x_2$, links $x_1x_0$), bestimmen Sie <b>alle</b> Primimplikanten (Belegungsblöcke + Terme), markieren Sie herausgehobene Einsstellen und wesentliche PI und geben Sie $y_{min}$ an.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Mit den don't cares A–F entstehen drei 4er-Blöcke. Nur zwei davon sind wesentlich.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="fig"><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[2,3,5,7],"dc":[10,11,12,13,14,15],"g":[{"b":"-01-","l":"PI1"},{"b":"-1-1","l":"PI2"},{"b":"--11","l":"PI3"}],"star":[2,5],"idx":1}'></div>
+<table class="t mono"><tr><th>PI</th><th>x3 x2 x1 x0</th><th>Term</th></tr>
+<tr><td>PI1*</td><td>− 0 1 −</td><td>$\ol{x_2}x_1$</td></tr><tr><td>PI2*</td><td>− 1 − 1</td><td>$x_2x_0$</td></tr><tr><td>PI3</td><td>− − 1 1</td><td>$x_1x_0$</td></tr></table></div>
+<p>Herausgehoben: 2 (nur PI1), 5 (nur PI2). Danach sind auch 3 und 7 überdeckt → PI3 überflüssig.</p>
+<p>$$y_{min}=\ol{x_2}\,x_1\lor x_2\,x_0$$</p>
+<p class="small">Gegenprobe: $x=9=1001$: $\ol{x_2}x_1=0$, $x_2x_0=0$ → 0 ✓; $x=7=0111$: $x_2x_0=1$ ✓.</p></div></details>
+</article>
+
+<article class="task" data-id="n-pc" data-chap="k" data-src="neu" data-pts="3" data-min="3" data-exam="Neu · Probeklausur A2(c)" data-title="Primzahl-Detektor: Kosten Kmin vs. KDNF">
+<div class="q"><p>Berechnen Sie die Kosten (Summe der Gattereingänge) für $y_{min}$ und für die DNF.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">DNF enthält nur die 4 Einsstellen als Minterme. Welche Variablen treten negiert auf?</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<pre class="calc">K_min = 2·AND2 + 1·OR2 + 1·INV (x̄2)             = 4 + 2 + 1      = <span class="r">7</span>
+DNF:  x̄3x̄2x1x̄0 ∨ x̄3x̄2x1x0 ∨ x̄3x2x̄1x0 ∨ x̄3x2x1x0
+K_DNF = 4·AND4 + 1·OR4 + 4·INV (x̄3,x̄2,x̄1,x̄0)  = 16 + 4 + 4     = <span class="r">24</span></pre></div></details>
+</article>
+
+<article class="task" data-id="n-pd" data-chap="a" data-src="neu" data-pts="2" data-min="2" data-exam="Neu · Probeklausur A2(d)" data-title="Primzahl-Detektor: nur mit NAND2">
+<div class="q"><p>Realisieren Sie $y_{min}$ ausschließlich mit NAND-Gattern mit 2 Eingängen. Wie viele NAND2 brauchen Sie (auch der Inverter soll ein NAND sein)?</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Inverter aus NAND: $\ol a=\ol{a\land a}$.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+$$y=\ol{\ol{(\ol{x_2}\,x_1)}\land\ol{(x_2\,x_0)}},\qquad \ol{x_2}=\ol{x_2\land x_2}$$
+<p>1 NAND als Inverter + 2 NAND (Stufe 1) + 1 NAND (Stufe 2) = <b>4 NAND2</b>.</p></div></details>
+</article>
+
+<!-- Neue Aufgabe 2B -->
+<article class="task" data-id="n-k2" data-chap="k" data-src="neu" data-pts="7" data-min="7" data-exam="Neu · Probeklausur B2(a)" data-title="Einsstellen-Minimierung mit zwei Minimallösungen">
+<div class="q"><p>$F^{(1)}=\{0,2,3,5,7,8,10,13\}$, $F^{(d)}=\{15\}$ (Index $x_3x_2x_1x_0$). KV zeichnen (oben $x_3x_2$, links $x_1x_0$), alle PI angeben, herausgehobene Einsstellen markieren, alle Minimallösungen angeben und $K_{min}$ sowie $K_{DNF}$ berechnen.</p></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Die vier Ecken bilden einen Block! Nach den wesentlichen PI bleibt eine Einsstelle übrig, die von zwei gleich großen PI überdeckt wird → Verzweigung.</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="fig"><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,2,3,5,7,8,10,13],"dc":[15],"g":[{"b":"-0-0","l":"PI1"},{"b":"-1-1","l":"PI2"},{"b":"001-","l":"PI3"},{"b":"0-11","l":"PI4"}],"star":[0,5,8,10,13],"idx":1}'></div>
+<table class="t mono"><tr><th>PI</th><th>x3 x2 x1 x0</th><th>Term</th></tr>
+<tr><td>PI1*</td><td>− 0 − 0</td><td>$\ol{x_2}\,\ol{x_0}$ (Ecken 0, 2, 8, A)</td></tr><tr><td>PI2*</td><td>− 1 − 1</td><td>$x_2x_0$ (5, 7, D, F)</td></tr>
+<tr><td>PI3</td><td>0 0 1 −</td><td>$\ol{x_3}\,\ol{x_2}x_1$</td></tr><tr><td>PI4</td><td>0 − 1 1</td><td>$\ol{x_3}x_1x_0$</td></tr></table></div>
+<p>Herausgehoben: 0, 8, A (PI1) und 5, D (PI2). Übrig: Einsstelle 3 → PI3 oder PI4 (gleich groß) → <b>zwei Minimallösungen</b>:</p>
+<p>$F=\ol{x_2}\,\ol{x_0}\lor x_2x_0\lor\ol{x_3}\,\ol{x_2}x_1\quad$ oder $\quad F=\ol{x_2}\,\ol{x_0}\lor x_2x_0\lor\ol{x_3}x_1x_0$</p>
+<pre class="calc">K_min = 2·AND2 + 1·AND3 + 1·OR3 + 3·INV (x̄2, x̄0, x̄3) = 4+3+3+3 = <span class="r">13</span>   (beide Lösungen)
+K_DNF = 8·AND4 + 1·OR8 + 4·INV                       = 32+8+4 = <span class="r">44</span></pre>
+<div class="box warn"><b>Falle:</b> Die d-Stelle F nicht als Einsstelle in die DNF aufnehmen.</div></div></details>
+</article>
+
+<article class="task" data-id="n-k3" data-chap="k" data-src="neu" data-pts="8" data-min="8" data-exam="Neu · Probeklausur B2(b)" data-title="Nullstellen-Minimierung, KNF- und Minimalkosten">
+<div class="q"><p>Gegeben ist das KV-Diagramm von G. Minimieren Sie über die <b>Nullstellen</b> (PK mit Belegungsblöcken, Variablennotation, herausgehobene Nullstellen, wesentliche PK). Berechnen Sie $K_{KNF}$, $K_{DNF}$ und $K_{min}$.</p>
+<div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,1,4,5,8,10,11,12,15]}'></div></div>
+<details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Nullstellen: 2, 3, 6, 7, 9, 13, 14. Es gibt einen 4er-Block in der linken Hälfte. Belegung 1 → negiert, 0 → unnegiert!</div></details>
+<details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
+<div class="fig"><div class="kv" data-kv='{"rv":"x_1x_0","cv":"x_3x_2","ord":"cr","ones":[0,1,4,5,8,10,11,12,15],"g":[{"b":"0-1-","l":"PK1"},{"b":"1-01","l":"PK2"},{"b":"-110","l":"PK3"}],"star":[2,3,7,9,13,14],"idx":1}'></div>
+<table class="t mono"><tr><th>PK</th><th>x3 x2 x1 x0</th><th>ODER-Term</th></tr>
+<tr><td>PK1*</td><td>0 − 1 −</td><td>$x_3\lor\ol{x_1}$</td></tr><tr><td>PK2*</td><td>1 − 0 1</td><td>$\ol{x_3}\lor x_1\lor\ol{x_0}$</td></tr><tr><td>PK3*</td><td>− 1 1 0</td><td>$\ol{x_2}\lor\ol{x_1}\lor x_0$</td></tr></table></div>
+<p>Herausgehobene Nullstellen: 2, 3, 7 (PK1), 9, 13 (PK2), 14 (PK3); 6 ist doppelt überdeckt.</p>
+<p>$G_{min}=(x_3\lor\ol{x_1})(\ol{x_3}\lor x_1\lor\ol{x_0})(\ol{x_2}\lor\ol{x_1}\lor x_0)$</p>
+<pre class="calc">K_KNF = 7·OR4 + 1·AND7 + 4·INV = 28+7+4  = <span class="r">39</span>
+K_DNF = 9·AND4 + 1·OR9 + 4·INV = 36+9+4  = <span class="r">49</span>
+K_min = 1·OR2 + 2·OR3 + 1·AND3 + 4·INV = 2+6+3+4 = <span class="r">15</span></pre></div></details>
+</article>
+</div><!-- #pool -->
+</section>
+
+<!-- ===================== SIMULATION ===================== -->
+<section class="tab" id="tab-sim">
+<h1>30-Minuten Klausur-Simulation</h1>
+<p class="lead">Wähle ein Set, starte den Countdown und bearbeite alles auf Papier – wie in der echten Kurzklausur (nur 1 DIN-A4-Blatt als Hilfsmittel, kein Taschenrechner). Lösungen bleiben verdeckt, bis du abgibst oder die Zeit abläuft. Danach kannst du dich selbst bewerten.</p>
+<div class="card">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <label for="simset"><b>Set:</b></label>
+    <select id="simset">
+      <option value="A">Neue Probeklausur A (31 P.) – Konversion, 2K-Multiplikation, Huffman, NAND, CMOS + Primzahl-Detektor</option>
+      <option value="B">Neue Probeklausur B (30 P.) – Darstellungen, Multioperanden, Codes, CMOS + KV Eins-/Nullstellen</option>
+      <option value="w24">Altklausur WiSe 2024 (29 P.)</option>
+      <option value="w23">Altklausur WiSe 2023 (30 P.)</option>
+      <option value="w22">Altklausur WiSe 2022 (35 P.)</option>
+      <option value="w21">Altklausur WiSe 2021 (36 P.)</option>
+    </select>
+    <button class="btn" id="simload">Set laden</button>
+    <span class="small" id="siminfo"></span>
+  </div>
+</div>
+<div class="timerbar" id="timerbar">
+  <div class="clock" id="clock">30:00</div>
+  <button class="btn pri" id="tstart">▶ Start</button>
+  <button class="btn" id="tpause" disabled>⏸ Pause</button>
+  <button class="btn" id="treset">↺ Reset</button>
+  <div class="prog"><div id="tprog"></div></div>
+  <label class="small"><input type="checkbox" id="tsound" checked> Ton</label>
+  <button class="btn red" id="tsubmit">Abgeben &amp; Lösungen zeigen</button>
+  <span class="small" id="score"></span>
+</div>
+<div id="simtasks"></div>
+</section>
+</main>
+<footer>
+  <p>Grundlage: Folien GDS Kap. 2–5 (Prof. Dr.-Ing. H. Blume, IMS, Leibniz Universität Hannover), ILIAS-Übung 1, Kurzklausuren WiSe 2021–2024. Alle Lösungen nachgerechnet; KV-Minimierungen zusätzlich per Quine-McCluskey geprüft. Notizen, Markierungen und „gelöst“-Status werden nur lokal in deinem Browser gespeichert (localStorage).</p>
+  <p><button class="btn" id="clearhl">Alle Markierungen löschen</button> <button class="btn" id="exportnotes">Notizen exportieren (.txt)</button></p>
+</footer>
+<div id="hlbar"><button class="y" data-c="y" title="Gelb"></button><button class="g" data-c="g" title="Grün"></button><button class="p" data-c="p" title="Rot"></button><button class="b" data-c="b" title="Blau"></button><button data-c="x" title="Markierung entfernen">✕</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const NS='gds26:';
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- Tabs ---------- */
+function showTab(name){
+  $$('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  $$('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+name));
+  LS.set(NS+'tab',name); window.scrollTo({top:0});
+}
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ---------- SVG label helper: "!x_1" -> overline + subscript ---------- */
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function svgLabel(str){
+  // tokens: optional '!' + letter + optional digits (with or without '_')
+  let out='',reset=0; const re=/(!?)([A-Za-z])_?(\d*)|([^A-Za-z!]+)/g; let m;
+  while((m=re.exec(str))){
+    if(m[4]!==undefined){out+=`<tspan dy="${reset}">${esc(m[4])}</tspan>`;reset=0;continue}
+    const bar=m[1]?'̅':'';
+    out+=`<tspan dy="${reset}">${m[2]}${bar}</tspan>`;reset=0;
+    if(m[3]){out+=`<tspan dy="4" font-size="72%">${m[3]}</tspan>`;reset=-4}
+  }
+  return out;
+}
+
+/* ---------- KV diagram ---------- */
+function gray(n){let g=['0','1'];for(let i=1;i<n;i++){g=g.map(x=>'0'+x).concat(g.slice().reverse().map(x=>'1'+x))}return n===0?['']:g}
+function nvars(s){return (s.match(/[A-Za-z]/g)||[]).length}
+const PAL=['#f85149','#58a6ff','#3fb950','#d29922','#bc8cff','#39c5cf','#ff9bce'];
+function runs(arr){arr=[...new Set(arr)].sort((a,b)=>a-b);const r=[];let s=null,p=null;for(const v of arr){if(s===null){s=p=v}else if(v===p+1){p=v}else{r.push([s,p]);s=p=v}}if(s!==null)r.push([s,p]);return r}
+function renderKV(el){
+  const sp=JSON.parse(el.dataset.kv); const rb=nvars(sp.rv), cb=nvars(sp.cv), n=rb+cb;
+  const R=gray(rb), C=gray(cb), N=1<<n;
+  let vals=new Array(N).fill(sp.blank0?'':'0');
+  if(sp.vals){for(let i=0;i<N;i++)vals[i]=sp.vals[i]===' '?'':sp.vals[i]}
+  (sp.ones||[]).forEach(i=>vals[i]='1'); (sp.dc||[]).forEach(i=>vals[i]='d');
+  const idxOf=(r,c)=>parseInt(sp.ord==='rc'?R[r]+C[c]:C[c]+R[r],2);
+  const bits=i=>i.toString(2).padStart(n,'0');
+  const cs=40, ox=Math.max(62, 26+rb*9+10), oy=52, W=ox+C.length*cs+12, H=oy+R.length*cs+10;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-size="14">`;
+  s+=`<line x1="${ox-34}" y1="${oy-34}" x2="${ox}" y2="${oy}" stroke="#6e7681"/>`;
+  s+=`<text x="${ox-8}" y="${oy-30}" fill="#79c0ff" font-size="13">${svgLabel(sp.cv)}</text>`;
+  s+=`<text x="${ox-12}" y="${oy-4}" fill="#79c0ff" font-size="13" text-anchor="end">${svgLabel(sp.rv)}</text>`;
+  C.forEach((c,j)=>s+=`<text x="${ox+j*cs+cs/2}" y="${oy-8}" fill="#9da7b3" text-anchor="middle" font-family="monospace" font-size="12">${c}</text>`);
+  R.forEach((r,i)=>s+=`<text x="${ox-6}" y="${oy+i*cs+cs/2+4}" fill="#9da7b3" text-anchor="end" font-family="monospace" font-size="12">${r}</text>`);
+  const star=new Set(sp.star||[]);
+  for(let i=0;i<R.length;i++)for(let j=0;j<C.length;j++){
+    const id=idxOf(i,j), x=ox+j*cs, y=oy+i*cs, v=vals[id];
+    s+=`<rect x="${x}" y="${y}" width="${cs}" height="${cs}" fill="${star.has(id)?'rgba(227,179,65,.18)':'#0b0f14'}" stroke="#3d4654"/>`;
+    if(sp.idx)s+=`<text x="${x+3}" y="${y+10}" fill="#6e7681" font-size="8.5">${id.toString(16).toUpperCase()}</text>`;
+    const col=v==='1'?'#56d364':(v==='d'?'#8b949e':'#9da7b3');
+    s+=`<text x="${x+cs/2}" y="${y+cs/2+5}" fill="${col}" text-anchor="middle" font-weight="${v==='1'?700:400}" font-family="monospace" font-size="15">${v}</text>`;
+    if(star.has(id))s+=`<text x="${x+cs-4}" y="${y+12}" fill="#e3b341" font-size="13" text-anchor="end">*</text>`;
+  }
+  const leg=[];
+  (sp.g||[]).forEach((g,k)=>{
+    const col=PAL[k%PAL.length], inset=3+(k%4)*2.5, cells=[];
+    for(let i=0;i<R.length;i++)for(let j=0;j<C.length;j++){const b=bits(idxOf(i,j));if([...g.b].every((ch,q)=>ch==='-'||ch===b[q]))cells.push([i,j])}
+    const rr=runs(cells.map(c=>c[0])), cc=runs(cells.map(c=>c[1]));
+    rr.forEach(([r0,r1])=>cc.forEach(([c0,c1])=>{
+      s+=`<rect x="${ox+c0*cs+inset}" y="${oy+r0*cs+inset}" width="${(c1-c0+1)*cs-2*inset}" height="${(r1-r0+1)*cs-2*inset}" rx="10" fill="${col}" fill-opacity=".09" stroke="${col}" stroke-width="2.2"/>`}));
+    leg.push(`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><span style="width:12px;height:12px;border:2px solid ${col};border-radius:4px;display:inline-block"></span>${esc(g.l||'')} <span class="mono" style="color:#9da7b3">[${g.b.split('').join(' ')}]</span></span>`);
+  });
+  s+='</svg>';
+  el.innerHTML=s+(leg.length?`<div class="small" style="max-width:${Math.max(W,320)}px">${leg.join('')}${star.size?'<span style="color:#e3b341">* = herausgehoben</span>':''}</div>`:'');
+}
+
+/* ---------- CMOS network ---------- */
+const UW=110, UH=64, PB=10;
+function cSize(net){if(typeof net==='string')return{w:UW,h:UH};const k=net.slice(1).map(cSize);
+  if(net[0]==='s')return{w:Math.max(...k.map(a=>a.w)),h:k.reduce((a,b)=>a+b.h,0)};
+  return{w:k.reduce((a,b)=>a+b.w,0),h:Math.max(...k.map(a=>a.h))+2*PB}}
+function cDraw(net,x,y,type){
+  const sz=cSize(net), cx=x+sz.w/2; let s='';
+  if(typeof net==='string'){
+    const L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+    s+=L(cx,y,cx,y+14)+L(cx,y+14,cx-9,y+14)+`<line x1="${cx-9}" y1="${y+11}" x2="${cx-9}" y2="${y+53}" stroke-width="2.6"/>`+L(cx-9,y+50,cx,y+50)+L(cx,y+50,cx,y+UH);
+    s+=`<line x1="${cx-16}" y1="${y+14}" x2="${cx-16}" y2="${y+50}" stroke-width="2.6"/>`;
+    if(type==='p'){s+=`<circle cx="${cx-20.5}" cy="${y+32}" r="4" fill="#0d1117"/>`+L(cx-38,y+32,cx-25,y+32)}else s+=L(cx-38,y+32,cx-16,y+32);
+    s+=`<text x="${cx-41}" y="${y+37}" text-anchor="end" stroke="none" fill="${type==='p'?'#79c0ff':'#ffa657'}" font-size="14">${svgLabel(net)}</text>`;
+    return s;
+  }
+  const k=net.slice(1);
+  if(net[0]==='s'){let yy=y;k.forEach(c=>{const z=cSize(c);s+=cDraw(c,x+(sz.w-z.w)/2,yy,type);yy+=z.h});return s}
+  let xx=x; const cents=[];
+  s+=`<line x1="${cx}" y1="${y}" x2="${cx}" y2="${y+PB}"/><line x1="${cx}" y1="${y+sz.h-PB}" x2="${cx}" y2="${y+sz.h}"/>`;
+  k.forEach(c=>{const z=cSize(c);const ccx=xx+z.w/2;cents.push(ccx);s+=cDraw(c,xx,y+PB,type);
+    if(z.h<sz.h-2*PB)s+=`<line x1="${ccx}" y1="${y+PB+z.h}" x2="${ccx}" y2="${y+sz.h-PB}"/>`;xx+=z.w});
+  const a=Math.min(...cents,cx),b=Math.max(...cents,cx);
+  s+=`<line x1="${a}" y1="${y+PB}" x2="${b}" y2="${y+PB}"/><line x1="${a}" y1="${y+sz.h-PB}" x2="${b}" y2="${y+sz.h-PB}"/>`;
+  return s;
+}
+function renderCMOS(el){
+  const sp=JSON.parse(el.dataset.cmos), show=sp.show||'pn';
+  const pz=cSize(sp.p), nz=sp.n?cSize(sp.n):{w:UW*2,h:UH*2};
+  const W=Math.max(pz.w,nz.w)+110, left=20, mid=left+Math.max(pz.w,nz.w)/2;
+  let y=34, s='';
+  s+=`<line x1="${mid-60}" y1="${y}" x2="${mid+60}" y2="${y}" stroke-width="2"/><text x="${mid}" y="${y-10}" text-anchor="middle" stroke="none" fill="#9da7b3" font-size="13">U<tspan dy="4" font-size="72%">DD</tspan></text>`;
+  s+=`<line x1="${mid}" y1="${y}" x2="${mid}" y2="${y+10}"/>`;
+  s+=cDraw(sp.p,mid-pz.w/2,y+10,'p'); y+=10+pz.h;
+  s+=`<line x1="${mid}" y1="${y}" x2="${mid}" y2="${y+14}"/><circle cx="${mid}" cy="${y+7}" r="3" fill="#e6edf3"/><line x1="${mid}" y1="${y+7}" x2="${W-30}" y2="${y+7}"/><text x="${W-24}" y="${y+12}" stroke="none" fill="#e6edf3" font-size="15" font-style="italic">y</text>`;
+  y+=14;
+  if(show.includes('n')&&sp.n){s+=cDraw(sp.n,mid-nz.w/2,y,'n'); y+=nz.h}
+  else{s+=`<rect x="${mid-nz.w/2}" y="${y+6}" width="${nz.w}" height="${nz.h-12}" rx="8" stroke-dasharray="5 5" fill="none" stroke="#6e7681"/><text x="${mid}" y="${y+nz.h/2+5}" text-anchor="middle" stroke="none" fill="#6e7681" font-size="13">N-Netz ergänzen</text>`; y+=nz.h}
+  s+=`<line x1="${mid}" y1="${y}" x2="${mid}" y2="${y+10}"/><line x1="${mid-60}" y1="${y+10}" x2="${mid+60}" y2="${y+10}" stroke-width="2"/><text x="${mid}" y="${y+28}" text-anchor="middle" stroke="none" fill="#9da7b3" font-size="13">GND</text>`;
+  const H=y+36;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><g stroke="#c9d1d9" stroke-width="1.5" fill="none">${s}</g></svg>`;
+}
+
+/* ---------- Two-level gate structure ---------- */
+function renderTL(el){
+  const sp=JSON.parse(el.dataset.tl); const need=new Set(); sp.terms.flat().forEach(l=>{if(l[0]==='!')need.add(l.slice(1))});
+  const rails=[]; sp.vars.forEach(v=>{rails.push(v);if(need.has(v))rails.push('!'+v)});
+  const ry={}; rails.forEach((r,i)=>ry[r]=26+i*26);
+  const g0=150, gw=46, gsp=96, nG=sp.terms.length, endX=g0+nG*gsp+10, top=26+rails.length*26+14, gh=30;
+  let s='';
+  sp.vars.forEach(v=>{const y=ry[v];s+=`<text x="8" y="${y+5}" stroke="none" fill="#e6edf3" font-size="14">${svgLabel(v)}</text><line x1="32" y1="${y}" x2="${endX}" y2="${y}"/>`;
+    if(need.has(v)){const y2=ry['!'+v];s+=`<circle cx="44" cy="${y}" r="2.6" fill="#c9d1d9"/><line x1="44" y1="${y}" x2="44" y2="${y2}"/><line x1="44" y1="${y2}" x2="58" y2="${y2}"/><rect x="58" y="${y2-10}" width="22" height="20"/><text x="69" y="${y2+5}" text-anchor="middle" stroke="none" fill="#e6edf3" font-size="11">1</text><circle cx="84" cy="${y2}" r="4"/><line x1="88" y1="${y2}" x2="${endX}" y2="${y2}"/>`}});
+  const sym=t=>t==='OR'||t==='NOR'?'≥1':'&', bub=t=>t==='NAND'||t==='NOR';
+  const x2=endX+40, h2=Math.max(gh,nG*18+14), y2=top+gh+30;
+  sp.terms.forEach((t,i)=>{const gx=g0+i*gsp; const k=t.length;
+    t.forEach((l,j)=>{const xx=gx+8+(k>1?j*(gw-16)/(k-1):(gw-16)/2);s+=`<circle cx="${xx}" cy="${ry[l]}" r="2.6" fill="#c9d1d9"/><line x1="${xx}" y1="${ry[l]}" x2="${xx}" y2="${top}"/>`});
+    s+=`<rect x="${gx}" y="${top}" width="${gw}" height="${gh}"/><text x="${gx+gw/2}" y="${top+20}" text-anchor="middle" stroke="none" fill="#e6edf3" font-size="13">${sym(sp.g1)}</text>`;
+    let oy=top+gh; if(bub(sp.g1)){s+=`<circle cx="${gx+gw/2}" cy="${oy+4}" r="4"/>`;oy+=8}
+    const iy=y2+12+i*((h2-24)/Math.max(1,nG-1));
+    s+=`<line x1="${gx+gw/2}" y1="${oy}" x2="${gx+gw/2}" y2="${iy}"/><line x1="${gx+gw/2}" y1="${iy}" x2="${x2}" y2="${iy}"/>`});
+  s+=`<rect x="${x2}" y="${y2}" width="40" height="${h2}"/><text x="${x2+20}" y="${y2+h2/2+5}" text-anchor="middle" stroke="none" fill="#e6edf3" font-size="13">${sym(sp.g2)}</text>`;
+  let ox2=x2+40; if(bub(sp.g2)){s+=`<circle cx="${ox2+4}" cy="${y2+h2/2}" r="4"/>`;ox2+=8}
+  s+=`<line x1="${ox2}" y1="${y2+h2/2}" x2="${ox2+30}" y2="${y2+h2/2}"/><text x="${ox2+36}" y="${y2+h2/2+5}" stroke="none" fill="#e6edf3" font-size="15">${esc(sp.out)}</text>`;
+  const W=ox2+60, H=y2+h2+12;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><g stroke="#c9d1d9" stroke-width="1.4" fill="none">${s}</g></svg>`;
+}
+
+/* ---------- 7-segment ---------- */
+function renderSeg(el){
+  const D={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc'};
+  const ROT={a:'d',b:'e',c:'f',d:'a',e:'b',f:'c',g:'g'};
+  const P={a:[6,2,24,2],b:[28,6,28,26],c:[28,32,28,52],d:[6,56,24,56],e:[2,32,2,52],f:[2,6,2,26],g:[6,29,24,29]};
+  const dig=(segs,x,y)=>Object.keys(P).map(k=>{const p=P[k];const on=segs.includes(k);return `<line x1="${x+p[0]}" y1="${y+p[1]}" x2="${x+p[2]}" y2="${y+p[3]}" stroke="${on?'#ff7b72':'#2a313c'}" stroke-width="${on?5:3}" stroke-linecap="round"/>`}).join('')+`<circle cx="${x+31}" cy="${y+58}" r="2.5" fill="#6e7681"/>`;
+  let s='';
+  // Legende
+  s+=dig('abcdefg',10,14);['a','b','c','d','e','f','g'].forEach(k=>{const p=P[k];s+=`<text x="${10+(p[0]+p[2])/2+(k==='b'||k==='c'?10:k==='e'||k==='f'?-10:0)}" y="${14+(p[1]+p[3])/2+(k==='a'?-5:k==='d'?14:k==='g'?-4:4)}" fill="#e6edf3" font-size="11" text-anchor="middle">${k}</text>`});
+  for(let r=0;r<2;r++){for(let d=0;d<8;d++){const segs=r?[...D[d]].map(k=>ROT[k]).join(''):D[d];s+=dig(segs,80+d*44,14+r*78)}
+    s+=`<text x="${80+8*44+6}" y="${50+r*78}" fill="#9da7b3" font-size="14">r=${r}</text>`}
+  for(let d=0;d<8;d++)s+=`<text x="${95+d*44}" y="${170}" fill="#6e7681" font-size="11" text-anchor="middle">x=${d}</text>`;
+  el.innerHTML=`<div class="svgfig"><svg viewBox="0 0 490 178" width="490" xmlns="http://www.w3.org/2000/svg">${s}</svg></div><div class="small">Rot = leuchtet. Untere Reihe: Ziffer um 180° gedreht (Segment c zeigt dann das ursprüngliche f usw.). Der Punkt markiert die feste Einbaulage.</div>`;
+}
+
+/* ---------- Task headers / done ---------- */
+function buildHeaders(){
+  $$('#pool article.task').forEach(a=>{
+    const src=a.dataset.src, cls={alt:'alt',neu:'neu',ilias:'ilias'}[src];
+    const corr=a.querySelector('.box.err')?'<span class="pill" style="border-color:#da3633;color:#f85149">Korrektur</span>':'';
+    const h=document.createElement('header');
+    h.innerHTML=`<span class="pill ${cls}">${esc(a.dataset.exam)}</span><h3>${a.dataset.title}</h3>${corr}<span class="pill pts">${a.dataset.pts} P · ~${a.dataset.min} min</span><label class="donebox nohl"><input type="checkbox" class="donecb"> gelöst</label>`;
+    a.prepend(h);
+  });
+}
+function applyDone(){const d=LS.get(NS+'done',{});$$('#pool article.task').forEach(a=>{const on=!!d[a.dataset.id];a.classList.toggle('done',on);const cb=a.querySelector('.donecb');if(cb)cb.checked=on});
+  const n=Object.values(d).filter(Boolean).length, tot=$$('#pool article.task').length; $('#progress').textContent=`${n}/${tot} gelöst`}
+document.addEventListener('change',e=>{if(e.target.classList.contains('donecb')){const a=e.target.closest('article.task');const d=LS.get(NS+'done',{});d[a.dataset.id]=e.target.checked;LS.set(NS+'done',d);applyDone();filterPool()}});
+
+/* ---------- Filters ---------- */
+const F={chap:'all',src:'all',st:'all'};
+$$('#filters .chip').forEach(c=>c.addEventListener('click',()=>{F[c.dataset.f]=c.dataset.v;$$(`#filters .chip[data-f="${c.dataset.f}"]`).forEach(x=>x.classList.toggle('on',x===c));filterPool()}));
+$('#q').addEventListener('input',filterPool);
+function filterPool(){const q=$('#q').value.trim().toLowerCase();let n=0,p=0;
+  $$('#pool article.task').forEach(a=>{const ok=(F.chap==='all'||a.dataset.chap===F.chap)&&(F.src==='all'||a.dataset.src===F.src)&&(F.st==='all'||(F.st==='done')===a.classList.contains('done'))&&(!q||a.textContent.toLowerCase().includes(q));
+    a.style.display=ok?'':'none';if(ok){n++;p+=+a.dataset.pts}});
+  $('#count').textContent=`${n} Aufgaben · ${p} Punkte`}
+
+/* ---------- Notes ---------- */
+function addNotes(){
+  const targets=[...$$('#tab-crash .card[id]'),...$$('#tab-kap .card[id]'),...$$('#pool article.task')];
+  const notes=LS.get(NS+'notes',{});
+  targets.forEach(t=>{const id=t.dataset.id||t.id; const d=document.createElement('details');d.className='notes nohl';
+    const txt=notes[id]||''; if(txt)d.open=true;
+    d.innerHTML=`<summary>📝 Meine Notizen zu diesem Abschnitt</summary><div class="in"><textarea placeholder="Eigene Notizen, Merksätze, Fragen … (wird automatisch im Browser gespeichert)"></textarea><div class="saved">&nbsp;</div></div>`;
+    const ta=d.querySelector('textarea'); ta.value=txt;
+    ta.addEventListener('input',()=>{const all=LS.get(NS+'notes',{});all[id]=ta.value;LS.set(NS+'notes',all);const sv=d.querySelector('.saved');sv.textContent='✓ gespeichert '+new Date().toLocaleTimeString('de-DE');});
+    t.appendChild(d)});
+}
+$('#exportnotes').addEventListener('click',()=>{const n=LS.get(NS+'notes',{});const txt=Object.entries(n).filter(([k,v])=>v.trim()).map(([k,v])=>`### ${k}\n${v}\n`).join('\n')||'(keine Notizen)';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='GDS-Notizen.txt';a.click()});
+
+/* ---------- Highlighter (persisted as text offsets per container) ---------- */
+function countable(node){const p=node.parentNode;return !(p&&p.closest&&p.closest('svg,textarea,.katex-mathml,.nohl,script,style'))}
+function textNodes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>countable(n)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});const a=[];let n;while((n=w.nextNode()))a.push(n);return a}
+function wrapRange(root,s,e,col){
+  let pos=0; for(const t of textNodes(root)){const L=t.length,ts=pos,te=pos+L;pos=te; if(te<=s||ts>=e)continue;
+    const a=Math.max(s,ts)-ts,b=Math.min(e,te)-ts; if(b<=a)continue; if(!t.data.slice(a,b).trim()&&b-a<3)continue;
+    let mid=t; if(a>0)mid=t.splitText(a); if(b-a<mid.length)mid.splitText(b-a);
+    const m=document.createElement('mark');m.className='hl '+col;m.dataset.s=s;m.dataset.e=e;mid.parentNode.insertBefore(m,mid);m.appendChild(mid)}
+}
+function rangeOffsets(root,range){let pos=0,s=null,e=null;for(const t of textNodes(root)){if(range.intersectsNode(t)){const a=t===range.startContainer?range.startOffset:0,b=t===range.endContainer?range.endOffset:t.length;if(b>a){if(s===null)s=pos+a;e=pos+b}}pos+=t.length}return s===null?null:[s,e]}
+function restoreHL(){const H=LS.get(NS+'hl',[]);H.forEach(h=>{const r=document.querySelector(`[data-hl="${h.c}"]`);if(r)wrapRange(r,h.s,h.e,h.col)})}
+const bar=$('#hlbar'); let curSel=null;
+function hideBar(){bar.style.display='none'}
+function onSel(){const sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount){hideBar();return}
+  const r=sel.getRangeAt(0); const root=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentNode).closest('[data-hl]');
+  if(!root){hideBar();return} const off=rangeOffsets(root,r); if(!off){hideBar();return}
+  curSel={root,off}; const b=r.getBoundingClientRect(); bar.style.display='flex';
+  bar.style.top=(window.scrollY+b.top-46)+'px'; bar.style.left=Math.max(8,window.scrollX+b.left+b.width/2-90)+'px'}
+let selT; document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(onSel,250)});
+bar.addEventListener('mousedown',e=>e.preventDefault());
+bar.addEventListener('click',e=>{const c=e.target.dataset.c; if(!c||!curSel)return; const id=curSel.root.dataset.hl; let H=LS.get(NS+'hl',[]); const [s,en]=curSel.off;
+  if(c==='x'){const before=H.length;H=H.filter(h=>!(h.c===id&&h.s<en&&h.e>s));LS.set(NS+'hl',H);if(H.length!==before){unwrapAll(curSel.root);H.filter(h=>h.c===id).forEach(h=>wrapRange(curSel.root,h.s,h.e,h.col))}}
+  else{H.push({c:id,s,e:en,col:c});LS.set(NS+'hl',H);wrapRange(curSel.root,s,en,c)}
+  window.getSelection().removeAllRanges(); hideBar()});
+function unwrapAll(root){$$('mark.hl',root).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()})}
+$('#clearhl').addEventListener('click',()=>{if(!confirm('Alle Markierungen löschen?'))return;LS.set(NS+'hl',[]);$$('[data-hl]').forEach(unwrapAll);toast('Markierungen gelöscht')});
+
+/* ---------- Simulation ---------- */
+const SETS={
+  A:{n:'Neue Probeklausur A',p:[['Aufgabe 1: Kurzfragen',['n-z1','n-z2','n-c1','n-a1','n-m1']],['Aufgabe 2: Logikminimierung – Primzahl-Detektor',['n-pa','n-pb','n-pc','n-pd']]]},
+  B:{n:'Neue Probeklausur B',p:[['Aufgabe 1: Kurzfragen',['n-z3','n-z4','n-c2','n-c3','n-m2']],['Aufgabe 2: Logikminimierung',['n-k2','n-k3']]]},
+  w24:{n:'Kurzklausur WiSe 2024',p:[['Aufgabe 1: Kurzfragen',['w24-1a','w24-1b','w24-1c','w24-1d','w24-1e']],['Aufgabe 2: Logikoptimierung (7-Segment)',['w24-2a','w24-2b','w24-2c','w24-2d']]]},
+  w23:{n:'Kurzklausur WiSe 2023',p:[['Aufgabe 1: Kurzfragen',['w23-1a','w23-1b','w23-1c','w23-1d','w23-1e']],['Aufgabe 2: Logikoptimierung (Rhythmus-Generator)',['w23-2a','w23-2b','w23-2c','w23-2d']]]},
+  w22:{n:'Kurzklausur WiSe 2022',p:[['Aufgabe 1: Kurzfragen',['w22-1a','w22-1b','w22-1c','w22-1d','w22-1e','w22-1f']],['Aufgabe 2: Logikoptimierung (Ticketpreise)',['w22-2a','w22-2b','w22-2c','w22-2de']]]},
+  w21:{n:'Kurzklausur WiSe 2021',p:[['Aufgabe 1: Kurzfragen',['w21-1a','w21-1b','w21-1c','w21-1d','w21-1e']],['Aufgabe 2: Logikminimierung',['w21-2ab','w21-2c','w21-2d','w21-2e']]]}
+};
+let simTotal=0;
+function loadSet(k){const set=SETS[k], box=$('#simtasks'); box.innerHTML=''; box.classList.remove('reveal'); simTotal=0; let tmin=0;
+  set.p.forEach(([title,ids])=>{const pts=ids.reduce((a,id)=>a+ +($(`#pool article[data-id="${id}"]`).dataset.pts),0);simTotal+=pts;
+    const h=document.createElement('h2');h.textContent=`${title} (${pts} Punkte)`;box.appendChild(h);
+    ids.forEach(id=>{const src=$(`#pool article[data-id="${id}"]`); const c=src.cloneNode(true); c.classList.add('simtask'); c.classList.remove('done'); c.style.display='';
+      c.removeAttribute('data-id'); $$('details.notes,.donebox',c).forEach(x=>x.remove()); $$('mark.hl',c).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m)});
+      $$('details.sol,details.hint',c).forEach(d=>d.open=false); tmin+=+src.dataset.min;
+      const sc=document.createElement('div');sc.className='small';sc.style.margin='4px 0 8px';sc.innerHTML=`Selbstbewertung: <input type="number" min="0" max="${src.dataset.pts}" step="0.5" class="selfpts" style="width:64px;background:#0b0f14;color:#e6edf3;border:1px solid #3d4654;border-radius:6px;padding:2px 6px"> / ${src.dataset.pts} P.`;
+      c.appendChild(sc); box.appendChild(c)})});
+  $('#siminfo').textContent=`${set.n}: ${simTotal} Punkte · geschätzt ~${tmin} min reine Bearbeitungszeit`;
+  LS.set(NS+'simset',k); updScore(); resetTimer(); box.classList.add('locked');
+}
+function updScore(){const v=$$('.selfpts').reduce((a,i)=>a+(parseFloat(i.value)||0),0);$('#score').textContent=$('#simtasks').classList.contains('reveal')?`Selbstbewertung: ${v} / ${simTotal} P. (${simTotal?Math.round(100*v/simTotal):0} %)`:''}
+document.addEventListener('input',e=>{if(e.target.classList.contains('selfpts'))updScore()});
+$('#simload').addEventListener('click',()=>loadSet($('#simset').value));
+$('#simset').addEventListener('change',()=>loadSet($('#simset').value));
+function reveal(){$('#simtasks').classList.add('reveal');updScore()}
+$('#tsubmit').addEventListener('click',()=>{if(running&&!confirm('Zeit läuft noch – wirklich abgeben und Lösungen zeigen?'))return;pauseTimer();reveal();toast('Lösungen freigeschaltet – jetzt selbst bewerten')});
+
+/* Timer */
+const TOTAL=30*60; let left=TOTAL, running=false, tick=null, endAt=0, warned=false;
+function fmt(s){const neg=s<0;s=Math.abs(s);return (neg?'−':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function draw(){const c=$('#clock');c.textContent=fmt(left);c.classList.toggle('warn',left<=300&&left>0);c.classList.toggle('over',left<=0);$('#tprog').style.width=Math.min(100,100*(TOTAL-left)/TOTAL)+'%'}
+let AC=null;function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function beep(n=3){if(!$('#tsound').checked)return;try{const ac=audio();if(!ac)return;for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.start(t);o.stop(t+0.4)}}catch(e){}}
+function step(){left=Math.round((endAt-Date.now())/1000);draw();
+  if(left<=300&&!warned&&left>0){warned=true;toast('Noch 5 Minuten!');beep(1)}
+  if(left<=0&&running){pauseTimer();left=0;draw();$('#clock').classList.add('over');$('#timerbar').classList.add('flash');beep(4);toast('⏰ Zeit abgelaufen – Stifte weg!');setTimeout(()=>$('#timerbar').classList.remove('flash'),4000);reveal()}}
+function startTimer(){if(running||left<=0)return;running=true;endAt=Date.now()+left*1000;tick=setInterval(step,250);$('#tstart').disabled=true;$('#tpause').disabled=false;audio()}
+function pauseTimer(){running=false;clearInterval(tick);$('#tstart').disabled=false;$('#tpause').disabled=true;$('#tstart').textContent='▶ Weiter'}
+function resetTimer(){pauseTimer();left=TOTAL;warned=false;$('#tstart').textContent='▶ Start';$('#clock').classList.remove('over');draw()}
+$('#tstart').addEventListener('click',startTimer);$('#tpause').addEventListener('click',pauseTimer);$('#treset').addEventListener('click',resetTimer);
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded',()=>{
+  buildHeaders();
+  $$('.kv[data-kv]').forEach(el=>{try{renderKV(el)}catch(e){console.error('KV',e,el.dataset.kv)}});
+  $$('.cmos[data-cmos]').forEach(el=>{try{renderCMOS(el)}catch(e){console.error('CMOS',e)}});
+  $$('.twolevel[data-tl]').forEach(el=>{try{renderTL(el)}catch(e){console.error('TL',e)}});
+  $$('.seg7').forEach(renderSeg);
+  if(window.renderMathInElement){try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\ol':'\\overline{#1}'},throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option']})}catch(e){console.error(e)}}
+  addNotes(); applyDone(); filterPool(); restoreHL();
+  const st=LS.get(NS+'simset','A'); $('#simset').value=st; loadSet(st);
+  showTab(LS.get(NS+'tab','crash'));
+});
+})();
+</script>
+</body>
+</html>
