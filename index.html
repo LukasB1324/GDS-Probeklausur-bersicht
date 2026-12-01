@@ -1656,5 +1656,75 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 })();
 </script>
+<style>
+.ink{margin:10px 0;border:1px solid #30363d;border-radius:10px;background:#161b22}
+.ink>summary{cursor:pointer;padding:8px 14px;color:#9da7b3;font-size:14px;list-style:none}
+.inkbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px;border-top:1px solid #30363d}
+.inkbar button{background:#1c2330;border:1px solid #3d4654;color:#e6edf3;border-radius:7px;padding:4px 9px;cursor:pointer;font:inherit;font-size:13px}
+.inkbar button.on{outline:2px solid #58a6ff}
+.inkbar .sw{width:22px;height:22px;padding:0;border-radius:50%}
+.inkwrap{overflow:hidden;border-top:1px solid #30363d}
+.inkwrap canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair;background-color:#fbfbf7;background-image:linear-gradient(#d8dde6 1px,transparent 1px),linear-gradient(90deg,#d8dde6 1px,transparent 1px);background-size:20px 20px}
+.inkwrap canvas.penonly{touch-action:pan-x pan-y}
+.inkwrap canvas.drawall{touch-action:none}
+</style>
+<script>
+(function(){
+const KEY='gds26:ink:';
+const COLS=['#111','#1f6feb','#d1242f','#1a7f37'];
+function load(id){try{return JSON.parse(localStorage.getItem(KEY+id))||{h:320,s:[]}}catch(e){return {h:320,s:[]}}}
+function save(id,d){try{localStorage.setItem(KEY+id,JSON.stringify(d))}catch(e){alert('Speicher voll – bitte einige Schreibflächen leeren.')}}
+function makeInk(host,id){
+  const det=document.createElement('details');det.className='ink nohl';
+  det.innerHTML=`<summary>✍️ Schreibfläche (Maus / Stift)</summary><div class="inkbar">
+   ${COLS.map((c,i)=>`<button class="sw${i?'':' on'}" data-col="${c}" style="background:${c}" title="Stift"></button>`).join('')}
+   <button data-t="hl" title="Textmarker">🖍 Marker</button><button data-t="er" title="Radierer">🧽 Radierer</button>
+   <button data-t="w" title="Strichstärke">✏️ dünn</button>
+   <label style="font-size:13px;color:#9da7b3"><input type="checkbox" class="po"> Nur Stift (Finger scrollt)</label>
+   <button data-a="undo">↶ Rückgängig</button><button data-a="clr">🗑 Leeren</button><button data-a="more">⬇ Mehr Platz</button><button data-a="png">PNG</button></div>
+   <div class="inkwrap"><canvas></canvas></div>`;
+  host.appendChild(det);
+  const cv=det.querySelector('canvas'),ctx=cv.getContext('2d');let d=load(id);
+  let tool={c:COLS[0],t:'pen',w:2.2},cur=null;
+  if(d.s.length)det.open=true;
+  function size(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;
+    cv.style.height=d.h+'px';cv.width=r.width*dpr;cv.height=d.h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);redraw()}
+  function seg(st,a,b){ctx.globalCompositeOperation=st.t==='er'?'destination-out':'source-over';
+    ctx.globalAlpha=st.t==='hl'?0.3:1;ctx.strokeStyle=st.t==='hl'?'#e3b341':st.c;ctx.lineCap='round';ctx.lineJoin='round';
+    const base=st.t==='er'?18:st.t==='hl'?14:st.w;ctx.lineWidth=base*(st.t==='pen'?(0.4+(b[2]||0.5)*1.2):1);
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+  function redraw(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();
+    d.s.forEach(st=>{for(let i=1;i<st.p.length;i++)seg(st,st.p[i-1],st.p[i]);if(st.p.length===1)seg(st,st.p[0],[st.p[0][0]+.1,st.p[0][1],st.p[0][2]])});ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+  const pt=e=>{const r=cv.getBoundingClientRect();return[+(e.clientX-r.left).toFixed(1),+(e.clientY-r.top).toFixed(1),e.pressure||0.5]};
+  const po=det.querySelector('.po');
+  function mode(){cv.classList.toggle('drawall',!po.checked)}
+  po.addEventListener('change',mode);mode();
+  cv.addEventListener('pointerdown',e=>{if(po.checked&&e.pointerType==='touch')return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+    cur={t:tool.t,c:tool.c,w:tool.w,p:[pt(e)]};d.s.push(cur);seg(cur,cur.p[0],[cur.p[0][0]+.1,cur.p[0][1],cur.p[0][2]])});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    evs.forEach(ev=>{const p=pt(ev);seg(cur,cur.p[cur.p.length-1],p);cur.p.push(p)});ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'});
+  const end=()=>{if(cur){cur=null;save(id,d)}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  det.querySelector('.inkbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.col){tool.c=b.dataset.col;tool.t='pen'}else if(b.dataset.t==='hl'||b.dataset.t==='er'){tool.t=b.dataset.t}
+    else if(b.dataset.t==='w'){tool.w=tool.w>3?2.2:4.5;b.textContent=tool.w>3?'✏️ dick':'✏️ dünn';return}
+    else if(b.dataset.a==='undo'){d.s.pop();save(id,d);redraw();return}
+    else if(b.dataset.a==='clr'){if(confirm('Schreibfläche leeren?')){d.s=[];save(id,d);redraw()}return}
+    else if(b.dataset.a==='more'){d.h+=200;save(id,d);size();return}
+    else if(b.dataset.a==='png'){const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=id+'.png';a.click();return}
+    det.querySelectorAll('.inkbar button').forEach(x=>x.classList.toggle('on',x===b))});
+  det.addEventListener('toggle',()=>{if(det.open)requestAnimationFrame(size)});
+  new ResizeObserver(()=>{if(det.open&&!cur)size()}).observe(cv.parentNode);
+  if(det.open)requestAnimationFrame(size);
+}
+function init(){
+  document.querySelectorAll('#pool article.task').forEach(a=>{const n=a.querySelector('details.notes');const h=document.createElement('div');a.insertBefore(h,n);makeInk(h,a.dataset.id)});
+  const sim=document.getElementById('simtasks');
+  const addSim=()=>{const sel=document.getElementById('simset').value;sim.querySelectorAll('article.simtask').forEach((a,i)=>{if(a.querySelector('.ink'))return;const h=document.createElement('div');a.insertBefore(h,a.querySelector('details.hint'));makeInk(h,'sim-'+sel+'-'+i)})};
+  new MutationObserver(addSim).observe(sim,{childList:true});addSim();
+}
+window.addEventListener('load',init);
+})();
+</script>
+
 </body>
 </html>
