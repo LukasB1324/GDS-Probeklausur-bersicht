@@ -197,12 +197,7 @@ $$K=\frac{M!}{(M-n)!}=\frac{(2^m)!}{(2^m-n)!}$$ Bsp. Folie: $n=6,m=3$: $K=\tfrac
 <li><b>→ Dez:</b> $V(A)=\sum a_i r^i$, auch negative $i$ für Nachkommastellen.</li>
 <li>Alternativ: Subtraktion von Zweierpotenzen (z. B. $1235-1024-128-64-16-2-1=0$).</li>
 </ul>
-<pre class="calc">23,1875₁₀:  23:2=11 R1 ↑   0,1875·2=0,375 →0 ↓
-            11:2= 5 R1     0,375 ·2=0,75  →0
-             5:2= 2 R1     0,75  ·2=1,5   →1
-             2:2= 1 R0     0,5   ·2=1,0   →1
-             1:2= 0 R1
-<span class="r">= 10111,0011₂ = 0001 0111,0011₂ = 17,3₁₆</span></pre>
+<div class="conv" data-conv='{"n":"23.1875","b":2}'></div><div class="groups" data-groups='{"bin":"10111.0011","g":4}'></div>
 <div class="box warn"><b>Falle:</b> $0{,}0011_2$ → Hex: <b>rechts</b> auffüllen: $0011 = 3$ ✓. Aber $10,001_2$ → $0010,0010 = 2{,}2_{16}$ (nicht $2{,}1$!).</div>
 </div>
 
@@ -232,13 +227,7 @@ $$K=\frac{M!}{(M-n)!}=\frac{(2^m)!}{(2^m-n)!}$$ Bsp. Folie: $n=6,m=3$: $K=\tfrac
 <li><b>Multioperanden:</b> erst alle Operanden auf <b>gemeinsame Breite</b> vorzeichenrichtig erweitern, dann spaltenweise addieren. Spaltensumme $s$ (inkl. Überträge): Ergebnisbit $=s \bmod 2$, Übertrag $=\lfloor s/2\rfloor$ in die nächste Spalte (bei $s\ge4$ ist der Übertrag 2 → zwei Einsen eintragen).</li>
 <li><b>Multiplikation</b> $A\cdot B$ ($n$ Bit): für jedes Bit $b_i=1$ das Teilprodukt $A\cdot 2^i$ <b>vorzeichenerweitert</b> auf $2n$ Bit notieren. <b>Ausnahme MSB</b> $b_{n-1}=1$ (Gewicht $-2^{n-1}$): dort <b>$-A$</b> (2K von A: invertieren + 1) addieren. Ergebnis $2n$ Bit, Übertrag über $2n$ hinaus streichen.</li>
 </ul>
-<pre class="calc"> 1101 × 1011   (−3)·(−5)
- <span class="c">b0=1:</span> 11111101        <span class="c">A sign-ext.</span>
- <span class="c">b1=1:</span> 1111101·        <span class="c">A·2</span>
- <span class="c">b2=0:</span> 000000··
- <span class="c">b3=1:</span> 00011···        <span class="c">−A = 0010+1 (MSB!)</span>
- ─────────────────
-       <span class="r">00001111 = +15</span>  <span class="c">(Übertrag gestrichen)</span></pre>
+<div class="mul" data-mul='{"a":"1101","b":"1011"}'></div>
 <div class="small">Ergebnisbreite: $n\times n$ Bit 2K → $2n$ Bit (Bsp. $(-2^7)^2=2^{14}$ braucht 16 Bit).</div>
 </div>
 
@@ -317,8 +306,7 @@ $$y=t_1\lor t_2\lor t_3=\ol{\ol{t_1}\land\ol{t_2}\land\ol{t_3}}$$ jede UND-Klamm
 <li>KNF mit $z$ Nullstellen: $K=z\cdot n\;(\text{OR}_n)+z\;(\text{AND}_z)+\#\text{INV}$.</li>
 <li>#INV = Anzahl Variablen, die irgendwo negiert vorkommen (max. $n$).</li>
 </ul>
-<pre class="calc">Bsp. G = (x̄₂∨x₀)(x̄₃∨x₁∨x̄₀)(x₃∨x̄₂∨x̄₁)
-    1·OR2 + 2·OR3 + 1·AND3 + 4·INV = 2+6+3+4 = <span class="r">15</span></pre>
+$$G=(\ol{x_2}\lor x_0)(\ol{x_3}\lor x_1\lor\ol{x_0})(x_3\lor\ol{x_2}\lor\ol{x_1})$$$$K=1\cdot\mathrm{OR}_2+2\cdot\mathrm{OR}_3+1\cdot\mathrm{AND}_3+4\cdot\mathrm{INV}=2+6+3+4=\mathbf{15}$$
 </div>
 
 <div class="card" id="c-cmos">
@@ -421,13 +409,7 @@ $$y=t_1\lor t_2\lor t_3=\ol{\ol{t_1}\land\ol{t_2}\land\ol{t_3}}$$ jede UND-Klamm
 </ul>
 <details><summary>Beispiel: Huffman-Code Schritt für Schritt (Fahrkarten, WiSe 23)</summary><div class="in">
 <p>Häufigkeiten: Kurzstrecke 10, Einzel 5, Kinder 3, Monat 2, Gruppe 1.</p>
-<pre class="calc">Schritt 1: 1 (Gruppe) + 2 (Monat)  = 3
-Schritt 2: 3 (Kinder) + 3 (Knoten) = 6
-Schritt 3: 5 (Einzel) + 6          = 11
-Schritt 4: 10 (Kurz)  + 11         = 21  (Wurzel)
-Längen: Kurz 1 · Einzel 2 · Kinder 3 · Monat 4 · Gruppe 4
-Codes : 0 · 10 · 110 · 1110 · 1111
-K = 10·1 + 5·2 + 3·3 + 2·4 + 1·4 = <span class="r">41 Bit</span>  (fest 3 Bit: 21·3 = 63 Bit)</pre>
+<ol class="tight"><li>1 (Gruppe) + 2 (Monat) = 3</li><li>3 (Kinder) + 3 (Knoten) = 6</li><li>5 (Einzel) + 6 = 11</li><li>10 (Kurz) + 11 = 21 → Wurzel</li></ol><div class="huff" data-huff='{"t": ["Kurzstrecke:10", ["Einzelticket:5", ["Kinderticket:3", ["Monatsticket:2", "Gruppenticket:1"]]]], "o": "01"}'></div>$$K=10\cdot1+5\cdot2+3\cdot3+2\cdot4+1\cdot4=\mathbf{41}\ \text{Bit}\quad(\text{fest: }21\cdot3=63\ \text{Bit})$$
 </div></details>
 
 <h3 id="k3-2">3.2 Codierung von Zahlen</h3>
@@ -454,23 +436,11 @@ K = 10·1 + 5·2 + 3·3 + 2·4 + 1·4 = <span class="r">41 Bit</span>  (fest 3 B
 <p class="small">Offset = 2K mit invertiertem MSB. Positive Zahlen sind in VB, 1K und 2K identisch codiert.</p>
 </div></details>
 <details><summary>Addition/Subtraktion im 2K und 1K (Folien 3.2.28–3.2.31)</summary><div class="in">
-<pre class="calc">2K, 6 Bit:   001010 (10)     010110 (22)     010100 (20)     111000 (−8)
-           + 010011 (19)   + 110010 (−14)  + 100110 (−26)  + 110100 (−12)
-           = 011101 (29)   =(1)001000 (8)  = 111010 (−6)   =(1)101100 (−20)
-                              ↑ Übertrag 2^n wird unterdrückt
-Überlauf:    011010 (26) + 001100 (12) = 100110  → −26 ✗ (38 > 31)
-
-1K: Übertrag aus 2^n wird als +1 wieder addiert (Einerrücklauf, „end-around carry“):
-             010110 + 110001 = (1)000111 → 000111 + 1 = 001000 (8)</pre>
+<div class="gfx"><div class="madd" data-madd='{"rows": [["A (10)", "001010"], ["+ B (19)", "010011"]], "w": 6, "nolegend": true}'></div><div class="madd" data-madd='{"rows": [["A (22)", "010110"], ["+ B (−14)", "110010"]], "w": 6, "nolegend": true}'></div><div class="madd" data-madd='{"rows": [["A (20)", "010100"], ["+ B (−26)", "100110"]], "w": 6, "nolegend": true}'></div><div class="madd" data-madd='{"rows": [["A (−8)", "111000"], ["+ B (−12)", "110100"]], "w": 6, "nolegend": true}'></div></div><div class="legend">Überträge gelb · Übertrag in die Stelle 2<sup>n</sup> (durchgestrichen) wird beim Zweierkomplement unterdrückt.</div><p><b>Überlauf:</b> beide Operanden positiv, Ergebnis negativ → falsch (38 &gt; 31):</p><div class="madd" data-madd='{"rows": [["A (26)", "011010"], ["+ B (12)", "001100"]], "w": 6, "note": "Ergebnis −26 statt 38 → Bereichsüberschreitung!"}'></div><p><b>Einerkomplement:</b> Übertrag aus der höchsten Stelle wird wieder addiert (Einerrücklauf):</p><div class="madd" data-madd='{"rows": [["A (22)", "010110"], ["+ B (−14)", "110001"]], "w": 6, "eac": true}'></div>
 </div></details>
 <details><summary>Multiplikation zweier 2K-Zahlen (Folie 3.2.33)</summary><div class="in">
 <p>$A\cdot B=\sum_i A\,b_i\,2^i$; beim MSB von B gilt das Gewicht $-2^{n-1}$, daher wird dort das <b>Zweierkomplement von A</b> addiert. Jedes Teilprodukt wird vorzeichenerweitert.</p>
-<pre class="calc">10110 × 11001     A = −10, B = −7
- b0=1:  1111110110
- b3=1:  1110110···         (A·2³, vorzeichenerweitert)
- b4=1:  001010····         (−A = 01010, Gewicht −2⁴)
- ────────────────
-       <span class="r">0001000110 = 70</span> ✓</pre>
+<div class="mul" data-mul='{"a":"10110","b":"11001"}'></div>
 </div></details>
 <details><summary>Division (Restoring, Folie 3.2.34)</summary><div class="in">
 <p>Divisor im 2K addieren (= subtrahieren). Ergebnis negativ → Quotientenbit 0, „Restore“ (alten Wert behalten) und schieben; positiv → Quotientenbit 1 und schieben. Beispiel: $10111010_2:1110_2=1101_2$ Rest $100_2$ ($186:14=13$ Rest 4).</p>
@@ -649,14 +619,7 @@ NAND/NAND: $F=\ol{\ol{\min_1}\land\ol{\min_2}\land\ol{\min_4}\land\ol{\min_7}}$ 
 <div class="q"><p>Gegeben $A=1101_2$, $B=1011_2$ (2K). Bilden Sie $A\cdot B$ durch binäre Multiplikation im Zweierkomplement – <b>ohne</b> Umwandlung in eine andere Darstellung. Rechenweg angeben.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Ergebnis hat 8 Bit. Für $b_0,b_1,b_2$ jeweils $A\cdot2^i$ (vorzeichenerweitert auf 8 Bit) notieren. Das MSB $b_3$ hat Gewicht $-8$ → hier das <b>Zweierkomplement von A</b> (invertieren +1), um 3 Stellen verschoben, addieren.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">        1101 × 1011        <span class="c">A = −3, B = −5 (nur zur Kontrolle)</span>
-<span class="c">b0=1</span>    1 1 1 1 1 1 0 1     <span class="c">A, vorzeichenerweitert</span>
-<span class="c">b1=1</span>    1 1 1 1 1 0 1 ·     <span class="c">A·2</span>
-<span class="c">b2=0</span>    0 0 0 0 0 0 · ·
-<span class="c">b3=1</span>    0 0 0 1 0 · · ·     <span class="c">invertiertes A (0010)</span>
-<span class="c">  +1</span>    0 0 0 0 1 · · ·     <span class="c">+1 → −A = 00011</span>
-        ───────────────
-     (1)<span class="r">0 0 0 0 1 1 1 1</span>     <span class="c">Übertrag gestrichen → +15 ✓</span></pre>
+<div class="mul" data-mul='{"a":"1101","b":"1011"}'></div>
 <p>Kontrolle in Dezimal: $253+250+24=527$; $527 \bmod 256 = 15$ ✓. Alternativ (Operanden vertauscht) ergibt sich ebenfalls 00001111.</p>
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
@@ -665,13 +628,7 @@ NAND/NAND: $F=\ol{\ol{\min_1}\land\ol{\min_2}\land\ol{\min_4}\land\ol{\min_7}}$ 
 <div class="q"><p>Wandeln Sie $A_{10}=23{,}1875$ mit Divisions-/Multiplikationsschema in $B_2$ um, anschließend in $B_{16}$.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Ganzzahlteil: durch 2 teilen, Reste rückwärts lesen. Nachkommateil: mal 2, ganzzahlige Teile vorwärts lesen. Hex: 4er-Gruppen vom Komma aus.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">23 : 2 = 11  R 1   (LSB)      0,1875·2 = 0,375  → 0 (MSB)
-11 : 2 =  5  R 1              0,375 ·2 = 0,75   → 0
- 5 : 2 =  2  R 1              0,75  ·2 = 1,5    → 1
- 2 : 2 =  1  R 0              0,5   ·2 = 1,0    → 1 (LSB, Rest 0 → fertig)
- 1 : 2 =  0  R 1   (MSB)
-B₂  = <span class="r">10111,0011</span>
-B₁₆ = 0001 0111 , 0011 = <span class="r">17,3</span></pre>
+<div class="conv" data-conv='{"n":"23.1875","b":2}'></div><div class="groups" data-groups='{"bin":"10111.0011","g":4}'></div>
 <p>Probe: $16+7+3/16=23{,}1875$ ✓</p><div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -691,13 +648,7 @@ B₁₆ = 0001 0111 , 0011 = <span class="r">17,3</span></pre>
 <div class="q"><p>Sichtungen: Lachtaube 4 (alt 11), Maori-Glockenhonigfresser 5 (alt 10), Dodo 1 (alt 01). Erstellen Sie eine optimierte Präfix-Codierung; <b>die Lachtaube soll nur 0en enthalten</b>.<br>2. Wie viele Bit werden bei 2 Lachtauben, 6 Honigfressern und 2 Dodos übertragen (alt und optimiert)?</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Huffman: die zwei seltensten zuerst zusammenfassen (1+4). Der häufigste Vogel bekommt ein 1-Bit-Codewort. Für Teil 2 die <b>neuen</b> Anzahlen (2, 6, 2) verwenden.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">Dodo(1) + Lachtaube(4) = 5 ; dann 5 + Honigfresser(5) = 10
-            (10)
-          0/    \1
-         (5)    Honigfresser → <span class="r">1</span>
-       0/   \1
- Lachtaube  Dodo
-   <span class="r">00</span>        <span class="r">01</span></pre>
+<div class="huff" data-huff='{"t": [["Lachtaube:4", "Dodo:1"], "Honigfresser:5"], "o": "01"}'></div>
 <p>Präfixfrei ✓, Lachtaube = 00 (nur Nullen) ✓.</p>
 <p>Alt: alle Codewörter 2 Bit, 10 Sichtungen → $2\cdot2+6\cdot2+2\cdot2=\mathbf{20}$ Bit.<br>Optimiert: $2\cdot2+6\cdot1+2\cdot2=\mathbf{14}$ Bit.</p>
 <div class="box err"><b>Korrektur-Hinweis:</b> Die Musterlösung schreibt für „alt“ den Rechenweg $4\cdot2+5\cdot2+1\cdot2=20$ – das sind die Zahlen aus der <i>Tabelle</i>, nicht die gefragten Sichtungen (2, 6, 2). Das Ergebnis 20 stimmt nur zufällig (beides 10 Symbole à 2 Bit). Richtig: $2\cdot2+6\cdot2+2\cdot2=20$.</div></div></details>
@@ -759,10 +710,7 @@ B₁₆ = 0001 0111 , 0011 = <span class="r">17,3</span></pre>
 <div class="q"><p>Berechnen Sie für G aus (d) die Kosten als KNF und als Minimalprodukt (Summe der Gattereingänge).</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">KNF: ein Maxterm (OR4) pro Nullstelle + ein AND über alle Maxterme + Inverter (jede Variable kommt irgendwo negiert vor?).</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">KNF:  7 Nullstellen → 7·OR4 = 28,  1·AND7 = 7,  INV: x3,x2,x1,x0 = 4
-      K_KNF = 28 + 7 + 4 = <span class="r">39</span>
-Min:  1·OR2 + 2·OR3 + 1·AND3 + 4·INV (x̄2, x̄3, x̄0, x̄1)
-      K_min = 2 + 6 + 3 + 4 = <span class="r">15</span></pre>
+$$K_{KNF}=7\cdot\mathrm{OR}_4+1\cdot\mathrm{AND}_7+4\cdot\mathrm{INV}=28+7+4=\mathbf{39}$$$$K_{min}=1\cdot\mathrm{OR}_2+2\cdot\mathrm{OR}_3+1\cdot\mathrm{AND}_3+4\cdot\mathrm{INV}=2+6+3+4=\mathbf{15}$$
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -820,12 +768,7 @@ Min:  1·OR2 + 2·OR3 + 1·AND3 + 4·INV (x̄2, x̄3, x̄0, x̄1)
 <div class="q"><ol class="tight"><li>$16_{10}$ mit 5 Bit: vorzeichenlos und im 2K.</li><li>$2{,}125_{10}$ als vorzeichenlose Dualzahl und als Hexadezimalzahl.</li><li>$-2_{10}$ mit 6 Bit: 2K und Vorzeichen-Betrag.</li></ol><p>Unmögliches mit X, ohne Rechenweg.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">5-Bit-2K reicht von −16 bis +15. $0{,}125=2^{-3}$.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">16 vorzeichenlos (5 Bit) : <span class="r">10000</span>
-16 im 2K (5 Bit)         : <span class="r">X</span>        (max. +15; 10000 wäre −16!)
-2,125 dual               : <span class="r">10,001</span>   (2 + 1/8)
-2,125 hex                : 0010,0010 → <span class="r">2,2</span>   (rechts mit Nullen auffüllen!)
-−2 im 2K (6 Bit)         : 000010 → 111101 + 1 = <span class="r">111110</span>
-−2 VB (6 Bit)            : <span class="r">100010</span></pre>
+<table class="t"><tr><th class="l">Gefragt</th><th>Ergebnis</th><th class="l">Begründung</th></tr><tr><td class="l">16 vorzeichenlos, 5 Bit</td><td class="mono">10000</td><td class="l">16 = 2⁴</td></tr><tr><td class="l">16 im 2K, 5 Bit</td><td><b style="color:var(--err)">X</b></td><td class="l">Bereich −16 … +15; 10000 wäre −16</td></tr><tr><td class="l">2,125 dual</td><td class="mono">10,001</td><td class="l">2 + 1/8</td></tr><tr><td class="l">2,125 hex</td><td class="mono">2,2</td><td class="l">0010,0010 – rechts mit Nullen auffüllen!</td></tr><tr><td class="l">−2 im 2K, 6 Bit</td><td class="mono">111110</td><td class="l">000010 → 111101 → +1</td></tr><tr><td class="l">−2 VB, 6 Bit</td><td class="mono">100010</td><td class="l">Vorzeichen 1, Betrag 00010</td></tr></table><div class="groups" data-groups='{"bin":"10.001","g":4}'></div>
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -897,10 +840,7 @@ $$y=\ol{\ol{\ol abd\lor c\ol d\lor a\ol cd}}=\ol{\ol{(\ol abd)}\land\ol{(c\ol d)
 <div class="q"><p>Wandeln Sie $113_{10}$ in die vorzeichenlose Binär-, Hexadezimal- und Oktaldarstellung um (mit Rechenweg).</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Divisionsschema, dann 4er-/3er-Gruppen von rechts.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">113:2=56 R1   56:2=28 R0   28:2=14 R0   14:2=7 R0
-  7:2= 3 R1    3:2= 1 R1    1:2= 0 R1         → <span class="r">1110001₂</span>
-Hex: 0111 0001 → <span class="r">71₁₆</span>       Okt: 001 110 001 → <span class="r">161₈</span>
-Probe: 7·16+1 = 113 ✓   1·64+6·8+1 = 113 ✓</pre>
+<div class="conv" data-conv='{"n":"113","b":2}'></div><div class="gfx"><div class="groups" data-groups='{"bin":"1110001","g":4}'></div><div class="groups" data-groups='{"bin":"1110001","g":3}'></div></div>$$\text{Probe: }7\cdot16+1=113\ \checkmark\qquad 1\cdot64+6\cdot8+1=113\ \checkmark$$
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -908,14 +848,7 @@ Probe: 7·16+1 = 113 ✓   1·64+6·8+1 = 113 ✓</pre>
 <div class="q"><p>$A=1100_2$, $B=1010_2$ (2K). Bilden Sie $A\cdot B$ binär im Zweierkomplement, ohne Umwandlung. Rechenweg.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$b_0=0$ und $b_2=0$ liefern Nullzeilen. $b_1$: A·2 (8 Bit, vorzeichenerweitert). $b_3$ (MSB): $-A\cdot 8$.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">        1100 × 1010        <span class="c">(−4)·(−6)</span>
-<span class="c">b0=0</span>    0 0 0 0 0 0 0 0
-<span class="c">b1=1</span>    1 1 1 1 1 0 0 ·     <span class="c">A·2 vorzeichenerweitert</span>
-<span class="c">b2=0</span>    0 0 0 0 0 0 · ·
-<span class="c">b3=1</span>    0 0 0 1 1 · · ·     <span class="c">invertiert (0011)</span>
-<span class="c">  +1</span>    0 0 0 0 1 · · ·     <span class="c">→ −A = 00100</span>
-        ───────────────
-     (1)<span class="r">0 0 0 1 1 0 0 0</span>  = +24 ✓</pre>
+<div class="mul" data-mul='{"a":"1100","b":"1010"}'></div>
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -924,11 +857,7 @@ Probe: 7·16+1 = 113 ✓   1·64+6·8+1 = 113 ✓</pre>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Huffman: 1+2 → 3; dann 3 (Kinder) + 3 → 6; 5 + 6 → 11; 10 + 11 → 21.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
 <p>1) $m=\lceil\log_2 5\rceil=3$.</p>
-<pre class="calc">  ●─0─ Kurzstrecke (0)          <span class="r">0</span>
-  └1─●─0─ Einzelticket (2)      <span class="r">10</span>
-     └1─●─0─ Kinderticket (1)   <span class="r">110</span>
-        └1─●─0─ Gruppe/Monat    <span class="r">1110</span>
-           └1─  Monat/Gruppe    <span class="r">1111</span></pre>
+<div class="huff" data-huff='{"t": ["Kurzstrecke:10", ["Einzelticket:5", ["Kinderticket:3", ["Gruppenticket:1", "Monatsticket:2"]]]], "o": "01"}'></div>
 <p>3) $K=10\cdot1+5\cdot2+3\cdot3+2\cdot4+1\cdot4=10+10+9+8+4=\mathbf{41}$ Bit (statt $21\cdot3=63$).</p>
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
@@ -984,8 +913,7 @@ Probe: 7·16+1 = 113 ✓   1·64+6·8+1 = 113 ✓</pre>
 <div class="q"><p>Bestimmen Sie $K_{min}$ (für $y_{0,min}$ aus (c)) und $K_{DNF}$ (Summe der Gattereingänge).</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">DNF: nur echte Einsstellen (5), keine d's!</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">K_min = 1·AND4 + 2·AND3 + 1·AND2 + 1·OR4 + 4·INV = 4+6+2+4+4 = <span class="r">20</span>
-K_DNF = 5·AND4 + 1·OR5 + 4·INV                 = 20+5+4   = <span class="r">29</span></pre>
+$$K_{min}=1\cdot\mathrm{AND}_4+2\cdot\mathrm{AND}_3+1\cdot\mathrm{AND}_2+1\cdot\mathrm{OR}_4+4\cdot\mathrm{INV}=4+6+2+4+4=\mathbf{20}$$$$K_{DNF}=5\cdot\mathrm{AND}_4+1\cdot\mathrm{OR}_5+4\cdot\mathrm{INV}=20+5+4=\mathbf{29}$$
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -1002,9 +930,7 @@ K_DNF = 5·AND4 + 1·OR5 + 4·INV                 = 20+5+4   = <span class="r">2
 <div class="q"><p>Gegeben $63$ in Hexadezimaldarstellung. In vorzeichenlose Binär-, dann Dezimal- und Oktaldarstellung umwandeln (Rechenweg).</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Falle: Das ist $63_{16}$, nicht $63_{10}$! Jede Hex-Ziffer → 4 Bit.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">6 → 0110, 3 → 0011           → <span class="r">110 0011₂</span>
-Dez: 2⁶+2⁵+2¹+2⁰ = 64+32+2+1  = <span class="r">99</span>   (oder 6·16+3)
-Okt: 1 100 011                → <span class="r">143₈</span>   (1·64+4·8+3 = 99 ✓)</pre>
+<p>Jede Hex-Ziffer wird zu 4 Bit (6 → 0110, 3 → 0011), für Oktal in 3er-Gruppen neu bündeln:</p><div class="gfx"><div class="groups" data-groups='{"bin":"01100011","g":4}'></div><div class="groups" data-groups='{"bin":"1100011","g":3}'></div></div>$$1100011_2=2^6+2^5+2^1+2^0=64+32+2+1=\mathbf{99}_{10}\quad(=6\cdot16+3)$$
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -1020,11 +946,7 @@ $$y_{NAND}=\ol{\ol{(a\ol b\,\ol c)}\land\ol{(a\ol bc)}\land\ol{(\ol abc)}\land\o
 <div class="q"><p>2K-Zahlen unterschiedlicher Breite: $A=011_2$, $B=0101_2$, $C=01000_2$, $D=10_2$. Berechnen Sie $Y=A-B+C+D$ durch Multioperandenaddition im 2K inkl. aller Überträge (ohne Umwandlung).</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">1) $-B$ bilden (invertieren +1). 2) Alles auf 5 Bit vorzeichenerweitert (C hat 5 Bit). 3) Spaltenweise: Spaltensumme $s$ → Bit $s\bmod2$, Übertrag $\lfloor s/2\rfloor$ (kann 2 sein!).</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<p>$-B$: $0101\to1010+1=1011$. Alle Operanden auf 5 Bit vorzeichenerweitert:</p><table class="t mono"><tr><th class="l">Spalte</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="l">A</td><td></td><td></td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td class="l">+(−B)</td><td></td><td></td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td class="l">+C</td><td></td><td></td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td class="l">+D</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td class="l" style="color:#e3b341">Übertrag 1</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td></tr><tr><td class="l" style="color:#e3b341">Übertrag 2</td><td style="color:#e3b341"></td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td><td style="color:#e3b341"></td></tr><tr class="hl"><td class="l"><b>Ergebnis</b></td><td>(1)</td><td>(0)</td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td></tr></table><pre class="calc">Sp.0: 1+1+0+0       = 2 → Bit 0, Übertrag 1 (in Sp.1)
-Sp.1: 1+1+0+1 +1    = 4 → Bit 0, Übertrag 2 (in Sp.2 – je eine 1 in beiden Übertragszeilen)
-Sp.2: 0+0+0+1 +2    = 3 → Bit 1, Übertrag 1
-Sp.3: 0+1+1+1 +1    = 4 → Bit 0, Übertrag 2
-Sp.4: 0+1+0+1 +2    = 4 → Bit 0, Übertrag 2 → Sp.5 (=2 → 0, Ü 1 in Sp.6) – alles ab Sp.5 gestrichen</pre>
+<p>$-B$: $0101\to1010+1=1011$. Alle Operanden auf 5 Bit vorzeichenerweitert und spaltenweise addiert:</p><div class="madd" data-madd='{"rows": [["A", "011"], ["+ (−B)", "1011"], ["+ C", "01000"], ["+ D", "10"]], "w": 5}'></div>
 <p>Kontrolle: $3-5+8-2=4$ ✓.</p>
 <div class="box ok">Musterlösung ✓ korrekt – die Übertragszeilen enthalten genau die Überträge 1, 2, 1, 2, 2, 1 (Spalten 1…6).</div></div></details>
 </article>
@@ -1058,9 +980,7 @@ Sp.4: 0+1+0+1 +2    = 4 → Bit 0, Übertrag 2 → Sp.5 (=2 → 0, Ü 1 in Sp.6)
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Zähle Einsstellen (DNF) und Nullstellen (KNF). Index-Lage: Zeile $r x_2$, Spalte $x_1x_0$ → Index $= r\,x_2\,x_1\,x_0$.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
 <div class="kv" data-kv='{"rv":"r x_2","cv":"x_1x_0","ord":"rc","ones":[0,2,3,5,6,8,10,11,13,14,15],"idx":1}'></div>
-<pre class="calc">11 Einsstellen, 5 Nullstellen (1, 4, 7, 9, 12)
-K_DNF = 11·AND4 + 1·OR11 + 4·INV = 44 + 11 + 4 = <span class="r">59</span>
-K_KNF =  5·OR4  + 1·AND5 + 4·INV = 20 +  5 + 4 = <span class="r">29</span></pre>
+<p>11 Einsstellen, 5 Nullstellen (1, 4, 7, 9, 12):</p>$$K_{DNF}=11\cdot\mathrm{AND}_4+1\cdot\mathrm{OR}_{11}+4\cdot\mathrm{INV}=44+11+4=\mathbf{59}$$$$K_{KNF}=5\cdot\mathrm{OR}_4+1\cdot\mathrm{AND}_5+4\cdot\mathrm{INV}=20+5+4=\mathbf{29}$$
 <div class="box ok">Musterlösung ✓ korrekt. Merke: Bei vielen Einsstellen ist die KNF billiger!</div></div></details>
 </article>
 
@@ -1084,7 +1004,7 @@ $b_{0,min}=(r\lor\ol{x_2}\lor\ol{x_1}\lor x_0)(\ol{x_2}\lor x_1\lor\ol{x_0})(\ol
 <div class="q"><p>Bestimmen Sie $K_{b,0,min}$ (Summe der Gattereingänge) für das Ergebnis aus (c).</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">OR4 + OR3 + OR3 + OR2, ein AND4, Inverter für jede negiert vorkommende Variable.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">1·OR2 + 2·OR3 + 1·OR4 + 1·AND4 + 4·INV (r̄, x̄2, x̄1, x̄0) = 2+6+4+4+4 = <span class="r">20</span></pre>
+$$K=1\cdot\mathrm{OR}_2+2\cdot\mathrm{OR}_3+1\cdot\mathrm{OR}_4+1\cdot\mathrm{AND}_4+4\cdot\mathrm{INV}=2+6+4+4+4=\mathbf{20}$$<p class="small">Inverter für $\ol r,\ol{x_2},\ol{x_1},\ol{x_0}$.</p>
 <div class="box ok">Musterlösung ✓ korrekt.</div></div></details>
 </article>
 
@@ -1148,13 +1068,7 @@ $b_{0,min}=(r\lor\ol{x_2}\lor\ol{x_1}\lor x_0)(\ol{x_2}\lor x_1\lor\ol{x_0})(\ol
 <div class="q"><p>Wandeln Sie $45{,}6875_{10}$ mit Divisions- und Multiplikationsschema in eine Dualzahl um. Geben Sie anschließend die Hexadezimal- und die Oktaldarstellung an.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">$0{,}6875=\tfrac{11}{16}$ → genau 4 Nachkommabits. Für Oktal rechts vom Komma auf 3er-Gruppen <b>mit Nullen rechts</b> auffüllen.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">45:2=22 R1 (LSB)   22:2=11 R0   11:2=5 R1   5:2=2 R1   2:2=1 R0   1:2=0 R1 (MSB)
-→ 101101
-0,6875·2=1,375 →1   0,375·2=0,75 →0   0,75·2=1,5 →1   0,5·2=1,0 →1
-→ ,1011
-B₂  = <span class="r">101101,1011</span>
-Hex: 0010 1101 , 1011       = <span class="r">2D,B₁₆</span>
-Okt: 101 101 , 101 100      = <span class="r">55,54₈</span>   <span class="c">(rechts „100“, nicht „001“!)</span></pre>
+<div class="conv" data-conv='{"n":"45.6875","b":2}'></div><div class="gfx"><div class="groups" data-groups='{"bin":"101101.1011","g":4}'></div><div class="groups" data-groups='{"bin":"101101.1011","g":3}'></div></div><div class="box warn"><b>Falle Oktal:</b> rechts vom Komma „101 1<b>00</b>“ – Nullen rechts anhängen, sonst käme fälschlich ,51 heraus.</div>
 <p>Probe: $2\cdot16+13+11/16=45{,}6875$ ✓; $5\cdot8+5+5/8+4/64=45{,}6875$ ✓</p></div></details>
 </article>
 
@@ -1162,14 +1076,7 @@ Okt: 101 101 , 101 100      = <span class="r">55,54₈</span>   <span class="c">
 <div class="q"><p>$A=0110_2$, $B=1101_2$ (Zweierkomplement). Berechnen Sie $A\cdot B$ durch binäre Multiplikation im Zweierkomplement, ohne in eine andere Darstellung umzuwandeln. Rechenweg angeben.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Diesmal ist A positiv (Vorzeichenerweiterung mit 0), aber B negativ → beim MSB $b_3$ wird $-A$ addiert (A = 0110 → −A = 1010, erweitert 11010).</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">        0110 × 1101         <span class="c">(+6)·(−3)</span>
-<span class="c">b0=1</span>    0 0 0 0 0 1 1 0
-<span class="c">b1=0</span>    0 0 0 0 0 0 0 ·
-<span class="c">b2=1</span>    0 0 0 1 1 0 · ·      <span class="c">A·4</span>
-<span class="c">b3=1</span>    1 1 0 0 1 · · ·      <span class="c">invertiertes A (1001), erweitert 11001</span>
-<span class="c">  +1</span>    0 0 0 0 1 · · ·      <span class="c">→ −A = 11010</span>
-        ───────────────
-        <span class="r">1 1 1 0 1 1 1 0</span>   = −18 ✓</pre>
+<div class="mul" data-mul='{"a":"0110","b":"1101"}'></div>
 <p>Kontrolle: $6+24=30=00011110$; $00011110+11010000=11101110$; Wert $-128+64+32+8+4+2=-18$ ✓.</p>
 <div class="box warn"><b>Falle:</b> Wer B als „positiv 13“ behandelt, bekommt $78$. Im 2K hat das MSB das Gewicht $-8$!</div></div></details>
 </article>
@@ -1195,12 +1102,7 @@ Okt: 101 101 , 101 100      = <span class="r">55,54₈</span>   <span class="c">
 <div class="q"><p>Zweierkomplement-Zahlen: $A=0110_2$, $B=101_2$, $C=0011_2$, $D=11100_2$. Berechnen Sie $Y=A+B-C+D$ als Multioperandenaddition im 2K mit allen Überträgen.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Breite = 5 Bit (D). B ist negativ → mit 1en erweitern! $-C$: 0011 → 1101 → 11101.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<table class="t mono"><tr><th class="l">Spalte</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr><tr><td class="l">A</td><td></td><td></td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td class="l">+B</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td class="l">+(−C)</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td class="l">+D</td><td></td><td></td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td class="l" style="color:#e3b341">Übertrag 1</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td></tr><tr><td class="l" style="color:#e3b341">Übertrag 2</td><td style="color:#e3b341"></td><td style="color:#e3b341">(1)</td><td style="color:#e3b341">1</td><td style="color:#e3b341">1</td><td style="color:#e3b341"></td><td style="color:#e3b341"></td><td style="color:#e3b341"></td></tr><tr class="hl"><td class="l"><b>Ergebnis</b></td><td>(1)</td><td>(0)</td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td></tr></table><pre class="calc">Sp.0: 0+1+1+0     = 2 → 0, Ü 1
-Sp.1: 1+0+0+0 +1  = 2 → 0, Ü 1
-Sp.2: 1+1+1+1 +1  = 5 → 1, Ü 2
-Sp.3: 0+1+1+1 +2  = 5 → 1, Ü 2
-Sp.4: 0+1+1+1 +2  = 5 → 1, Ü 2  (ab Sp.5 gestrichen)
-Ergebnis 11100 = −4</pre>
+<p>Breite 5 Bit; $-C$: $0011\to1100+1=1101$.</p><div class="madd" data-madd='{"rows": [["A", "0110"], ["+ B", "101"], ["+ (−C)", "1101"], ["+ D", "11100"]], "w": 5}'></div>
 <p>Kontrolle: $6-3-3-4=-4$ ✓ (im Bereich −16…15, kein Überlauf).</p></div></details>
 </article>
 
@@ -1209,12 +1111,7 @@ Ergebnis 11100 = −4</pre>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">Immer die zwei kleinsten zusammenfassen: 1+2, dann +4, dann +8, dann +15. Für 3) die neuen Anzahlen nehmen!</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
 <p>1) $\lceil\log_2 5\rceil=3$ Bit.</p>
-<pre class="calc">1+2 = 3 → 3+4 = 7 → 7+8 = 15 → 15+15 = 30 (Wurzel)
- ●─1─ OK                <span class="r">1</span>
- └0─●─1─ Warnung        <span class="r">01</span>
-    └0─●─1─ Fehler      <span class="r">001</span>
-       └0─●─1─ Wartung  <span class="r">0001</span>
-          └0─ Not-Aus   <span class="r">0000</span></pre>
+<ol class="tight"><li>1 + 2 = 3</li><li>3 + 4 = 7</li><li>7 + 8 = 15</li><li>15 + 15 = 30 → Wurzel</li></ol><div class="huff" data-huff='{"t": ["OK:15", ["Warnung:8", ["Fehler:4", ["Wartung:2", "Not-Aus:1"]]]], "o": "10"}'></div>
 <p>3) Fest: $30\cdot3=\mathbf{90}$ Bit. Optimiert: $10\cdot1+10\cdot2+5\cdot3+3\cdot4+2\cdot4=10+20+15+12+8=\mathbf{65}$ Bit.</p>
 <div class="box warn"><b>Falle:</b> Mit den Tabellenhäufigkeiten (15, 8, 4, 2, 1) käme $56$ heraus – gefragt sind aber die neuen Anzahlen.</div></div></details>
 </article>
@@ -1230,10 +1127,7 @@ Ergebnis 11100 = −4</pre>
 <div class="q"><ol class="tight"><li>Hamming-Distanz von <code>1011001</code> und <code>1001101</code>?</li><li>Paritätsbit für <code>1011001</code> bei gerader bzw. ungerader Parität?</li><li>Code $\{000, 011, 101, 110\}$: Code-Distanz? Wie viele Einzelfehler sind erkennbar bzw. korrigierbar?</li></ol></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">XOR der Codewörter, Einsen zählen. Erkennen: $D\ge e+1$; korrigieren: $D\ge2e+1$.</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">1011001 ⊕ 1001101 = 0010100 → D = <span class="r">2</span>
-1011001 hat 4 Einsen → gerade Parität P = <span class="r">0</span>, ungerade Parität P = <span class="r">1</span>
-Code {000,011,101,110}: alle Paare unterscheiden sich in 2 Stellen → D = <span class="r">2</span>
-→ 1 Fehler erkennbar (D ≥ 2), 0 korrigierbar (bräuchte D ≥ 3)</pre>
+<table class="t mono"><tr><th class="l">Wort 1</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th class="l">Wort 2</th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr class="hl"><th class="l">XOR</th><td style="color:var(--fg3)">0</td><td style="color:var(--fg3)">0</td><td style="color:#f85149;font-weight:700">1</td><td style="color:var(--fg3)">0</td><td style="color:#f85149;font-weight:700">1</td><td style="color:var(--fg3)">0</td><td style="color:var(--fg3)">0</td></tr></table><ul class="tight"><li>Hamming-Distanz $D=2$ (zwei rote Stellen).</li><li><b>1011001</b> enthält 4 Einsen → gerade Parität $P=0$, ungerade Parität $P=1$.</li><li>Code {000, 011, 101, 110}: jedes Paar unterscheidet sich in genau 2 Stellen → $D=2$ → 1 Fehler <b>erkennbar</b>, 0 <b>korrigierbar</b> (bräuchte $D\ge3$).</li></ul>
 <p class="small">Das ist genau der 2-Bit-Code mit gerader Parität.</p></div></details>
 </article>
 
@@ -1298,9 +1192,7 @@ $$y_{NOR}=\ol{\ol{(a\lor\ol b)}\lor\ol{(b\lor c)}\lor\ol{(\ol a\lor\ol c)}}$$
 <div class="q"><p>Berechnen Sie die Kosten (Summe der Gattereingänge) für $y_{min}$ und für die DNF.</p></div>
 <details class="hint"><summary>💡 Tipp / Lösungsansatz</summary><div class="in">DNF enthält nur die 4 Einsstellen als Minterme. Welche Variablen treten negiert auf?</div></details>
 <details class="sol"><summary>✅ Kompletter Rechenweg &amp; Ergebnis</summary><div class="in">
-<pre class="calc">K_min = 2·AND2 + 1·OR2 + 1·INV (x̄2)             = 4 + 2 + 1      = <span class="r">7</span>
-DNF:  x̄3x̄2x1x̄0 ∨ x̄3x̄2x1x0 ∨ x̄3x2x̄1x0 ∨ x̄3x2x1x0
-K_DNF = 4·AND4 + 1·OR4 + 4·INV (x̄3,x̄2,x̄1,x̄0)  = 16 + 4 + 4     = <span class="r">24</span></pre></div></details>
+$$K_{min}=2\cdot\mathrm{AND}_2+1\cdot\mathrm{OR}_2+1\cdot\mathrm{INV}=4+2+1=\mathbf{7}$$$$y_{DNF}=\ol{x_3}\,\ol{x_2}x_1\ol{x_0}\lor\ol{x_3}\,\ol{x_2}x_1x_0\lor\ol{x_3}x_2\ol{x_1}x_0\lor\ol{x_3}x_2x_1x_0$$$$K_{DNF}=4\cdot\mathrm{AND}_4+1\cdot\mathrm{OR}_4+4\cdot\mathrm{INV}=16+4+4=\mathbf{24}$$</div></details>
 </article>
 
 <article class="task" data-id="n-pd" data-chap="a" data-src="neu" data-pts="2" data-min="2" data-exam="Neu · Probeklausur A2(d)" data-title="Primzahl-Detektor: nur mit NAND2">
@@ -1322,8 +1214,7 @@ $$y=\ol{\ol{(\ol{x_2}\,x_1)}\land\ol{(x_2\,x_0)}},\qquad \ol{x_2}=\ol{x_2\land x
 <tr><td>PI3</td><td>0 0 1 −</td><td>$\ol{x_3}\,\ol{x_2}x_1$</td></tr><tr><td>PI4</td><td>0 − 1 1</td><td>$\ol{x_3}x_1x_0$</td></tr></table></div>
 <p>Herausgehoben: 0, 8, A (PI1) und 5, D (PI2). Übrig: Einsstelle 3 → PI3 oder PI4 (gleich groß) → <b>zwei Minimallösungen</b>:</p>
 <p>$F=\ol{x_2}\,\ol{x_0}\lor x_2x_0\lor\ol{x_3}\,\ol{x_2}x_1\quad$ oder $\quad F=\ol{x_2}\,\ol{x_0}\lor x_2x_0\lor\ol{x_3}x_1x_0$</p>
-<pre class="calc">K_min = 2·AND2 + 1·AND3 + 1·OR3 + 3·INV (x̄2, x̄0, x̄3) = 4+3+3+3 = <span class="r">13</span>   (beide Lösungen)
-K_DNF = 8·AND4 + 1·OR8 + 4·INV                       = 32+8+4 = <span class="r">44</span></pre>
+$$K_{min}=2\cdot\mathrm{AND}_2+1\cdot\mathrm{AND}_3+1\cdot\mathrm{OR}_3+3\cdot\mathrm{INV}=4+3+3+3=\mathbf{13}\ \text{(beide Lösungen)}$$$$K_{DNF}=8\cdot\mathrm{AND}_4+1\cdot\mathrm{OR}_8+4\cdot\mathrm{INV}=32+8+4=\mathbf{44}$$
 <div class="box warn"><b>Falle:</b> Die d-Stelle F nicht als Einsstelle in die DNF aufnehmen.</div></div></details>
 </article>
 
@@ -1337,9 +1228,7 @@ K_DNF = 8·AND4 + 1·OR8 + 4·INV                       = 32+8+4 = <span class="
 <tr><td>PK1*</td><td>0 − 1 −</td><td>$x_3\lor\ol{x_1}$</td></tr><tr><td>PK2*</td><td>1 − 0 1</td><td>$\ol{x_3}\lor x_1\lor\ol{x_0}$</td></tr><tr><td>PK3*</td><td>− 1 1 0</td><td>$\ol{x_2}\lor\ol{x_1}\lor x_0$</td></tr></table></div>
 <p>Herausgehobene Nullstellen: 2, 3, 7 (PK1), 9, 13 (PK2), 14 (PK3); 6 ist doppelt überdeckt.</p>
 <p>$G_{min}=(x_3\lor\ol{x_1})(\ol{x_3}\lor x_1\lor\ol{x_0})(\ol{x_2}\lor\ol{x_1}\lor x_0)$</p>
-<pre class="calc">K_KNF = 7·OR4 + 1·AND7 + 4·INV = 28+7+4  = <span class="r">39</span>
-K_DNF = 9·AND4 + 1·OR9 + 4·INV = 36+9+4  = <span class="r">49</span>
-K_min = 1·OR2 + 2·OR3 + 1·AND3 + 4·INV = 2+6+3+4 = <span class="r">15</span></pre></div></details>
+$$K_{KNF}=7\cdot\mathrm{OR}_4+1\cdot\mathrm{AND}_7+4\cdot\mathrm{INV}=28+7+4=\mathbf{39}$$$$K_{DNF}=9\cdot\mathrm{AND}_4+1\cdot\mathrm{OR}_9+4\cdot\mathrm{INV}=36+9+4=\mathbf{49}$$$$K_{min}=1\cdot\mathrm{OR}_2+2\cdot\mathrm{OR}_3+1\cdot\mathrm{AND}_3+4\cdot\mathrm{INV}=2+6+3+4=\mathbf{15}$$</div></details>
 </article>
 </div><!-- #pool -->
 </section>
@@ -1382,6 +1271,151 @@ K_min = 1·OR2 + 2·OR3 + 1·AND3 + 4·INV = 2+6+3+4 = <span class="r">15</span>
 </footer>
 <div id="hlbar"><button class="y" data-c="y" title="Gelb"></button><button class="g" data-c="g" title="Grün"></button><button class="p" data-c="p" title="Rot"></button><button class="b" data-c="b" title="Blau"></button><button data-c="x" title="Markierung entfernen">✕</button></div>
 <div class="toast" id="toast"></div>
+
+
+<style>
+code{background:transparent!important;color:inherit!important;padding:0!important;font-family:var(--mono);font-weight:600;letter-spacing:.4px}
+.gfx{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:10px 0}
+.gbox{background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;overflow-x:auto}
+.gbox .gt{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--fg3);margin-bottom:6px}
+table.sch{border-collapse:collapse;font-size:14.5px}
+table.sch td{padding:3px 8px;text-align:right;white-space:nowrap}
+table.sch td.bit{font-family:var(--mono);font-weight:700;color:#56d364;text-align:center;border-left:1px solid var(--line2);min-width:34px}
+table.sch td.arr{color:var(--acc2);font-size:12px;text-align:left;border-left:0;vertical-align:middle}
+.res{display:inline-block;margin-top:6px;font-family:var(--mono);font-weight:700;color:#56d364;font-size:16px}
+.res sub{font-size:11px;color:var(--fg2)}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.grp .g{border:1px solid var(--line2);border-radius:8px;overflow:hidden;text-align:center}
+.grp .g .b{font-family:var(--mono);padding:3px 7px;letter-spacing:2px;background:#11161d}
+.grp .g .b i{font-style:normal;color:var(--fg3)}
+.grp .g .d{font-family:var(--mono);font-weight:700;color:#e3b341;padding:2px 0;border-top:1px solid var(--line2);font-size:16px}
+.grp .comma{font-size:22px;font-weight:700;color:var(--fg2);padding:0 2px 10px}
+table.grid{border-collapse:collapse;font-family:var(--mono);font-size:15px}
+table.grid td{width:28px;height:28px;text-align:center;border:1px solid #262c36;padding:0}
+table.grid td.lab{width:auto;border:0;padding:0 10px 0 0;text-align:right;font-family:var(--sans);font-size:13px;color:var(--fg2);white-space:nowrap}
+table.grid td.dec{width:auto;border:0;padding:0 0 0 12px;text-align:left;font-family:var(--sans);font-size:13px;color:var(--fg3);white-space:nowrap}
+table.grid td.ext{color:#58a6ff;opacity:.75}
+table.grid td.neg{color:#ff7b72}
+table.grid td.car{color:#e3b341;font-size:13px}
+table.grid td.sum{color:var(--fg3);font-size:11.5px}
+table.grid td.ov{color:var(--fg3);text-decoration:line-through}
+table.grid tr.resrow td{border-top:2px solid #c9d1d9;color:#56d364;font-weight:700}
+table.grid tr.resrow td.lab{color:#56d364}
+table.grid th{font-family:var(--sans);font-size:10.5px;color:var(--fg3);font-weight:400;height:16px}
+.legend{font-size:12.5px;color:var(--fg3);margin-top:6px}
+.legend b{font-weight:600}
+</style>
+<script>
+window.GDSExtra=function(){
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const sub=t=>`<sub>${t}</sub>`;
+const de=s=>String(s).replace('.',',');
+/* ---------- Divisions-/Multiplikationsschema ---------- */
+function bigDec(num,den){ // num/den als Dezimalstring
+  const ip=num/den; let r=num%den, s=ip.toString(), f='';
+  for(let k=0;k<12&&r>0n;k++){r*=10n;f+=(r/den).toString();r%=den}
+  return f?s+','+f:s;}
+$$('.conv[data-conv]').forEach(el=>{
+  const sp=JSON.parse(el.dataset.conv), b=BigInt(sp.b||2); const [ip,fp]=String(sp.n).split('.');
+  let n=BigInt(ip), rows=[], bits='';
+  if(n===0n)bits='0';
+  while(n>0n){const q=n/b, r=n%b; rows.push([n,q,r]); bits=r.toString(16).toUpperCase()+bits; n=q}
+  let h=`<div class="gfx">`;
+  h+=`<div class="gbox"><div class="gt">Divisionsschema (ganzzahliger Teil)</div><table class="sch">`;
+  rows.forEach((r,i)=>{h+=`<tr><td>${r[0]} : ${b} =</td><td>${r[1]}</td><td>Rest</td><td class="bit">${r[2]}</td>${i===0?`<td class="arr" rowspan="${rows.length}">▲ von unten<br>nach oben<br>lesen<br><span style="color:var(--fg3)">(erster Rest = LSB)</span></td>`:''}</tr>`});
+  h+=`</table></div>`;
+  let fbits='';
+  if(fp){let den=10n**BigInt(fp.length), num=BigInt(fp), fr=[];
+    for(let k=0;k<10&&num>0n;k++){const before=num; num*=b; const d=num/den; num%=den; fr.push([before,d,num]); fbits+=d.toString(16).toUpperCase()}
+    h+=`<div class="gbox"><div class="gt">Multiplikationsschema (Nachkommateil)</div><table class="sch">`;
+    fr.forEach((r,i)=>{h+=`<tr><td>${bigDec(r[0],den)} · ${b} =</td><td>${bigDec(r[0]*b,den)}</td><td>→</td><td class="bit">${r[1]}</td>${i===0?`<td class="arr" rowspan="${fr.length}">▼ von oben<br>nach unten<br>lesen<br><span style="color:var(--fg3)">(erstes Bit = MSB)</span></td>`:''}</tr>`});
+    h+=`</table></div>`}
+  h+=`</div><div class="res">${de(sp.n)}${sub(10)} = ${bits}${fbits?','+fbits:''}${sub(String(sp.b||2))}</div>`;
+  el.innerHTML=h;});
+/* ---------- Bitgruppen (Hex/Okt) ---------- */
+$$('.groups[data-groups]').forEach(el=>{
+  const sp=JSON.parse(el.dataset.groups), g=sp.g; let [ip,fp]=sp.bin.split('.'); fp=fp||'';
+  const padL=(g-ip.length%g)%g, padR=fp?(g-fp.length%g)%g:0;
+  const I='0'.repeat(padL)+ip, F=fp+'0'.repeat(padR);
+  const box=(bitsStr,padStart,padEnd)=>{let s='';for(let i=0;i<bitsStr.length;i++){const pad=(i<padStart)||(i>=bitsStr.length-padEnd);s+=pad?`<i>${bitsStr[i]}</i>`:bitsStr[i]}return s};
+  let h='<div class="grp">', res='';
+  for(let i=0;i<I.length;i+=g){const chunk=I.slice(i,i+g);const d=parseInt(chunk,2).toString(16).toUpperCase();res+=d;h+=`<div class="g"><div class="b">${box(chunk,i===0?padL:0,0)}</div><div class="d">${d}</div></div>`}
+  if(F){h+='<div class="comma">,</div>';res+=',';for(let i=0;i<F.length;i+=g){const chunk=F.slice(i,i+g);const d=parseInt(chunk,2).toString(16).toUpperCase();res+=d;const last=i+g>=F.length;h+=`<div class="g"><div class="b">${box(chunk,0,last?padR:0)}</div><div class="d">${d}</div></div>`}}
+  const base=g===4?16:8;
+  h+=`<div style="padding:0 6px 8px;font-size:18px;color:var(--fg2)">=</div><div class="res" style="margin:0 0 6px">${res}${sub(base)}</div></div>`;
+  h+=`<div class="legend">${g===4?'4er':'3er'}-Gruppen vom Komma aus · <span style="color:var(--fg3)">graue Bits</span> = aufgefüllte Nullen</div>`;
+  el.innerHTML=h;});
+/* ---------- Multiplikation im Zweierkomplement ---------- */
+const sval=(s)=>{const n=s.length;let v=parseInt(s,2);return s[0]==='1'?v-(1<<n):v};
+$$('.mul[data-mul]').forEach(el=>{
+  const sp=JSON.parse(el.dataset.mul), A=sp.a, B=sp.b, n=A.length, W=2*n;
+  const ext=(s,len)=>s[0].repeat(len-s.length)+s;
+  const rows=[]; let total=0n;
+  for(let i=0;i<n;i++){const bi=B[n-1-i];
+    if(i<n-1){ if(bi==='1'){const e=ext(A,W-i);rows.push({lab:`b${sub(i)} = 1: A·2${'<sup>'+i+'</sup>'}`,bits:e,shift:i,extN:W-i-n,cls:''});total+=BigInt(parseInt(e,2))<<BigInt(i)}
+                else rows.push({lab:`b${sub(i)} = 0`,bits:'0'.repeat(W-i),shift:i,extN:0,cls:''});}
+    else{ if(bi==='1'){const inv=[...A].map(c=>c==='1'?'0':'1').join('');const e=ext(inv,n+1);
+            rows.push({lab:`b${sub(i)} = 1 (MSB!): A invertiert`,bits:e,shift:i,extN:1,cls:'neg'});
+            rows.push({lab:'+1 → −A',bits:'0'.repeat(n)+'1',shift:i,extN:0,cls:'neg'});
+            total+=BigInt(parseInt(e,2)+1)<<BigInt(i)}
+          else rows.push({lab:`b${sub(i)} = 0`,bits:'0'.repeat(W-i),shift:i,extN:0,cls:''});}}
+  const mod=1n<<BigInt(W), res=(total%mod).toString(2).padStart(W,'0'), ov=total/mod;
+  let h=`<div class="gbox"><table class="grid"><tr><td class="lab"></td><td class="lab" colspan="${W+1}" style="text-align:left;font-size:15px;color:var(--fg)"><b style="font-family:var(--mono)">${A} × ${B}</b></td></tr>`;
+  h+=`<tr><td class="lab"></td><th></th>${Array.from({length:W},(_,k)=>`<th>${W-1-k}</th>`).join('')}</tr>`;
+  rows.forEach(r=>{h+=`<tr><td class="lab">${r.lab}</td><td style="border:0"></td>`;
+    const lead=W-r.shift-r.bits.length;
+    for(let k=0;k<W;k++){const pos=k-lead; if(pos<0){h+='<td></td>';continue}
+      if(pos>=r.bits.length){h+='<td style="color:#30363d">·</td>';continue}
+      const isExt=pos<r.extN&&r.cls!=='neg'; h+=`<td class="${isExt?'ext':''} ${r.cls}">${r.bits[pos]}</td>`}
+    h+='</tr>'});
+  h+=`<tr class="resrow"><td class="lab">Ergebnis</td><td class="ov" style="border:0">${ov>0n?'('+ov.toString(2)+')':''}</td>${[...res].map(c=>`<td>${c}</td>`).join('')}<td class="dec" style="border:0">= ${sval(res)}</td></tr></table>`;
+  h+=`<div class="legend"><span style="color:#58a6ff">blau</span> = Vorzeichenerweiterung · <span style="color:#ff7b72">rot</span> = Korrekturzeile für das MSB (Gewicht −2<sup>${n-1}</sup>) · durchgestrichen = Übertrag über ${W} Bit, wird gestrichen · Kontrolle: (${sval(A)}) · (${sval(B)}) = ${sval(A)*sval(B)}</div></div>`;
+  el.innerHTML=h;});
+/* ---------- Multioperanden-Addition ---------- */
+$$('.madd[data-madd]').forEach(el=>{
+  const sp=JSON.parse(el.dataset.madd), w=sp.w, ones=!!sp.eac;
+  const rows=sp.rows.map(([l,b])=>({l,orig:b,b:b[0].repeat(w-b.length)+b,ext:w-b.length}));
+  const val=s=>ones?(s[0]==='1'?-(parseInt([...s].map(c=>c==='1'?'0':'1').join(''),2)):parseInt(s,2)):sval(s);
+  const C=new Array(w+8).fill(0), S=new Array(w+8).fill(0), R=new Array(w+8).fill(0);
+  let top=w-1;
+  for(let c=0;c<w+6;c++){let s=C[c];rows.forEach(r=>{if(c<w)s+=+r.b[w-1-c]});S[c]=s;R[c]=s%2;C[c+1]+=Math.floor(s/2);if(s>0)top=Math.max(top,c);if(c>=w&&C[c+1]===0&&s===0)break}
+  const cols=[];for(let c=top;c>=0;c--)cols.push(c);
+  const maxC=Math.max(...C);
+  let h=`<div class="gbox"><table class="grid"><tr><td class="lab"></td>${cols.map(c=>`<th>${c}</th>`).join('')}<td class="dec"></td></tr>`;
+  rows.forEach((r,i)=>{h+=`<tr><td class="lab">${r.l}</td>`;cols.forEach(c=>{if(c>=w){h+='<td style="border-color:transparent"></td>';return}const p=w-1-c;h+=`<td class="${p<r.ext?'ext':''}">${r.b[p]}</td>`});
+    h+=`<td class="dec">${sp.dec===false?'':'= '+val(r.b)}${r.ext?` <span style="color:#58a6ff">(${r.orig} erweitert)</span>`:''}</td></tr>`});
+  for(let k=1;k<=maxC;k++){h+=`<tr><td class="lab" style="color:#e3b341">Übertrag ${maxC>1?k:''}</td>`;cols.forEach(c=>{h+=`<td class="car">${C[c]>=k?(c>=w?'(1)':'1'):''}</td>`});h+='<td class="dec"></td></tr>'}
+  h+=`<tr><td class="lab" style="font-size:11.5px">Spaltensumme</td>${cols.map(c=>`<td class="sum">${S[c]||''}</td>`).join('')}<td class="dec"></td></tr>`;
+  const res=cols.filter(c=>c<w).map(c=>R[c]).join('');
+  h+=`<tr class="resrow"><td class="lab">${ones?'Zwischensumme':'Ergebnis'}</td>${cols.map(c=>c>=w?`<td class="ov">${S[c]?'('+R[c]+')':''}</td>`:`<td>${R[c]}</td>`).join('')}<td class="dec">${ones?'':'= '+val(res)}</td></tr>`;
+  if(ones){const cout=Math.floor(S[w-1]/2)?1:0; let v=(parseInt(res,2)+cout)%(1<<w); const fin=v.toString(2).padStart(w,'0');
+    h+=`<tr><td class="lab" style="color:#e3b341">+ Einerrücklauf</td>${cols.map(c=>c>=w?'<td style="border-color:transparent"></td>':`<td class="car">${c===0?cout:''}</td>`).join('')}<td class="dec"></td></tr>`;
+    h+=`<tr class="resrow"><td class="lab">Ergebnis</td>${cols.map(c=>c>=w?'<td style="border-color:transparent"></td>':`<td>${fin[w-1-c]}</td>`).join('')}<td class="dec">= ${val(fin)}</td></tr>`}
+  h+=`</table>${sp.note?`<div class="legend">${sp.note}</div>`:''}<div class="legend" style="${sp.nolegend?'display:none':''}"><span style="color:#58a6ff">blau</span> = Vorzeichenerweiterung · <span style="color:#e3b341">gelb</span> = Überträge (Spaltensumme s → Bit s mod 2, Übertrag ⌊s/2⌋) · (…) = über die Wortbreite hinaus, wird gestrichen</div></div>`;
+  el.innerHTML=h;});
+/* ---------- Huffman-/Codebaum ---------- */
+$$('.huff[data-huff]').forEach(el=>{
+  const sp=JSON.parse(el.dataset.huff), o=sp.o||'01';
+  const leaves=[]; let maxD=0;
+  function build(t,d,code){if(typeof t==='string'){const [nm,c]=t.split(':');const L={nm,c:+c,d,code,leaf:true};leaves.push(L);maxD=Math.max(maxD,d);return L}
+    const k=t.map((x,i)=>build(x,d+1,code+o[i]));return{k,d,w:k.reduce((a,b)=>a+(b.c||b.w),0)}}
+  const root=build(sp.t,0,'');
+  const dx=74, dy=46, x0=26, y0=28;
+  leaves.forEach((l,i)=>l.y=y0+i*dy);
+  (function pos(nd){if(nd.leaf){nd.x=x0+maxD*dx;return}nd.k.forEach(pos);nd.x=x0+nd.d*dx;nd.y=nd.k.reduce((a,b)=>a+b.y,0)/nd.k.length})(root);
+  let s='';
+  (function draw(nd){if(nd.leaf)return;nd.k.forEach((ch,i)=>{const mx=(nd.x+ch.x)/2, my=(nd.y+ch.y)/2;
+      s+=`<path d="M${nd.x} ${nd.y} L${nd.x+18} ${ch.y} L${ch.x} ${ch.y}" fill="none" stroke="#6e7681" stroke-width="1.5"/>`;
+      s+=`<rect x="${nd.x+14}" y="${ch.y-21}" width="14" height="15" rx="3" fill="#0d1117"/><text x="${nd.x+21}" y="${ch.y-9}" text-anchor="middle" fill="${o[i]==='0'?'#79c0ff':'#ffa657'}" font-size="12" font-weight="700">${o[i]}</text>`;
+      draw(ch)});
+    s+=`<circle cx="${nd.x}" cy="${nd.y}" r="14" fill="#1c2330" stroke="#8b949e"/><text x="${nd.x}" y="${nd.y+4}" text-anchor="middle" fill="#e6edf3" font-size="11">${nd.w}</text>`})(root);
+  const lx=x0+maxD*dx;
+  leaves.forEach(l=>{s+=`<circle cx="${lx}" cy="${l.y}" r="5" fill="#56d364"/><text x="${lx+12}" y="${l.y+5}" fill="#e6edf3" font-size="13.5">${l.nm} <tspan fill="#8b949e">(${l.c})</tspan></text>`;
+    s+=`<text x="${lx+12+ (l.nm.length+String(l.c).length+3)*7.4+10}" y="${l.y+5}" fill="#56d364" font-size="14" font-weight="700" font-family="monospace">${l.code}</text>`});
+  const W=lx+12+Math.max(...leaves.map(l=>(l.nm.length+String(l.c).length+3)*7.4+10+l.code.length*9))+12, H=y0+leaves.length*dy-dy+24;
+  el.innerHTML=`<div class="gbox" style="display:inline-block"><div class="gt">Codebaum (Knoten = Summe der Häufigkeiten)</div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%;height:auto">${s}</svg></div>`;});
+};
+</script>
 
 <script>
 (function(){
@@ -1649,6 +1683,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $$('.cmos[data-cmos]').forEach(el=>{try{renderCMOS(el)}catch(e){console.error('CMOS',e)}});
   $$('.twolevel[data-tl]').forEach(el=>{try{renderTL(el)}catch(e){console.error('TL',e)}});
   $$('.seg7').forEach(renderSeg);
+  if(window.GDSExtra){try{window.GDSExtra()}catch(e){console.error('GDSExtra',e)}}
   if(window.renderMathInElement){try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:{'\\ol':'\\overline{#1}'},throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option']})}catch(e){console.error(e)}}
   addNotes(); applyDone(); filterPool(); restoreHL();
   const st=LS.get(NS+'simset','A'); $('#simset').value=st; loadSet(st);
@@ -1723,6 +1758,120 @@ function init(){
   new MutationObserver(addSim).observe(sim,{childList:true});addSim();
 }
 window.addEventListener('load',init);
+})();
+</script>
+
+<style>
+/* ===== Responsive-Optimierung ===== */
+:root{--hh:64px}
+.layout>*{min-width:0}
+.grid2>*{min-width:0}
+header.top{padding-top:env(safe-area-inset-top)}
+aside.toc{top:calc(var(--hh) + 14px);max-height:calc(100vh - var(--hh) - 28px)}
+.timerbar{top:calc(var(--hh) + 6px)}
+[id]{scroll-margin-top:calc(var(--hh) + 16px)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{white-space:normal}
+pre.calc{-webkit-overflow-scrolling:touch}
+img,svg{max-width:100%}
+.kv,.cmos,.svgfig,.twolevel{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kv svg,.cmos svg,.svgfig svg,.twolevel svg{height:auto}
+/* Große Bildschirme (PC) */
+@media (min-width:1600px){
+  .topin,main,footer{max-width:1500px}
+  body{font-size:16.5px}
+  .layout{grid-template-columns:260px 1fr}
+  .grid2{grid-template-columns:repeat(2,1fr);gap:18px}
+}
+/* Laptop */
+@media (min-width:1101px) and (max-width:1599px){ .layout{grid-template-columns:230px 1fr} }
+/* Tablet (iPad) */
+@media (max-width:1100px){
+  .layout{grid-template-columns:200px 1fr;gap:18px}
+  main{padding:14px}
+  .toptools .small{display:none}
+}
+/* Schmal: Tablet hochkant + Handy → Inhaltsnavigation als Chip-Leiste */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  aside.toc{position:sticky;top:var(--hh);z-index:15;max-height:none;border:0;border-bottom:1px solid var(--line);
+    display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:8px 2px;margin:0 -14px 8px;padding-left:14px;
+    background:rgba(13,17,23,.95);backdrop-filter:blur(6px);scrollbar-width:none}
+  aside.toc::-webkit-scrollbar{display:none}
+  aside.toc .h{display:none}
+  aside.toc a{flex:0 0 auto;border:1px solid var(--line2);border-radius:99px;padding:5px 12px;font-size:13.5px}
+  .grid2{grid-template-columns:1fr}
+  .twocol{columns:1}
+  .timerbar{top:var(--hh)}
+}
+/* Handy */
+@media (max-width:640px){
+  body{font-size:15px}
+  .topin{padding:8px 12px;gap:6px}
+  .brand{font-size:15px;flex:1 1 auto}
+  .brand small{display:none}
+  .toptools{margin-left:0}
+  nav.tabs{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:1 0 auto;padding:7px 10px;font-size:13.5px}
+  main{padding:10px 12px}
+  aside.toc{margin:0 -12px 8px;padding-left:12px}
+  h1{font-size:21px} h2{font-size:18px} h3{font-size:16px}
+  .card{padding:12px 13px;border-radius:10px}
+  article.task{padding:11px 12px 6px}
+  article.task>header h3{flex-basis:100%;order:-1;font-size:15.5px}
+  details>.in{padding:2px 11px 12px}
+  pre.calc{font-size:12.5px;padding:9px 10px}
+  table.t{font-size:13px} table.t th,table.t td{padding:3px 6px}
+  .filters{padding:10px;gap:8px}
+  .filters .grp{width:100%;margin-right:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .filters .grp::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto}
+  .filters input[type=search]{width:100%;min-width:0}
+  .timerbar{gap:8px;padding:8px 10px}
+  .timerbar{gap:6px;padding:6px 8px;margin:6px 0 12px}
+  .clock{font-size:24px;min-width:0;letter-spacing:1px}
+  .timerbar .btn{padding:5px 9px;font-size:12.5px;min-height:34px}
+  .prog{display:none}
+  #tsubmit{flex:1 1 auto}
+  #score{flex-basis:100%}
+  select{width:100%;font-size:14px}
+  .inkbar{gap:5px;padding:6px}
+  .inkbar button{padding:4px 7px;font-size:12.5px}
+  footer{padding:0 12px 24px}
+}
+/* Touch-Geräte: größere Trefferflächen */
+@media (pointer:coarse){
+  .btn,.chip,nav.tabs button{min-height:40px}
+  details>summary{padding:12px 14px}
+  .donebox input,.inkbar input{width:20px;height:20px}
+  .inkbar button{min-height:36px;min-width:36px}
+  .inkbar .sw{width:32px;height:32px;min-width:32px}
+  #hlbar button{width:38px;height:38px}
+  aside.toc a{padding:7px 13px}
+}
+@media print{aside.toc{display:none!important} .ink{display:none!important}}
+</style>
+<script>
+(function(){
+  const hdr=document.querySelector('header.top');
+  const setH=()=>document.documentElement.style.setProperty('--hh',hdr.getBoundingClientRect().height+'px');
+  window.addEventListener('resize',setH);window.addEventListener('orientationchange',()=>setTimeout(setH,300));
+  document.addEventListener('DOMContentLoaded',()=>{
+    setH();
+    // alle Tabellen horizontal scrollbar machen
+    document.querySelectorAll('table.t').forEach(t=>{if(!t.parentElement.classList.contains('tablewrap')){const w=document.createElement('div');w.className='tablewrap';t.parentNode.insertBefore(w,t);w.appendChild(t)}});
+    document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>b.scrollIntoView({inline:'nearest',block:'nearest'})));
+    const act=document.querySelector('#tabs button.active');if(act)act.scrollIntoView({inline:'nearest',block:'nearest'});
+    // aktive Kapitel-Chip in Sicht halten
+    document.querySelectorAll('aside.toc a').forEach(a=>a.addEventListener('click',()=>a.scrollIntoView({inline:'center',block:'nearest'})));
+  });
+  // Markierleiste auf Touch-Geräten unter die Auswahl setzen (iOS-Menü sitzt oben)
+  if(matchMedia('(pointer:coarse)').matches){
+    const bar=document.getElementById('hlbar');
+    new MutationObserver(()=>{if(bar.style.display==='flex'){const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0).getBoundingClientRect();
+      bar.style.top=(scrollY+r.bottom+14)+'px';bar.style.left=Math.max(8,Math.min(innerWidth-230,scrollX+r.left+r.width/2-110))+'px'}}}).observe(bar,{attributes:true,attributeFilter:['style']});
+  }
 })();
 </script>
 
